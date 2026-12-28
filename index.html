@@ -1335,6 +1335,46 @@ html:not([data-studio]) dialog.panel .pad{padding-bottom:20px}
  .searchbar input{font-size:1rem}
 }
 
+
+.class-board{padding-top:13px}
+.week-row,.class-date,.week-step,.motion{display:flex;align-items:center;justify-content:center}
+.week-row{justify-content:space-between;text-align:center;gap:8px}
+.week-row strong{display:block;font-size:1.02rem;line-height:1.25}
+.week-row small,.class-date small{font-size:.7rem;letter-spacing:.075em;font-weight:700;text-transform:uppercase}
+.week-step,.class-date,.motion{border:1px solid #dcdcd8;border-radius:11px;background:white;color:#1c2230}
+.week-step{width:44px;height:44px;flex-shrink:0}
+.week-step:disabled{opacity:.35}
+.class-dates,.class-grid{display:grid;gap:8px}
+.class-dates{grid-template-columns:repeat(6,minmax(0,1fr));margin:10px 0 13px}
+.class-date{flex-direction:column;gap:2px;padding:7px 0;line-height:1.2}
+.class-date strong{font-size:1.1rem}
+.class-date[aria-current]{border-color:#d74919}
+.class-date[aria-pressed=true]{background:#1c2230;border-color:#1c2230;color:#fff;box-shadow:inset 0 -4px #ed5926}
+.class-board .hub-heading{margin:0;min-height:39px}
+.class-board h2 span{color:#747970}
+.class-hint{color:#52574f;font-size:.9rem;line-height:1.4;margin:0 0 11px}
+.class-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.motion{padding:12px;min-height:53px;justify-content:flex-start;gap:9px;font-size:.94rem;text-align:left;font-weight:700;line-height:1.22;overflow-wrap:anywhere}
+.motion svg{color:#c34215;flex:none}
+.motion:hover,.week-step:enabled:hover,.class-date[aria-pressed=false]:hover{border-color:#bb4014;background:#fff6ee}
+.class-board button:focus-visible,.motion:focus-visible{outline:3px solid #c94a1d;outline-offset:2px}
+.class-board+.hub{border-top:1px solid #dcdcd8;padding-top:13px;margin-top:19px}
+.guide-copy{display:grid;gap:9px;margin:15px 0}
+.guide-copy>div,.class-guide .variant{background:#f1f1ee;padding:13px 16px;border-radius:9px;color:#1c2230}
+.guide-copy>div:first-child{background:#fff0e8;border-left:4px solid #e45925}
+.guide-copy p{margin:4px 0 0;font-size:1rem;line-height:1.4}
+.class-guide .variant{font-size:.93rem}
+@media(max-width:700px){
+ .class-dates,.class-grid{gap:6px}
+ .class-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .motion{font-size:.85rem;padding:9px 8px;gap:6px;min-height:49px}
+ .motion svg{width:17px}
+ .class-board .hub-heading h2{font-size:clamp(1.25rem,5.2vw,1.6rem)}
+ .class-board .hub-heading .link{font-size:.84rem}
+ .class-hint{font-size:.84rem}
+ .class-date small{font-size:.63rem}
+}
+@media(max-width:350px){.class-grid{grid-template-columns:1fr}.class-board .hub-heading{flex-wrap:wrap}}
 </style>
 <style>/* Fitstop Brand Vision 2026 pp.15–17. Program pages keep their own light theme. */
 .track-lane,.track-shell,.panel.p-editor{
@@ -4506,14 +4546,14 @@ const BLOCK_MOVES=[
  ['hingePush','Deadlifts, push-ups and split-stance work','deadlift pushup','sideweight hinge wristcircles wallpush','chest wristextend hipflexor hamstring'],
  ['legsPower','Goblet squats, running and snatches','goblet running','ankles highmarch reach squat','calf quad hipflexor crossarm'],
  ['upper','Bench press, pull-ups and rows','bench pullup','circles row wallslide wallpush','chest crossarm sidebend forearmturn'],
- ['legs','Front or back squats, broad jumps and split squats','frontsquat backsquat broadjump','ankles calfraise lunge squat','calf quad hipflexor glute'],
+ ['legs','Front or back squats, broad jumps and Bulgarian split squats','frontsquat backsquat broadjump','ankles calfraise lunge squat','calf quad hipflexor glute'],
  ['runHang','Step-ups, toes-to-bar, overhead work and swings','stepup t2b swing','hinge highmarch row reach','calf hipflexor crossarm wristflex']
  ],
  [ // Build 2 · 8 February
  ['upper','Bench press, pull-ups and devil presses','bench pullup','circles hinge row wallpush','crossarm chest sidebend wristflex'],
  ['legs','Front or back squats, swings and reverse lunges','backsquat frontsquat swing','ankles hinge lunge squat','quad hipflexor hamstring glute'],
  ['runHang','Running, toes-to-bar and high pulls','running t2b','ankles row highmarch reach','calf hipflexor crossarm forearmturn'],
- ['clean','Hang cleans, overhead work and box jumps','hangclean stoh boxjump','ankles hinge squat reach','calf quad crossarm wristflex'],
+ ['clean','Hang cleans, overhead work and burpee box jumps','hangclean stoh boxjump','ankles hinge squat reach','calf quad crossarm wristflex'],
  ['hinge','Deadlifts, seated box jumps and single-leg Romanian deadlifts','deadlift boxjump rdl','ankles calfraise balance hinge','calf hipflexor hamstring glute'],
  ['clean','Partner SWEAT with front squats, hang power cleans and running','frontsquat hangclean running','ankles hinge wristcircles squat','calf quad hipflexor wristflex']
  ],
@@ -4564,10 +4604,273 @@ const A_FOCUS={
  legs:['lower','Ankles, hip movement and squat control','Quads, hips and lower legs','steptouch calfraise sideweight hinge highmarch','steptouch circles sideweight calfraise hinge'],
  hinge:['lower','Hip hinge and single-leg control','Glutes, hamstrings and hips','steptouch sideweight calfraise highmarch squat','steptouch circles sideweight calfraise hinge']
 };
+// Ordered by week, then Monday to Saturday. Includes alternatives and finishers.
+// One entry per movement per day, irrespective of repeated stations.
+const CLASS_LISTS=[
+ // Week 1
+ 'ski dbcp updown bench rower running kblunge altswing boxjump stepup deadlift airbike vsnap hollow',
+ 'pullover hammer lsit boxsquat face cyclist opener curl seatrow twist',
+ 'running kick dbrev ski russian climb t2b kneelift airbike boxover speed american rower pop',
+ 'powerclean thruster hangclean airbike rower butterfly highpull ski half squat kick barhang',
+ 'dbpress deadrow hipthrust rollout deficit upright tricep trdl flex calf',
+ 'ski devil hangclean stoh frontsquat airbike american running jumpover boxover squat rower burprow',
+ // Week 2
+ 'dbrev dbclean ski barthruster wallball airbike ohsit kbclean rower boxjump t2b kneelift running half',
+ 'dbpress fly hipthrust sideleg halfpress bandpush dip splitrdl donkey crab',
+ 'ski dbsnatch stepup tuck airbike inverted plateoh tap running ballclean rower altswing kick',
+ 'swing vsnap ski rower running airbike hangclean deficit stoh plankrow renegade',
+ 'wtsit bicep abwheel boxsquat trxcurl rack goblet hip90 cossack seatrow landsplit',
+ 'airbike dbrev running sit deadlift burpbar rower ski pop kbsnatch burpee squat floorpush',
+ // Week 3
+ 'dbsnatch ski goblet airbike burpee rower boxsquat reach seatrow hack',
+ 'dbsumo raise strict trxrow revcrunch decline barcurl kbhigh pushdown kneelift tuck fullplank toe flutter',
+ 'altswing kbrackrev inverted climb ski rower abtwist ffe ballclean kick airbike running stepup jump',
+ 'devil dboh ski powerclean frontsquat airbike american burpbox rower',
+ 'dbpress dumbbell hipthrust clam deficit barext tricep pullthrough rdl abduction curtsy',
+ 'double sit barthruster plateoh t2b kneelift squat rower ski airbike ohlunge running half',
+ // Week 4
+ 'rower ski airbike hangclean hangsquat platepull stoh pushpress jerk jerkpower stepup',
+ 'dbstep onebridge dbext deadlift plyo bandplyo splitrdl floorpush assist ffesplit curl cableext gorilla highplank',
+ 'dbsnatch goblet sit rower ski airbike vsnap platefront half running boxover kick flutter',
+ 'renegade rower ski bench revcrunch pullup pulldown highpull airbike running plateoh',
+ 'bulgarian copenhagen hammer frontsquat backsquat broadjump barrev cyclist bentrow sidebend pullthrough lls wall',
+ 'ski dbpush burpbar deadlift barhang rower ballstep running squat kick swing rock airbike t2b kneelift',
+ // Week 5
+ 'devil dbstep tuck airbike bench abwheel pullup pulldown running altswing ski floorpush rower',
+ 'dbsumo inclinecurl slhip frontsquat backsquat swing barrev goblet adductor barcurl bandgood foojump hold',
+ 'running carry ski airbike tap pop t2b kneelift speed rower highpull sit abtwist plateoh',
+ 'dbsnatch ski burpbox rower airbike hangclean hangsquat platepush stoh pushpress jerk jerkpower cyclist',
+ 'slrdl chestfly tricep deadlift seatjump splitrdl elevdip dip skull sideleg cablecrunch handtap fullplank',
+ 'dbfront ski hangclean vsnap running ballstep american airbike burppull tap rower plateoh',
+ // Week 6
+ 'cluster dbrev ski kbsnatch rower airbike hangclean hangsquat halo stoh pushpress jerk jerkpower jump',
+ 'supported raise curtsy deadlift plyo bandplyo splitrdl floorpush assist tripod upright abduction kneelift commando superman',
+ 'sadevil sit squat altswing stepup ballrev rower airbike ski running kickroll burpplate altv',
+ 'dbcp airbike american bench pullup pulldown ski rower',
+ 'bulgarian copenraise bicep frontsquat backsquat boxjump barrev cossack pendlay abwheel revcrunch abtwist legraise',
+ 'rower dbsnatch running wallball tap butterfly jumpover boxover airbike floorpush plateoh ski burpee deadlift hangclean pushpress',
+ // Week 7
+ 'ski airbike bike rower hangclean hangsquat halfpress stoh pushpress jerk jerkpower splitjerk bandswing running burpee squat',
+ 'dbsumo raise decline floorpush pushup deadlift commando lsit hollow superman skull calf seatrow',
+ 'dbclean altv platefront inverted ballthruster half american running airbike bike rower ski rock fullplank',
+ 'devil ski bench face burpover airbike bike pullup twist',
+ 'dbrdl curl bandgood frontsquat backsquat pullthrough gorillarow ffe cyclist barcurl deficit fly',
+ 'dbsnatch ski t2b kneelift rower kbcp airbike deadlift ballw lunge climb burpee',
+ // Week 8
+ 'rower manmaker bench abwheel running swing boxjump pullup cablecrunch landpress',
+ 'arnold chestfly apart frontsquat backsquat sideleg bridge pop hold deficitrdl feethip copenraise',
+ 'dbstep ski airbike bike rower t2b kneelift running half walking',
+ 'ski dbsnatch rower airbike american running speed hangclean hangsquat pike stoh pushpress jerk jerkpower splitjerk broadjump',
+ 'dbrev seatcurl elevdip dip deadlift hipraise stepup lsit rock rack goblet supinated pushdown',
+ 'ski zercher burpee rower airbike bike hangclean wallball',
+ // Week 9
+ 'hangclean running halfbox half dbstep rower ballthruster airbike kickroll ski hangsquat kboh stoh pushpress jerk jerkpower splitjerk goblet',
+ 'dumbbell inclinefly platepull deadlift vertical rdl copenhagen kbffe kbrackrev adductor abduction',
+ 'altswing tuck pop tap sit plateoh airbike ski rower ballcarry ballsquat platethruster burpplate running ffe',
+ 'ski anchored rower american airbike bike bench reach pullup chop rock',
+ 'bulgarian onebridge singlekb frontsquat backsquat hip90 cyclist lsit barcurl elevdip dip seatraise',
+ 'dbhang dbclean dboh ski deadlift burpbar airbike bike swing jumpover boxover rower barthruster running ballcarry',
+];
+const CLASS_LIBRARY={
+ dbcp:{"name":"Single-arm dumbbell hang clean & press","cue":"Drive through your feet, catch at the shoulder, then press.","easier":"Practise the hang clean alone.","harder":"Pause in the rack before pressing on each side.","youtube":"8lywQEukVHQ","creator":"Chris McCarthy"},
+ updown:{"name":"Up-down","cue":"Plant hands under shoulders and return both feet under hips.","easier":"Step back to a raised bench.","harder":"Hop back and in with a steady trunk.","youtube":"XzCDSM0cdro","creator":"PureGym"},
+ kblunge:{"name":"Goblet reverse lunge","cue":"Hold the bell at your chest and step back on two tracks.","easier":"Use a supported bodyweight lunge.","harder":"Pause just above the floor.","youtube":"gWN9epxFqX8","creator":"Onnit"},
+ altswing:{"name":"Alternating kettlebell swing","cue":"Hinge, snap hips and swap hands only as the bell floats.","easier":"Use a two-hand swing.","harder":"Keep hips square through consecutive changes.","youtube":"507lzlbFrUI","creator":"Onnit Academy"},
+ vsnap:{"name":"V-snap","cue":"Bring chest and legs up together, then lower smoothly.","easier":"Tuck bent knees towards your chest.","harder":"Keep legs straight and slow the return.","youtube":"5kvKmRGADlQ","creator":"Leap Fitness"},
+ hollow:{"name":"Hollow hold","cue":"Keep your lower back connected to the mat.","easier":"Tuck your knees and reach forwards.","harder":"Extend one leg, then both.","youtube":"qcwAB98I2Gc","creator":"Live Lean TV Daily Exercises"},
+ pullover:{"name":"Dumbbell lat pullover","cue":"Keep ribs down as the weight arcs behind your head.","easier":"Use a short arc on the floor.","harder":"Slow the return without arching.","youtube":"Ydpy886udzo","creator":"Buff Dudes"},
+ hammer:{"name":"Dumbbell hammer curl","cue":"Keep palms facing in and upper arms still.","easier":"Alternate light curls.","harder":"Lower for three counts.","youtube":"CFBZ4jN1CMI","creator":"National Academy of Sports Medicine"},
+ lsit:{"name":"L-sit","cue":"Push tall through your hands and lift the heels.","easier":"Support your feet or tuck both knees.","harder":"Extend one knee at a time.","youtube":"G6czgo1qT8w","creator":"TappBrothers"},
+ boxsquat:{"name":"Box squat","cue":"Sit back to a soft touch and drive through your whole foot.","easier":"Stand from a higher box without weight.","harder":"Pause without rocking before standing.","youtube":"D5hSzCggeE8","creator":"Girls Gone Strong | Women's Health & Fitness"},
+ face:{"name":"TRX face pull","cue":"Draw handles towards your temples, keeping ribs down.","easier":"Stand more upright.","harder":"Lean further back with steady hips.","youtube":"Jbyoxer58j4","creator":"Champion Physical Therapy and Performance"},
+ cyclist:{"name":"Cyclist goblet squat","cue":"Use a stable heel wedge and track knees over toes.","easier":"Try a shallow bodyweight squat.","harder":"Pause at your controlled depth.","youtube":"TysYZ7rKhpM","creator":"OPEX Fitness"},
+ opener:{"name":"Plate squat opener","cue":"Use the plate as a counterbalance and ease knees out over toes.","easier":"Hold a post for support.","harder":"Hold the open position with less counterbalance.","youtube":"hNFa4Nemkfw","creator":"The Barbell Physio","related":"Squat pry without the plate"},
+ curl:{"name":"Rower hamstring curl","cue":"Keep hips level as heels pull the seat towards you.","easier":"Use a floor bridge.","harder":"Extend legs more slowly.","youtube":"Rg64SupNevo","creator":"Power Plant Gym"},
+ seatrow:{"name":"Seated close-grip cable row","cue":"Pull to your lower ribs with a still torso.","easier":"Use light resistance and shorten the reach.","harder":"Pause with elbows back.","youtube":"lJoozxC0Rns","creator":"PureGym"},
+ twist:{"name":"T-bar twist","cue":"Turn with the bar and pivot through your feet.","easier":"Practise a short unloaded rotation.","harder":"Control the change of direction at each side.","youtube":"QDakeCOBdDE","creator":"Rogue Fitness"},
+ kick:{"name":"Kick-through","cue":"Lift the opposite hand and thread one leg under, pivoting on the planted foot.","easier":"Practise a small hip turn from all fours.","harder":"Alternate sides without dropping the hips.","youtube":"46Gujf-uFbU","creator":"Live Lean TV Daily Exercises"},
+ dbrev:{"name":"Dumbbell reverse lunge","cue":"Step back and push the front foot into the floor to return.","easier":"Leave the weights down.","harder":"Progress from one dumbbell to two.","youtube":"UoQcIFYTN_o","creator":"Live Lean TV Daily Exercises"},
+ russian:{"name":"Ball or plate Russian twist","cue":"Turn your ribs with the weight, keeping heels grounded.","easier":"Reach side to side without weight.","harder":"Pause at each side without rocking.","youtube":"2_MsoqTpIJ8","creator":"Health"},
+ climb:{"name":"Mountain climber","cue":"Stack shoulders over wrists and bring one knee forward at a time.","easier":"Place hands on a bench.","harder":"Increase cadence while hips stay level.","youtube":"kLh-uczlPLg","creator":"PureGym"},
+ kneelift:{"name":"Hanging knees to chest","cue":"Start from a still active hang and curl knees towards ribs.","easier":"Use a lying reverse crunch.","harder":"Pause high and lower without swinging.","youtube":"HD8PG3_MpVM","creator":"Rehab My Patient"},
+ boxover:{"name":"Box step-over","cue":"Put your whole foot on the box, stand tall and step down on the far side.","easier":"Use a low step.","harder":"Slow the descent on both sides.","youtube":"wz572uKZ_h0","creator":"TrainFTW"},
+ speed:{"name":"Lateral bench speed step-up","cue":"Face sideways and transfer weight across a stable step.","easier":"Step across a low platform slowly.","harder":"Build cadence with quiet foot contacts.","youtube":"buVfDXDhI2s","creator":"Live Lean TV Daily Exercises","related":"Lateral step-over"},
+ american:{"name":"American kettlebell swing","cue":"Drive from the hips and finish overhead without flaring ribs.","easier":"Swing to chest height.","harder":"Repeat with a stable overhead finish.","youtube":"dUlk6ZmFtAU","creator":"PureGym"},
+ pop:{"name":"Pop squat · floor or plate","cue":"Land softly in a squat with knees tracking toes.","easier":"Step out and in on flat ground.","harder":"Add a low plate under coach guidance.","youtube":"FyKI1hBNoEI","creator":"Bodybuilding.com","related":"Floor variation"},
+ thruster:{"name":"Dumbbell thruster","cue":"Drive out of the squat and carry that momentum into the press.","easier":"Try a squat and separate light press.","harder":"Link reps with a steady front rack.","youtube":"M5gEwLTtWbg","creator":"CrossFit"},
+ butterfly:{"name":"Ball butterfly sit-up","cue":"Bring soles together and sit up with the ball close.","easier":"Use empty hands.","harder":"Pass the ball to a partner at the top.","youtube":"lCiDND8NOm0","creator":"ashleybordenfitness"},
+ highpull:{"name":"Kettlebell sumo high pull","cue":"Stand wide, drive through the hips, then guide elbows out.","easier":"Use a sumo deadlift.","harder":"Link the pull smoothly to full hip extension.","youtube":"o9PWq8JrNdM","creator":"FRESH! Wellness Group"},
+ half:{"name":"Half burpee · floor or plate","cue":"Step or jump back to a firm plank and bring feet back under you.","easier":"Step back from a bench.","harder":"Add a controlled return onto a low plate.","youtube":"XzCDSM0cdro","creator":"PureGym","related":"Floor variation without the plate"},
+ barhang:{"name":"Active bar hang","cue":"Keep arms long and gently draw shoulders away from ears.","easier":"Keep feet on a box.","harder":"Hold without foot support or swinging.","youtube":"thmWJ-Z749M","creator":"OPEX Fitness"},
+ deadrow:{"name":"Dead-stop dumbbell row","cue":"Brace, pull towards the hip and reset the weight between reps.","easier":"Use hand support and a raised start.","harder":"Pause at the top before each full reset.","youtube":"r2lph5xD3oc","creator":"Vanilla Gorilla Athletics"},
+ hipthrust:{"name":"Barbell hip thrust","cue":"Brace against a stable bench and finish with ribs over hips.","easier":"Start with a floor bridge.","harder":"Pause for two counts at full hip extension.","youtube":"aweBS7K71l8","creator":"PureGym"},
+ rollout:{"name":"TRX rollout","cue":"Reach forwards as one unit without letting hips sag.","easier":"Use a shorter reach.","harder":"Increase the reach gradually.","youtube":"O-zfYK8Frk4","creator":"Anthony Mayatt"},
+ deficit:{"name":"Deficit push-up","cue":"Use stable hand supports and lower only through comfortable range.","easier":"Start with a bench push-up.","harder":"Add a brief pause at the bottom.","youtube":"Ua5IdZSRgi0","creator":"Your House Fitness"},
+ upright:{"name":"Barbell upright row","cue":"Keep the bar close and stop at comfortable shoulder height or below.","easier":"Practise with a light stick.","harder":"Lower slowly without shrugging.","youtube":"v7nsz05s9oM","creator":"MuscleWiki"},
+ tricep:{"name":"Kettlebell overhead triceps extension","cue":"Keep elbows facing forwards as forearms lower behind you.","easier":"Use a light two-hand weight.","harder":"Pause in the bend before extending.","youtube":"55ynz3DR-xA","creator":"Testosterone Nation"},
+ trdl:{"name":"T-bar Romanian deadlift","cue":"Push hips back with soft knees and follow the arc of the bar.","easier":"Practise a short unloaded hinge.","harder":"Slow the lowering phase.","youtube":"59YRCxCtJ_s","creator":"Live Lean TV Daily Exercises"},
+ flex:{"name":"Single-leg cable hip flexion","cue":"Hold a support and lift the knee without leaning back.","easier":"March without resistance.","harder":"Pause at the top before returning slowly.","youtube":"m-7bfUhHOH4","creator":"Live Lean TV Daily Exercises"},
+ calf:{"name":"Calf raise","cue":"Rise evenly through the balls of your feet.","easier":"Use both feet and hand support.","harder":"Try a supported single-leg raise.","youtube":"K_jsGgztcGU","creator":"BPI Sports"},
+ devil:{"name":"Dumbbell devil’s press","cue":"Set hands on stable dumbbells, bring feet wide and drive weights up from hips.","easier":"Separate a step-back burpee and light press.","harder":"Link the hinge and overhead finish smoothly.","youtube":"cBGQrgovLFM","creator":"Vintage CrossFit"},
+ jumpover:{"name":"Box jump-over","cue":"Jump onto the box with a quiet landing and step down the far side.","easier":"Step up and over.","harder":"Repeat with consistent landings, resetting each time.","youtube":"d0tjE6uoF3U","creator":"Team Tyler"},
+ burprow:{"name":"Burpee over rower","cue":"Finish the burpee clear of the rail before crossing sideways.","easier":"Step around the machine.","harder":"Add a two-foot hop across with coach approval.","youtube":"1iOx-0ThAIw","creator":"Rogue Fitness"},
+ dbclean:{"name":"Single-arm dumbbell power clean","cue":"Drive through the floor and turn the elbow under the weight.","easier":"Practise from the hang.","harder":"Reset on the floor and alternate arms.","youtube":"Fzcy8hevWuo","creator":"Constantly Varied Gear"},
+ barthruster:{"name":"Barbell thruster","cue":"Keep elbows high in the squat and drive up before pressing.","easier":"Practise front squats with a stick.","harder":"Link reps with a controlled return to the shoulders.","youtube":"JyaFbq0fPAI","creator":"Johannes Kwella"},
+ ohsit:{"name":"Overhead plate sit-up","cue":"Press the plate towards the ceiling as you sit tall.","easier":"Reach up with empty hands.","harder":"Lower in three counts with arms steady.","youtube":"9vJnOaMMdtY","creator":"PLAE"},
+ kbclean:{"name":"Kettlebell squat clean","cue":"Keep the bell close and receive it softly in the squat.","easier":"Practise a goblet squat first.","harder":"Move directly into the catch without a pause.","youtube":"yXTH9_7imAQ","creator":"Onnit Academy"},
+ fly:{"name":"Bent-over dumbbell reverse fly","cue":"Hold your hinge and sweep soft elbows out wide.","easier":"Rest your chest on a bench.","harder":"Pause with hands out wide.","youtube":"1s0W0ig2L1k","creator":"OriGym"},
+ sideleg:{"name":"Side plank leg lift","cue":"Stack hips and lift your top leg without rolling back.","easier":"Bend the lower knee for support.","harder":"Hold the lifted leg steady.","youtube":"4Nqt4bCqSMw","creator":"Tone and Tighten"},
+ halfpress:{"name":"Half-kneeling kettlebell press","cue":"Squeeze the back glute and press straight up.","easier":"Use a lighter bell with a shorter reach.","harder":"Lower slowly without leaning sideways.","youtube":"8MPOwZvykCM","creator":"Onnit Academy"},
+ bandpush:{"name":"Band-resisted push-up","cue":"Secure the band across your upper back under both palms.","easier":"Remove the band.","harder":"Keep even band tension through a slower descent.","youtube":"qYouD-bXAFs","creator":"VTS Performance"},
+ dip:{"name":"Box dip","cue":"Keep hips close to the edge and elbows pointing back.","easier":"Bend knees and use a shallow range.","harder":"Move feet further away.","youtube":"lSev0ZWAQPk","creator":"SMAI"},
+ splitrdl:{"name":"Split-stance barbell RDL","cue":"Use the back foot as a kickstand and hinge over the front leg.","easier":"Practise a two-foot hinge.","harder":"Slow the descent with most weight on the front leg.","youtube":"KB-PJSvko5Y","creator":"Testosterone Nation","related":"Staggered hinge"},
+ donkey:{"name":"Cable donkey kick","cue":"Keep pelvis still and press the heel back without arching.","easier":"Practise on all fours without a cable.","harder":"Pause before returning against the cable.","youtube":"R4EsOx-PabY","creator":"Rehab My Patient"},
+ crab:{"name":"Banded crab walk","cue":"Keep feet parallel and maintain band tension between steps.","easier":"Side-step without the band.","harder":"Hold a deeper stance while stepping.","youtube":"3wKfVIZpurk","creator":"Perth Injury & Pain Clinic"},
+ dbsnatch:{"name":"Dumbbell snatch","cue":"Push the floor away and keep the weight close on its way up.","easier":"Use a light high pull.","harder":"Alternate arms from a stable reset.","youtube":"R0mhHuVrLHA","creator":"CrossFit"},
+ tuck:{"name":"Tuck crunch","cue":"Curl your ribs towards your knees and return slowly.","easier":"Keep feet on the floor for a small crunch.","harder":"Extend the legs further between tucks.","youtube":"x8OG8jqy4vg","creator":"OriGym"},
+ inverted:{"name":"Inverted row","cue":"Keep your body straight as you pull your chest to the bar.","easier":"Raise the bar and bend knees.","harder":"Straighten legs and pause at the top.","youtube":"0AsxBmXeOIo","creator":"PureGym"},
+ plateoh:{"name":"Plate ground to overhead","cue":"Bend hips and knees, keep the plate close and stand before pressing.","easier":"Start at chest height.","harder":"Link the ground pickup and press smoothly.","youtube":"i47cGPb2oMg","creator":"Core Blend Training"},
+ tap:{"name":"Burpee bar tap","cue":"Stand from the burpee before reaching for the target overhead.","easier":"Step back and reach without jumping.","harder":"Add a small jump to a reachable target.","youtube":"Kvao4ZovfW8","creator":"CrossFit Victoria"},
+ ballclean:{"name":"Medicine ball squat clean","cue":"Extend through hips, then move under the ball to receive it.","easier":"Practise a ball deadlift and squat separately.","harder":"Catch in a smooth squat and stand tall.","youtube":"-nk0GqeSTJs","creator":"CrossFit"},
+ plankrow:{"name":"Dumbbell plank row","cue":"Press through the supporting hand and row towards your hip.","easier":"Support knees on the floor.","harder":"Narrow the stance without rotating.","youtube":"YWV81hKVRG8","creator":"Joanna Soh"},
+ renegade:{"name":"Renegade row","cue":"Brace on stable dumbbells and alternate rows with hips square.","easier":"Row from your knees with one hand on the floor.","harder":"Pause each row with a steady base.","youtube":"Q28cLuweLv4","creator":"PureGym"},
+ wtsit:{"name":"Anchored dumbbell sit-up","cue":"Anchor feet and hold the weight close to the chest.","easier":"Remove the dumbbell.","harder":"Slow the return to the floor.","youtube":"ige7ROqxvjU","creator":"Live Lean TV Daily Exercises","related":"Dumbbell sit-up"},
+ bicep:{"name":"Standing dumbbell curl","cue":"Keep elbows beside ribs as palms turn up.","easier":"Alternate arms with light weights.","harder":"Curl both weights without rocking.","youtube":"QaXCjUMCp90","creator":"Umberto Miletto"},
+ abwheel:{"name":"Ab wheel rollout","cue":"From knees, move hips and shoulders together as the wheel rolls out.","easier":"Roll a short distance towards a wall.","harder":"Extend the distance without dropping hips.","youtube":"qeqofno2lSM","creator":"Fit Father Project - Fitness For Busy Fathers"},
+ trxcurl:{"name":"TRX biceps curl","cue":"Keep elbows lifted and curl handles towards your forehead.","easier":"Stand more upright.","harder":"Move feet closer to the anchor.","youtube":"-oKBUozdRdI","creator":"Fit Father Project - Fitness For Busy Fathers"},
+ rack:{"name":"Double kettlebell rack squat","cue":"Set bells against forearms and keep ribs stacked over hips.","easier":"Use one bell in a goblet hold.","harder":"Pause without dropping the rack.","youtube":"fXfQ3lWMmHU","creator":"Girls Gone Strong | Women's Health & Fitness"},
+ hip90:{"name":"90/90 hip opener","cue":"Sit tall and rotate both knees to the other side together.","easier":"Rest hands behind you.","harder":"Switch sides hands-free.","youtube":"bJII__gcUHA","creator":"Live Lean TV Daily Exercises"},
+ cossack:{"name":"Cossack squat","cue":"Shift over one heel and lengthen the other leg.","easier":"Hold a post for a shallow side shift.","harder":"Increase the depth you can reverse smoothly.","youtube":"51slmzoEVt8","creator":"PureGym"},
+ landsplit:{"name":"T-bar split squat","cue":"Keep feet on two tracks and follow the bar as knees bend.","easier":"Practise without the bar.","harder":"Pause at the bottom before driving up.","youtube":"yx-ta5JphKo","creator":"QuickCoach"},
+ sit:{"name":"Butterfly sit-up","cue":"Bring soles together and curl up towards your feet.","easier":"Reach towards knees in a short crunch.","harder":"Lower slowly without arm momentum.","youtube":"ZLyOWSPnVrM","creator":"PureGym"},
+ burpbar:{"name":"Burpee over bar","cue":"Stand clear of the bar before crossing.","easier":"Step around or over a floor line.","harder":"Add a two-foot hop if cleared by your coach.","youtube":"7KN4tBvMFX0","creator":"Bodybuilding.com"},
+ kbsnatch:{"name":"Kettlebell snatch","cue":"Drive with hips and guide your hand through the handle to a quiet catch.","easier":"Practise a one-arm swing.","harder":"Repeat with a controlled drop into the next hinge.","youtube":"elzIpYSLVnA","creator":"Live Lean TV Daily Exercises"},
+ burpee:{"name":"Burpee","cue":"Set hands firmly and bring feet under you before standing.","easier":"Use a bench and step back.","harder":"Add a small jump with a soft landing.","youtube":"O3cfsO0WQ2E","creator":"CrossFit"},
+ reach:{"name":"TRX row & reach","cue":"Rotate through your upper back as you reach, then pull yourself square.","easier":"Use a two-arm upright row.","harder":"Increase the lean without losing strap tension.","youtube":"pVN0qNaS6Ko","creator":"Rehab 2 Perform"},
+ hack:{"name":"T-bar hack squat","cue":"Set the bar securely against the shoulder and keep heels grounded.","easier":"Use a short bodyweight squat.","harder":"Pause at depth before standing.","youtube":"wXaAYGMbfgU","creator":"Human Kinetics"},
+ dbsumo:{"name":"Dumbbell sumo squat","cue":"Stand wide, guide knees over toes and lower the weight between legs.","easier":"Use a bodyweight wide squat.","harder":"Slow the lowering phase.","youtube":"oFA7MM2g2Jg","creator":"Joanna Soh"},
+ raise:{"name":"Standing dumbbell lateral raise","cue":"Lead with soft elbows and keep shoulders relaxed.","easier":"Bend elbows and use lighter weights.","harder":"Pause at a comfortable height.","youtube":"WJm9zA2NY8E","creator":"Mind Pump TV"},
+ strict:{"name":"Seated strict press","cue":"Sit tall and press the bar overhead without leaning back.","easier":"Use a stick or light dumbbells.","harder":"Pause at shoulder height before pressing.","youtube":"TbILTPsqGoo","creator":"Third Space London"},
+ trxrow:{"name":"TRX row","cue":"Keep your body in one line and pull handles towards ribs.","easier":"Stand tall with a small lean.","harder":"Walk feet forward to increase the lean.","youtube":"yCuSGoe1gjY","creator":"PureGym"},
+ revcrunch:{"name":"Reverse crunch","cue":"Curl the pelvis gently towards the ribs without swinging.","easier":"Use a small pelvic tilt.","harder":"Lower slowly before the next curl.","youtube":"tuTC6pE2l9c","creator":"Group HIIT"},
+ decline:{"name":"Decline push-up","cue":"Place feet on a stable low box and lower chest between hands.","easier":"Use the floor or raise hands.","harder":"Slow the descent with hips level.","youtube":"QBlYp-EwHlo","creator":"PureGym"},
+ barcurl:{"name":"Barbell curl","cue":"Keep upper arms still as the bar travels towards shoulders.","easier":"Use a light training bar.","harder":"Pause halfway down.","youtube":"N5x5M1x1Gd0","creator":"PureGym"},
+ kbhigh:{"name":"Kettlebell high pull","cue":"Drive from the hips and keep the bell close as the elbow leads.","easier":"Use a two-hand swing.","harder":"Practise a controlled return into the hinge.","youtube":"mP1BHxBeAEM","creator":"National Academy of Sports Medicine"},
+ pushdown:{"name":"Cable triceps pushdown","cue":"Pin elbows by your sides and extend forearms downwards.","easier":"Reduce cable resistance.","harder":"Pause at full extension.","youtube":"-zLyUAo1gMw","creator":"Max Euceda"},
+ toe:{"name":"Toe-touch crunch","cue":"Reach towards raised feet by lifting the shoulders, keeping neck relaxed.","easier":"Bend knees and reach to thighs.","harder":"Pause at the top with legs steady.","youtube":"UBcFdx02CUg","creator":"MELOS -メロス-┃スポーツ×ライフスタイルWEBマガジン"},
+ flutter:{"name":"Flutter kicks","cue":"Use small alternating kicks while keeping your back on the mat.","easier":"Bend knees and raise legs higher.","harder":"Lengthen legs and lower them slightly.","youtube":"KmwA9FDo13I","creator":"Rogue Fitness"},
+ ffe:{"name":"Front-foot elevated reverse lunge","cue":"Plant the front foot fully on a low step and step straight back.","easier":"Lunge from floor level.","harder":"Add a light goblet hold.","youtube":"OVFHK2Iev70","creator":"Dr. Carl Baird"},
+ jump:{"name":"Jump lunge","cue":"Switch legs in the air and land softly on two tracks.","easier":"Alternate reverse lunges.","harder":"Add a low front step only with coach direction.","youtube":"O-rntsAALBo","creator":"PureGym"},
+ dboh:{"name":"Dumbbell shoulder to overhead","cue":"Start at shoulders and finish with weights balanced overhead.","easier":"Use a light seated press.","harder":"Link clean and press under coach guidance.","youtube":"YI_VHFjfB-g","creator":"Physique Development"},
+ burpbox:{"name":"Burpee box jump","cue":"Finish the burpee facing the box and reset before jumping.","easier":"Step back, then step up.","harder":"Land quietly with both feet and step down.","youtube":"HWkusQYVQAo","creator":"OPEX Fitness"},
+ clam:{"name":"Banded bridge clam","cue":"Lift hips and open knees against the band without rolling feet out.","easier":"Use a bridge without a band.","harder":"Pause with knees apart.","youtube":"9EAtC3DKIB0","creator":"Balance In Motion"},
+ barext:{"name":"Barbell overhead triceps extension","cue":"Bend at elbows while keeping ribs tucked and upper arms still.","easier":"Use a light dumbbell.","harder":"Lower for three counts.","youtube":"9vrHoeYDEJM","creator":"Live Lean TV Daily Exercises"},
+ pullthrough:{"name":"Kettlebell plank pull-through","cue":"Reach under the chest and drag the bell across without twisting.","easier":"Start on your knees.","harder":"Narrow the feet while keeping hips level.","youtube":"9SEJgMiwkOw","creator":"Midlife Fit Club"},
+ abduction:{"name":"Cable hip abduction","cue":"Stand tall and move one leg sideways without leaning.","easier":"Use support without the cable.","harder":"Hold briefly at the outer position.","youtube":"bGlm-qTnfTI","creator":"Live Lean TV Daily Exercises"},
+ curtsy:{"name":"Curtsy box step-down","cue":"Reach the free foot behind and across while the standing knee tracks toes.","easier":"Use a low step with support.","harder":"Lower slowly to a light toe touch.","youtube":"j1JmiHeg2ro","creator":"Live Lean TV Daily Exercises"},
+ double:{"name":"Double dumbbell hang snatch","cue":"Hinge with both weights close and drive up to a balanced catch.","easier":"Practise the hang high pull.","harder":"Link controlled reps from the hang.","youtube":"InDhRqxTVlo","creator":"Mayhem Athlete"},
+ ohlunge:{"name":"Overhead plate reverse lunge","cue":"Keep the plate stacked above your shoulders as you step back.","easier":"Hold the plate against your chest.","harder":"Pause in the split stance overhead.","youtube":"zrIFA4lSFtU","creator":"Rehab My Patient"},
+ hangsquat:{"name":"Hang squat clean","cue":"Drive from the hang and turn elbows through into the squat.","easier":"Use a light hang power clean.","harder":"Receive smoothly at a deeper controlled depth.","youtube":"YZUdVyVV3uI","creator":"Wodstar"},
+ platepull:{"name":"Plate lat pullover","cue":"Keep a secure two-hand grip and lower the plate in an arc behind you.","easier":"Limit the overhead arc.","harder":"Slow the lowering with ribs down.","youtube":"MxbrDCFqJHM","creator":"Rise Fitness","related":"Use the pullover part of the clip"},
+ pushpress:{"name":"Push press","cue":"Dip vertically, drive with legs, then press.","easier":"Practise a dip and drive with a stick.","harder":"Link reps with a balanced finish.","youtube":"X6-DMh-t4nQ","creator":"CrossFit"},
+ jerk:{"name":"Push jerk","cue":"Dip, drive and bend knees to receive before standing.","easier":"Use a light push press.","harder":"Pause in the receiving position.","youtube":"WMOi8e08Pgo","creator":"CrossFit"},
+ dbstep:{"name":"Dumbbell box step-up","cue":"Set the whole foot on the box and drive through the lead leg.","easier":"Use a low step without weights.","harder":"Control the step down with minimal rear-foot push.","youtube":"DxUNi119Qzs","creator":"PureGym"},
+ onebridge:{"name":"Elevated single-leg hamstring bridge","cue":"Press one heel into the support and lift hips evenly.","easier":"Use both heels on the floor.","harder":"Pause at the top without turning.","youtube":"_U6cs4c276g","creator":"StrongStrides"},
+ dbext:{"name":"Dumbbell overhead triceps extension","cue":"Steady the upper arms and bend only the elbows.","easier":"Use one light weight in both hands.","harder":"Slow the lowering phase.","youtube":"9wxRhONFsRA","creator":"PureGym"},
+ plyo:{"name":"Plyometric push-up","cue":"Push away quickly and absorb the return with soft elbows.","easier":"Use an incline push-up.","harder":"Add brief hand clearance with a quiet landing.","youtube":"oS14YV3jwr0","creator":"Horton Barbell"},
+ assist:{"name":"Band-assisted push-up","cue":"Have your coach secure the band and keep your trunk straight.","easier":"Raise hands onto a bench.","harder":"Reduce assistance gradually.","youtube":"VjKZQbtRcF0","creator":"Physio REHAB"},
+ ffesplit:{"name":"Front-foot elevated goblet split squat","cue":"Keep the lead foot planted and lower the back knee straight down.","easier":"Use a floor split squat.","harder":"Pause low with the bell at your chest.","youtube":"VqB8hhb-azA","creator":"Zac Cupples Exercises"},
+ cableext:{"name":"Overhead cable triceps extension","cue":"Brace in a split stance and straighten elbows without moving shoulders.","easier":"Lighten the cable.","harder":"Control the return for three counts.","youtube":"GzmlxvSFE7A","creator":"Colossus Fitness"},
+ gorilla:{"name":"Gorilla","cue":"Check the class version with your coach before shifting weight into your hands.","easier":"Use a supported squat hold.","harder":"Practise the full transition with a coach.","youtube":"RB6oPSJTAF4","creator":"Sea Lark Chiropractic","related":"Related squat mobility drill only"},
+ highplank:{"name":"High plank","cue":"Stack wrists below shoulders and push the floor away.","easier":"Place hands on a bench.","harder":"Add a slow alternating hand lift.","youtube":"fSaYfvSpAMI","creator":"Denise Austin"},
+ platefront:{"name":"Plate front squat","cue":"Hug the plate close and track knees in line with toes.","easier":"Use a bodyweight squat.","harder":"Pause at your lowest stable point.","youtube":"vIbusmZ0YJg","creator":"Prototype Training Systems"},
+ pulldown:{"name":"Cable lat pulldown","cue":"Draw elbows towards ribs and bring the bar in front of you.","easier":"Reduce the load.","harder":"Pause low and control the return.","youtube":"JGeRYIZdojU","creator":"PureGym"},
+ copenhagen:{"name":"Copenhagen plank","cue":"Support the top leg on a stable bench and lift hips into line.","easier":"Support the top knee and keep lower foot down.","harder":"Lift the lower foot with hips steady.","youtube":"5cTh21BfXzI","creator":"Horton Barbell"},
+ barrev:{"name":"Barbell reverse lunge","cue":"Keep the bar balanced as you step back on two tracks.","easier":"Use a bodyweight lunge.","harder":"Pause low before returning.","youtube":"1SF1P10vpGM","creator":"Red Dot Fitness"},
+ bentrow:{"name":"Barbell bent-over row","cue":"Hold your hinge and draw the bar to your lower ribs.","easier":"Use a supported dumbbell row.","harder":"Pause at the ribs without changing torso angle.","youtube":"FsK19s8eGFs","creator":"PureGym"},
+ sidebend:{"name":"Standing kettlebell oblique crunch","cue":"Keep hips still as you bend sideways and return upright.","easier":"Practise a small unloaded bend.","harder":"Slow the return with a light weight.","youtube":"sq5w0e1jHyU","creator":"Fitway - Workout Trainer"},
+ lls:{"name":"Lunge, lunge, squat","cue":"Complete one lunge each side and reset feet for the squat.","easier":"Use supported shallow reps.","harder":"Link all three without rushing the transitions.","youtube":"cNDt-5H8tnc","creator":"Pivot Cycles"},
+ wall:{"name":"Wall sit","cue":"Keep your back against the wall and feet under knees.","easier":"Slide up to a higher position.","harder":"Hold slightly lower with steady breathing.","youtube":"6Li55TURhVg","creator":"PureGym"},
+ dbpush:{"name":"Dumbbell push press","cue":"Dip straight down, drive through feet and finish overhead.","easier":"Use light weights and separate the dip from the press.","harder":"Pause overhead before returning to the rack.","youtube":"MqvN10OF5fo","creator":"CrossFit"},
+ ballstep:{"name":"Medicine ball box step-up","cue":"Hold the ball close and place the full lead foot on the box.","easier":"Use a low step without the ball.","harder":"Step down for three counts.","youtube":"NI02dWk7MkQ","creator":"Rehab My Patient"},
+ rock:{"name":"Hollow rock","cue":"Hold the same curved shape as you rock gently.","easier":"Try a tucked hollow hold.","harder":"Lengthen arms and legs without losing shape.","youtube":"V72HS7BV42g","creator":"Hilton Head Health"},
+ inclinecurl:{"name":"Incline dumbbell curl","cue":"Rest your back on the bench and let elbows stay behind ribs.","easier":"Sit more upright.","harder":"Lower slowly to a full comfortable reach.","youtube":"DCe8f6vMe9A","creator":"ATHLEAN-X™"},
+ slhip:{"name":"Single-leg hip thrust","cue":"Drive one heel down and keep the pelvis level.","easier":"Use both feet.","harder":"Pause at the top on each side.","youtube":"qCObDXTe4KY","creator":"Mind Pump TV"},
+ adductor:{"name":"Rower adductor slide","cue":"Keep weight over the planted leg and guide the sliding foot in slowly.","easier":"Try a short supported side lunge.","harder":"Increase slide distance with control.","youtube":"5-237-Q3w18","creator":"98 Training"},
+ bandgood:{"name":"Banded good morning","cue":"Set the band across the upper back with coach help and push hips back.","easier":"Hinge without a band.","harder":"Pause in the hinge before standing.","youtube":"YSb5wYMJil4","creator":"FITBODY with Julie Lohre"},
+ hold:{"name":"Squat hold","cue":"Keep heels down and breathe steadily at a comfortable depth.","easier":"Hold a post at a higher position.","harder":"Maintain depth without hand support.","youtube":"sUR7EGNDOoc","creator":"Live Lean TV Daily Exercises"},
+ platepush:{"name":"Plate push press","cue":"Hold the plate close, dip at knees and drive to overhead.","easier":"Practise an unloaded dip and reach.","harder":"Link the dip and press in one smooth drive.","youtube":"rIs8AKR1I-w","creator":"The Fitness Academy"},
+ slrdl:{"name":"Single-leg dumbbell Romanian deadlift","cue":"Reach the free heel back while keeping hips square.","easier":"Use a kickstand stance.","harder":"Pause in the hinge without tapping down.","youtube":"4I6txKzGkzk","creator":"Fit Father Project - Fitness For Busy Fathers"},
+ chestfly:{"name":"Dumbbell chest fly","cue":"Keep a soft bend in elbows and follow a wide arc.","easier":"Shorten the arc on the floor.","harder":"Lower slowly while keeping the same elbow angle.","youtube":"Nhvz9EzdJ4U","creator":"PureGym"},
+ seatjump:{"name":"Seated box jump","cue":"Start still on the bench and land softly on the box.","easier":"Practise sit-to-stand then step up.","harder":"Stick the landing before stepping down.","youtube":"64OAo8kINPQ","creator":"OPEX Fitness"},
+ skull:{"name":"Barbell skull crusher","cue":"Lie on a bench and keep upper arms steady as elbows bend.","easier":"Use light dumbbells with a coach.","harder":"Slow the descent before extending.","youtube":"sDxcKjCqXAo","creator":"PureGym"},
+ cablecrunch:{"name":"Cable crunch","cue":"Curl ribs towards pelvis instead of pulling with arms.","easier":"Use a floor crunch.","harder":"Pause in the curled position.","youtube":"bOCbTg3vMR8","creator":"FIT.nl"},
+ handtap:{"name":"Hand-release push-up & shoulder taps","cue":"Lift hands briefly at the floor, press up together, then tap opposite shoulders.","easier":"Use a bench push-up and separate taps.","harder":"Narrow the stance without hip rotation.","youtube":"kF9X6PKVysc","creator":"Live Lean TV Daily Exercises","related":"Push-up and taps without the hand release"},
+ dbfront:{"name":"Dumbbell front squat","cue":"Balance weights at shoulders and sit between heels.","easier":"Use one light weight at chest height.","harder":"Pause with elbows lifted.","youtube":"MJao9o7ROs0","creator":"Bodybuilding.com"},
+ burppull:{"name":"Burpee pull-up","cue":"Stand directly under the bar before gripping and pulling.","easier":"Separate a step-back burpee and supported row.","harder":"Use a controlled strict pull and descent.","youtube":"jVzrLDIRqnE","creator":"Bodybuilding.com"},
+ cluster:{"name":"Double dumbbell hang cluster","cue":"Clean from the hang into a squat, then drive both weights overhead.","easier":"Practise the clean and thruster separately.","harder":"Connect the catch and drive smoothly.","youtube":"IGieeYNBdhs","creator":"The Fitness Academy"},
+ halo:{"name":"Plate halo","cue":"Circle the plate close around your head while keeping ribs steady.","easier":"Use empty hands.","harder":"Slow the circle equally both ways.","youtube":"ymCcWUFUfng","creator":"OriGym"},
+ supported:{"name":"Chest-supported dumbbell row","cue":"Keep chest against the pad and row towards hips.","easier":"Alternate light rows.","harder":"Hold both weights at the top.","youtube":"_b6ch2nIchk","creator":"Fit Father Project - Fitness For Busy Fathers"},
+ tripod:{"name":"Tripod kettlebell row","cue":"Brace one hand on the bench and pull the bell towards your hip.","easier":"Lighten the bell and widen the stance.","harder":"Pause at the ribs without turning.","youtube":"JAG2r_VO0iU","creator":"Cavemantraining™"},
+ commando:{"name":"Commando plank","cue":"Move between forearms and palms, alternating the leading arm.","easier":"Keep knees down.","harder":"Narrow the stance with steady hips.","youtube":"rP0OPzB2oo4","creator":"The GFG Exercise Library"},
+ superman:{"name":"Superman hold","cue":"Reach long through hands and feet with a small lift.","easier":"Lift one arm and opposite leg.","harder":"Hold both sides just off the floor.","youtube":"LZoWdePF1NQ","creator":"Live Lean TV Daily Exercises"},
+ sadevil:{"name":"Single-arm devil’s press","cue":"Step back around the bell, then drive one dumbbell overhead with hips square.","easier":"Separate the step-back and a light clean.","harder":"Alternate hands on a stable reset.","youtube":"5tngGckFrII","creator":"ConstantlyVariedFitness"},
+ ballrev:{"name":"Medicine ball reverse lunge","cue":"Hug the ball at chest height as you step back.","easier":"Leave the ball down.","harder":"Pause at the bottom on each leg.","youtube":"aZr3mOFKKEk","creator":"Onnit Academy"},
+ kickroll:{"name":"Kick roll","cue":"Confirm the roll with your coach and clear space on the mat first.","easier":"Practise a controlled kick-through only.","harder":"Link the roll and kick after a coached demonstration.","youtube":"lzICUV1Ksrg","creator":"The Prototype Fitness","related":"Kick-through only, without the roll"},
+ burpplate:{"name":"Burpee to plate","cue":"Finish the floor movement before stepping onto the plate.","easier":"Step back and return on flat ground.","harder":"Hop onto a stable low plate with both feet.","youtube":"CJRAMksaEJ4","creator":"ConstantlyVariedFitness"},
+ altv:{"name":"Alternating V-snap","cue":"Lift one leg at a time and reach towards the raised foot.","easier":"Bend the working knee.","harder":"Slow the return between sides.","youtube":"dFVjNxRREKk","creator":"OPEX Fitness"},
+ copenraise:{"name":"Copenhagen side plank raise","cue":"Support the top leg and lift hips back into line.","easier":"Support the knee and use the lower foot.","harder":"Use a longer lever with a slow descent.","youtube":"HXGuE3Ay5s4","creator":"Live Lean TV Daily Exercises"},
+ pendlay:{"name":"Pendlay row","cue":"Hold a steady hinge and reset the bar on the floor between pulls.","easier":"Raise the start on blocks.","harder":"Pause at the ribs before a full reset.","youtube":"h4nkoayPFWw","creator":"Buff Dudes"},
+ legraise:{"name":"Overhead plate leg raise","cue":"Hold the plate steady and lower legs only while your back stays down.","easier":"Bend knees and remove the weight.","harder":"Lengthen legs and slow each descent.","youtube":"pYiO0sh2E6Y","creator":"Vie Athletics","related":"Plate leg raise variation"},
+ splitjerk:{"name":"Split jerk","cue":"Drive vertically and receive on two tracks before recovering the feet.","easier":"Rehearse footwork with a stick.","harder":"Pause in a balanced split with a coach.","youtube":"PsiO8lZTU2I","creator":"CrossFit"},
+ bandswing:{"name":"Banded kettlebell swing","cue":"Have a coach check band setup and guide the bell back into the hinge.","easier":"Use an unbanded swing.","harder":"Maintain a consistent hip snap against resistance.","youtube":"PN9dppWJcGQ","creator":"Rogue Fitness"},
+ ballthruster:{"name":"Medicine ball thruster","cue":"Stand from the squat and press the ball overhead without releasing.","easier":"Squat with the ball at chest height.","harder":"Link the drive and press smoothly.","youtube":"Y8mvFLTKSUs","creator":"OriGym"},
+ burpover:{"name":"Burpee box-over","cue":"Reset feet after the burpee, cross the box and step down.","easier":"Walk back and step over a low box.","harder":"Jump onto the box with a stable landing.","youtube":"iHy84Cyi0D4","creator":"SMAI"},
+ dbrdl:{"name":"Dumbbell Romanian deadlift","cue":"Keep weights close to thighs as hips travel back.","easier":"Use a short unloaded hinge.","harder":"Lower over three counts.","youtube":"2Xw3ggPWgZ4","creator":"Live Lean TV"},
+ gorillarow:{"name":"Kettlebell gorilla row","cue":"Hinge wide and brace on one bell as the other rows.","easier":"Use a supported one-arm row.","harder":"Alternate rows with minimal torso movement.","youtube":"01z4jm3ClZc","creator":"PureGym"},
+ kbcp:{"name":"Single-arm kettlebell clean & press","cue":"Receive the bell softly against your forearm before pressing.","easier":"Practise a clean to the rack.","harder":"Pause overhead with hips square.","youtube":"qx5AUuLvRMY","creator":"Live Lean TV Daily Exercises"},
+ manmaker:{"name":"Dumbbell man maker","cue":"Brace through the rows and reset feet before the clean and press.","easier":"Separate supported rows and a light squat press.","harder":"Link the parts with stable dumbbells.","youtube":"ZDt_UUBE9RQ","creator":"FITBODY with Julie Lohre"},
+ landpress:{"name":"Single-arm T-bar push press","cue":"Dip with the bar at one shoulder and drive along its arc.","easier":"Use an unloaded landmine press.","harder":"Control the return into the next dip.","youtube":"g2Ylyd_eKpE","creator":"Stark.Health"},
+ arnold:{"name":"Half-kneeling Arnold press","cue":"Start palm facing in and rotate gradually through the press.","easier":"Practise a light neutral-grip press.","harder":"Reverse the rotation slowly.","youtube":"0632vTGux3k","creator":"Travis Tarrant"},
+ apart:{"name":"Band pull-apart","cue":"Reach long and separate hands without lifting shoulders.","easier":"Use a wider grip on a light band.","harder":"Pause when the band reaches your chest.","youtube":"LoBBo1dtY6I","creator":"FITBODY with Julie Lohre"},
+ bridge:{"name":"Banded glute bridge","cue":"Keep knees over feet against band tension as hips rise.","easier":"Remove the band.","harder":"Pause with hips level and knees apart.","youtube":"4oRkPYWV0B8","creator":"Horton Barbell"},
+ deficitrdl:{"name":"Deficit kettlebell RDL","cue":"Stand on a stable platform and hinge only as far as you can control.","easier":"Start from level ground.","harder":"Add a slow pause in the hinge.","youtube":"EF-OIfUdwd8","creator":"Operation Badass"},
+ walking:{"name":"Dumbbell walking lunge","cue":"Take a measured step and push through the whole front foot.","easier":"Use alternating stationary lunges.","harder":"Step through without a balance tap.","youtube":"kRzcRkKy1ns","creator":"Kelly Matthews"},
+ pike:{"name":"Push-up & pike ankle tap","cue":"Finish the press before lifting hips and reaching towards the opposite ankle.","easier":"Separate a bench push-up and standing reach.","harder":"Alternate ankle taps without shifting sideways.","youtube":"_T8_pNUN2oc","creator":"Anthony Magallon","related":"Toe-touch variation"},
+ hipraise:{"name":"Side plank hip raise","cue":"Stack hips and lift away from the floor through the lower side.","easier":"Bend the lower knee.","harder":"Pause in a full straight-leg plank.","youtube":"Fu1RnV3Gpkk","creator":"Howcast"},
+ supinated:{"name":"Underhand barbell row","cue":"Keep palms forward and elbows close as you row towards your waist.","easier":"Use a lighter bar and shorter hinge.","harder":"Pause at the waist without swinging.","youtube":"gk-os7WaD-c","creator":"Live Lean TV Daily Exercises"},
+ zercher:{"name":"Zercher squat","cue":"Cradle the bar in elbow creases and keep it close as you squat.","easier":"Use a goblet squat.","harder":"Pause at depth without folding forwards.","youtube":"_fXBhqQWj64","creator":"PureGym"},
+ kboh:{"name":"Single-arm kettlebell shoulder to overhead","cue":"Start in the rack and drive up without bending sideways.","easier":"Use a lighter bell with coach assistance.","harder":"Hold a stable finish before lowering.","youtube":"GmdaoCY1DeM","creator":"OPEX Fitness"},
+ inclinefly:{"name":"Incline dumbbell chest fly","cue":"Keep shoulder blades against the incline and elbows softly bent.","easier":"Use a smaller arc with light weights.","harder":"Slow the opening phase.","youtube":"ajdFwa-qM98","creator":"Howcast"},
+ vertical:{"name":"Seated vertical jump","cue":"Drive from seated to a vertical jump and absorb the landing.","easier":"Rise onto toes from a seat.","harder":"Hold the landing without a second step.","youtube":"3x_mz9qztMI","creator":"Catalyst Athletics"},
+ ballcarry:{"name":"Medicine ball shuttle carry","cue":"Hug the ball close and take small steps around each turn.","easier":"Walk a shorter straight line.","harder":"Add controlled changes of direction.","youtube":"6mapBZlyjpk","creator":"Core Blend Training"},
+ ballsquat:{"name":"Medicine ball squat","cue":"Keep the ball against your chest and weight through both feet.","easier":"Squat to a high box without the ball.","harder":"Pause at depth before standing.","youtube":"bZWr_YzdLB8","creator":"FITBODY with Julie Lohre"},
+ platethruster:{"name":"Plate thruster","cue":"Drive out of the squat before pressing the plate overhead.","easier":"Practise a squat and reach without weight.","harder":"Connect the squat and press in one movement.","youtube":"MMPBdt0I2Xc","creator":"PLAE"},
+ anchored:{"name":"Anchored sit-up","cue":"Secure feet and curl up without pulling on the neck.","easier":"Use a short reach towards knees.","harder":"Lower over three counts.","youtube":"CBL_WRQjvuY","creator":"OPEX Fitness"},
+ chop:{"name":"High-to-low cable woodchop","cue":"Turn through your upper body and hips as the handle moves diagonally.","easier":"Use a short unloaded diagonal reach.","harder":"Slow the return against resistance.","youtube":"Qx9V1zuzSVA","creator":"MenoMojo"},
+ dbhang:{"name":"Dumbbell hang power clean","cue":"Hinge above knees, drive through hips and turn elbows under.","easier":"Practise with one light dumbbell.","harder":"Catch both weights in a stable quarter squat.","youtube":"qMM0AJVRIh4","creator":"Live Lean TV Daily Exercises"},
+ floorpush:{"name":"Push-up","cue":"Keep shoulders and hips rising together from the floor.","easier":"Place hands on a stable bench.","harder":"Pause above the floor before pressing.","youtube":"lVNzuIArliA","creator":"Howcast"},
+ fullplank:{"name":"Forearm plank","cue":"Place elbows below shoulders and hold a straight line through heels.","easier":"Bring knees down.","harder":"Move elbows a little further forward.","youtube":"3QZlgJ40LfU","creator":"Hospital for Special Surgery"},
+ bulgarian:{"name":"Dumbbell Bulgarian split squat","cue":"Rest the rear foot on a low bench and plant the whole front foot.","easier":"Keep both feet on the floor.","harder":"Add a pause in the split stance.","youtube":"6FWMJ57rWJE","creator":"Fitness Lab"},
+ jerkpower:{"name":"Power jerk","cue":"Drive straight up and receive with knees bent and feet parallel.","easier":"Practise a push press with a stick.","harder":"Hold a balanced catch before standing.","youtube":"ZslkwzxEt7Y","creator":"PureGym"},
+ halfbox:{"name":"Half burpee & dumbbell box step-up","cue":"Reset your feet and stand with stable weights before stepping up.","easier":"Separate a step-back and low step-up.","harder":"Connect the two parts with a smooth reset.","youtube":"mx6k2ojwIj8","creator":"ashleybordenfitness","related":"Related dumbbell burpee step-over"},
+ kbrackrev:{"name":"Kettlebell rack reverse lunge","cue":"Hold the rack steady as you take a measured step back.","easier":"Use an unloaded reverse lunge.","harder":"Add a controlled pause in the lunge.","youtube":"efSIg8NTcSQ","creator":"OPEX Fitness"},
+ kbffe:{"name":"Elevated goblet reverse lunge","cue":"Hold the weight at chest level and keep the front foot flat on the step.","easier":"Remove the weight and step.","harder":"Slow the descent with a steady torso.","youtube":"VCUpB-ItxEs","creator":"Fitness Lab"},
+ feethip:{"name":"Foot-elevated single-leg hip thrust","cue":"Press the raised heel down and keep the pelvis square.","easier":"Start with both feet on the floor.","harder":"Pause at the top without arching.","youtube":"KKAPG_5GwUs","creator":"Live Lean TV Daily Exercises"},
+ bandplyo:{"name":"Band-assisted plyometric push-up","cue":"Have the coach check the band and catch with soft elbows.","easier":"Use a slow assisted push-up.","harder":"Reduce assistance while keeping the landing controlled.","youtube":"E_vOecvYVPQ","creator":"Core Blend Training"},
+ singlekb:{"name":"Single-leg kettlebell RDL","cue":"Send the free heel back and keep the bell close to the standing leg.","easier":"Use the rear toe for support.","harder":"Balance through a slow return.","youtube":"ERiup8Ag3yc","creator":"Girls Gone Strong | Women's Health & Fitness"},
+ ballw:{"name":"Squat clean wall ball","cue":"Receive the ball in a squat and drive through your legs before the throw.","easier":"Practise a medicine ball clean without the throw.","harder":"Link the catch, squat and throw with coach guidance.","youtube":"VCIIRdtUdoM","creator":"BBB Gyms - Body By Brando"},
+ elevdip:{"name":"Feet-elevated box dip","cue":"Keep hips near the box and use a comfortable elbow bend.","easier":"Place feet on the floor.","harder":"Lower slowly without shoulders rolling forward.","youtube":"4O0tyU6pXJE","creator":"Live Lean TV Daily Exercises"},
+ seatraise:{"name":"Seated dumbbell lateral raise","cue":"Sit tall and lead with slightly bent elbows.","easier":"Use shorter levers with bent arms.","harder":"Pause briefly before lowering.","youtube":"xDrYB81QXmY","creator":"PureGym"},
+ seatcurl:{"name":"Seated dumbbell curl","cue":"Keep ribs stacked and elbows still as you curl.","easier":"Alternate arms with light weights.","harder":"Lower both dumbbells in three counts.","youtube":"ghl0bfn-hA0","creator":"MyTrainingPRO"},
+ abtwist:{"name":"Plate Russian twist","cue":"Turn your chest and the plate together with feet grounded.","easier":"Practise without the plate.","harder":"Pause at each side with a steady pelvis.","youtube":"8ohhG1Y4tzU","creator":"Live Lean TV Daily Exercises"},
+ foojump:{"name":"Elevated alternating jump lunge","cue":"Check the step and landing with your coach before alternating.","easier":"Use a front-foot elevated lunge without jumping.","harder":"Add a small switch with a coached landing.","youtube":"3AtgsBxp9JU","creator":"Hammer Fitness","related":"Elevated lunge without the jump"},
+ airbike:{"name":"Air bike","cue":"Adjust the seat with your coach, then push and pull the handles in rhythm with your legs.","easier":"Start at an easy pace with a short effort.","harder":"Hold an even pace through repeated intervals.","youtube":"BpTw9S4QLYI","creator":"West London CrossFit"},
+};
 const A_DAILY=BLOCK_MOVES.map((week,i)=>week.map(([profile,title,guides,warm,cool],d)=>{
  const date=addDays(PLAN[i].start,d),key=i+'.'+d,stem='a'+date.replaceAll('-','');
  const [region,prep,release,extraPre,extraPost]=A_FOCUS[profile];
- const context={i,d,key,date,title,region,prep,release,ids:guides.split(' '),pre:stem+'pre',post:stem+'post'};
+ const context={i,d,key,date,title,region,prep,release,ids:CLASS_LISTS[i*6+d].split(' '),focusIds:guides.split(' '),pre:stem+'pre',post:stem+'post'};
  const pre='march '+warm,post=cool+' breathing';
  const active='steptouch circles reachacross highmarch sideweight';
  const ease='march circles sidebend forearmturn reachacross';
@@ -4671,13 +4974,13 @@ function blockDay(key){
  const w=PLAN[i],x=A_DAILY[i][d],{date,ids}=x,session=A_SESSIONS[d];
  const mark=A_MILESTONES.find(x=>x[1]===i&&x[2]===d);
  const related=window.EVENTS.filter(e=>e.date===date&&e.status!=='review');
- const workshop=({hangclean:7,powerclean:7,t2b:5,stoh:2,bench:2,press:2,pullup:4,deadlift:1,rdl:1,frontsquat:0,backsquat:0,squat:0,goblet:0,lunge:3,stepup:3,swing:6,running:8,ski:8,rower:8})[ids[0]]??9;
+ const workshop=({hangclean:7,powerclean:7,t2b:5,stoh:2,bench:2,press:2,pullup:4,deadlift:1,rdl:1,frontsquat:0,backsquat:0,squat:0,goblet:0,lunge:3,stepup:3,swing:6,running:8,ski:8,rower:8})[x.focusIds[0]]??9;
  panel(sheet,'article day-guide',session.toUpperCase()+' · '+niceDay(date),`<div class="workout-note"><strong>${A_DAYS[d]} · ${PHASES[w.phase]} week ${w.week}</strong><span>${esc(x.title)}</span></div>
  <div class="paired">${setRow(workoutKey(x,'pre'),'Warm up',x.prep,ic('Zap',22))}
  ${setRow(workoutKey(x,'post'),'Cool down',x.release,ic('Wind',22))}</div>
  <p class="small">Choose 5, 10 or 15 minutes. The warm-up is extra preparation before your coach leads the class.</p>
  ${mark?`<div class="cue">${mark[3]}</div><p>Work towards the reps or agree on a supervised test with your coach. A lighter practice set is always an option.</p>`:''}
- <h3>Related movement guides</h3>${join(ids.map(id=>labRow(id,TECH[id].cue)))}
+ <h3>Class movements · ${ids.length}</h3><p class="class-hint">Includes alternatives and finishers. Tap for a demo, coaching cue, regression and progression.</p>${classGrid(x)}
  <p class="small">Your station may use a different variation or equipment. Follow your coach for the full session, warm-up, loads and alternatives.</p>
  ${setRow('workshop:'+workshop,'Related Skills Club guide',WEEKS[workshop].title,ic('Dumbbell'))}
  ${join(related.map(e=>setRow('event:'+e.id,esc(e.name),'View details and reminders',ic('CalendarDays'))))}`,
@@ -5027,11 +5330,11 @@ function lab(){
 }
 function labResults(query){
  const q=searchWords(query);
- const ids=Object.keys(TECH).map(key=>[searchScore(q,TECH[key].name,labTerms(key)),key]).filter(([score])=>score).sort(([a],[b])=>b-a);
- if(q)return `<div class="sequence">${ids.length?join(ids.map(([,key])=>labRow(key))):'<p class="muted">No matching movements. Try a shorter name or ask a coach.</p>'+resetSearch()}</div>`;
+ const ids=[...Object.keys(TECH),...Object.keys(CLASS_LIBRARY)].map(key=>[searchScore(q,classMove(key).name,TECH[key]?labTerms(key):key),key]).filter(([score])=>score).sort(([a],[b])=>b-a);
+ if(q)return `<div class="sequence">${ids.length?join(ids.map(([,key])=>TECH[key]?labRow(key):setRow("classmove:"+key,esc(classMove(key).name),"Video, coaching cue and options",ic("CirclePlay")))):'<p class="muted">No matching movements. Try a shorter name or ask a coach.</p>'+resetSearch()}</div>`;
  const picks=workoutOn(qldToday())?.ids;
  const featured=picks?.length?picks:['powerclean','squat','deadlift'];
- return `<div class="quick-skills"><h2>${picks?.length?'In today’s workout':'Start here'}</h2><div>${join(featured.map(key=>action('skill:'+key,ic(clipFor('skill'+key)?'CirclePlay':'BookOpen',18)+esc(TECH[key].name),'chip')))}</div></div>
+ return `<div class="quick-skills"><h2>${picks?.length?'In today’s workout':'Start here'}</h2><div>${join(featured.map(key=>action('classmove:'+key,ic('CirclePlay',18)+esc(classMove(key).name),'chip')))}</div></div>
  <h2 class="lab-heading">Browse by movement</h2>
  <div class="moves lab-grid">${join(Object.entries(FAMILIES).map(([f,[name,icon,list]])=>shortcut('group:'+f,icon,name,list.map(id=>TECH[id].name).join(' · '))))}</div>`
 }
@@ -5185,14 +5488,56 @@ function routineButton(key,name,icon,detail){
 function hubCard(key,name,photo,note){
  return action(key,`<span class="photo ${photo}"></span><span class="hub-title"><strong>${name}</strong><small>${note}</small></span>${ic('ChevronRight',19)}`,'hub-card')
 }
-function home(){
+function classMove(id){
+ if(id==='bike')return {...TECH.bike,name:'BikeErg'};
+ return CLASS_LIBRARY[id]||TECH[id]
+}
+function classGuide(id){
+ const m=classMove(id);if(!m)return;
+ const clip=CLASS_LIBRARY[id]||clipFor('skill'+id);
+ const note=m.related?'<p class="variant"><strong>Related demo</strong> · '+esc(m.related)+'. Ask your coach to show the class version.</p>':'';
+ panel(sheet,'article class-guide',esc(m.name),`
+ <div class="guide-copy">
+ <div><strong>Coaching cue</strong><p>${esc(m.cue)}</p></div>
+ <div><strong>Regression · make it easier</strong><p>${esc(m.easier)}</p></div>
+ <div><strong>Progression · with your coach</strong><p>${esc(m.harder)}</p></div>
+ </div>
+ ${note}${demo('class'+id,false,clip&&{...clip,title:clip.title||(m.related?'Related demonstration':m.name)})}
+ ${TECH[id]?setRow('skill:'+id,'Full technique guide','Setup, practice and common mistakes',ic('BookOpen')):''}
+ <p class="small">Agree on the version and load with your coach before you start. Stop if a movement hurts.</p>`,'','Class movements')
+}
+function classGrid(x){
+ return `<div class="class-grid">${join(x.ids.map(id=>action('classmove:'+id,ic('CirclePlay',20)+'<span>'+esc(classMove(id).name)+'</span>','motion')))}</div>`
+}
+function classBoard(x,day,selected){
+ const {i,d,date}=x,week=A_DAILY[i],focus=A_WEEKS[i],name=A_SESSIONS[d].toUpperCase();
+ const label=date===day?'Today’s workout':date<day?'Past workout':'Class preview';
+ const dateText=new Intl.DateTimeFormat('en-AU',{weekday:'long',day:'numeric',month:'short',timeZone:'UTC'}).format(Date.parse(date+'T00:00Z'));
+ const step=(offset,icon,title)=>action('viewclass:'+(i+offset)+'.'+d,ic(icon,19),'week-step','aria-label="'+title+'"'+(A_DAILY[i+offset]?'':' disabled'));
+ return `<section class="daily-banner"><div class="wrap"><div class="daily-copy">
+ <div class="eyebrow" aria-live="polite">${slashes}${label} · ${dateText}</div>
+ <h1>${name}<span>.</span></h1><p>${esc(x.title)}</p>
+ <div class="day-tools">${action('aday:'+x.key,'View workout'+ic('ChevronRight',16),'day-primary')}${action('filtercal:all',ic('CalendarDays',16)+' Calendar','day-change')}</div>
+ </div></div></section>
+ <section class="wrap class-board" aria-label="Class guide">
+ <div class="week-row">${step(-1,'ChevronLeft','Previous week')}<div><strong>Week ${i+1} · ${esc(focus[0])}</strong><small>${niceDay(week[0].date)} – ${niceDay(week[5].date)} · ${PHASES[PLAN[i].phase]}</small></div>${step(1,'ChevronRight','Next week')}</div>
+ <div class="class-dates">${join(week.map(o=>action('viewclass:'+o.key,'<small>'+A_DAYS[o.d].slice(0,3)+'</small><strong>'+Number(o.date.slice(-2))+'</strong>','class-date','aria-pressed="'+(o.key===x.key)+'" aria-label="'+A_DAYS[o.d]+' '+niceDay(o.date)+' '+A_SESSIONS[o.d]+'"'+(o.date===day?' aria-current="date"':''))))}</div>
+ <div class="hub-heading"><h2>Class movements <span>· ${x.ids.length}</span></h2>${selected?action('viewclass:reset','Reset date','link'):action('pickday:'+i,'All workouts'+ic('ChevronRight',15),'link')}</div>
+ <p class="class-hint">Tap for a video, coaching cue, regression and progression. Includes class alternatives.</p>
+ ${classGrid(x)}
+ </section>`
+}
+function home(key=''){
  const day=qldToday(),today=workoutOn(day),early=beforeBlockA(day),next=upcoming(day)[0];
+ const chosen=key&&A_DAILY.flat().find(x=>x.key===key);
+ const activeClass=chosen||today||A_DAILY.flat().find(x=>x.date>day);
  el.dataset.day=day;
  el.dataset.nextEvent=next?.id||'';
- el.innerHTML=`${daySummary(day,today,early)}
+ el.innerHTML=`${activeClass?classBoard(activeClass,day,chosen):daySummary(day,today,early)}
  <div class="wrap hub">
  <section class="training-lane" aria-labelledby="start-heading">
  <div class="hub-heading"><h2 id="start-heading">Today’s routines</h2>${early?action('pickday','Preview workouts'+ic('ChevronRight',16),'link'):''}</div>
+ ${early?'<p class="class-hint">'+(previewWeek(day)?'Get ready for Block A':'Ease back in')+'. Class guides start on 11 January.</p>':''}
  <div class="day-options">
  ${routineButton(today?workoutKey(today,'pre'):'routine:pre-5','Warm up','Zap','Before class')}
  ${routineButton(today?workoutKey(today,'post'):'routine:post-5','Cool down','Wind','After class')}
@@ -5308,6 +5653,8 @@ function infoAction(key,p,node){
  case 'maptime':mapMinutes=+p;mapUpdate();break;
  case 'injury':safety();break;
  case 'barbell':barbell();break;
+ case 'classmove':classGuide(p);break;
+ case 'viewclass':home(p);window.scrollTo(0,0);$('.class-date[aria-pressed="true"]')?.focus({preventScroll:true});break;
  case 'skill':skillView(p);break;
  case 'workshop':workshop(+p);break;
  case 'yogaguide':yogaGuide(+p);break;
@@ -5501,8 +5848,8 @@ function stopMedia(root){
  })
 }
 const ytButton=key=>action('loadyt:'+key,ic('CirclePlay',20)+'Load YouTube video','button soft wide');
-function demo(id,open=false){
- const d=clipFor(id);if(!d)return '';
+function demo(id,open=false,d=clipFor(id)){
+ if(!d)return '';
  const name=d.title||MEDIA[id]?.name||'Demonstration',title=esc(name),credit=esc(creditFor(d));
  const video=d.youtube?`${served()?`<div class="yt-slot" data-title="${title}" data-key="${esc(d.youtube)}">${open?youtubePlayer(d.youtube,name):ytButton(d.youtube)}</div>${youtubeLink(d.youtube)}`:youtubeLink(d.youtube,'Watch on YouTube','button soft wide')}
  <p class="small">${served()?'YouTube may show ads. If the player is blocked, open YouTube or use the written guide.':'This file opens YouTube in a separate tab. Return here for the written guide.'}</p>`:
@@ -5607,6 +5954,7 @@ function guideIndex(){
   add('pelvic','Pelvic health & returning after birth','Questions for a health professional','Heart','pregnancy postnatal postpartum');
   add('safety','Move safely','Advice and sources','ShieldCheck','stop pain injury');
   add('plan','Training plan','Browse the 2027 blocks and phases','Layers','week programme block a b c d');
+  for(const [key,m] of Object.entries(CLASS_LIBRARY))add('classmove:'+key,m.name,'Class movement · video and options','CirclePlay','technique regression progression '+key);
   for(const [key,m] of Object.entries(TECH))add('skill:'+key,m.name,'Technique guide','Dumbbell',labTerms(key)+' form');
   for(const [key,m] of Object.entries(MOVES))add('move:'+key,m.name,'Exercise · '+m.area,'Activity',key+' '+m.kit);
   for(const [key,r] of Object.entries(ROUTINES)){
