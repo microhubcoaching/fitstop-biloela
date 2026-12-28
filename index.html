@@ -194,6 +194,8 @@ details[open] summary svg{transform:rotate(180deg)}
 #notice,.feedback{position:fixed;z-index:12;left:50%;transform:translateX(-50%);bottom:8%;max-width:90vw;min-width:max-content;background:white;color:#101215;border-radius:9px;padding:12px 18px;font-size:.92rem;font-weight:600;box-shadow:0 10px 30px #0004}
 #notice:empty,.feedback:empty{display:none}
 .demo{width:100%;display:block;aspect-ratio:16/9;max-height:42vh;object-fit:contain;border:none;border-radius:12px;background:#050505}
+
+[data-youth-day] [hidden]{display:none!important}
 </style>
 <style>.hero h1 b{font-weight:inherit}
 @media(max-width:580px){.hero h1 b{display:block}.hero .wrap.hero-content{position:relative}.hero:before{background-position:40% center}}
@@ -5713,10 +5715,37 @@ function trackWeek(i,title,dates,body,open=false){
 function juniorDates(i){const tue=addDays(TRACKS.youth.first,i*7);return 'Tue '+niceDay(tue)+' or Thu '+niceDay(addDays(tue,2))}
 function juniorSignup(groups){
  const ready=groups.length===2&&groups[0].url!==groups[1].url&&groups.every(({url,ages})=>ages&&/^https:\/\/buy\.stripe\.com\/[A-Za-z0-9_-]+$/.test(url)&&!url.includes('/test_'));
- return `<section class="track-sign"><h2>Enrol your child</h2>${ready?'<p>Choose your child’s age group. Pay $275 once for all eight sessions ($250 + $25 GST). Please use a separate checkout for each child.</p>'+join(groups.map(({day,ages,url})=>`<a class="button wide" href="${esc(url)}" rel="noopener noreferrer">${esc(day)} · ${esc(ages)} · Pay with Stripe ${ic('ExternalLink',16)}</a>`)):'<p>We’ll share booking details here when places open.</p><button class="button wide" type="button" disabled>Registration opening soon</button>'}</section>`
+ return `<section class="track-sign"><h2>Enrol your child</h2>${ready?'<p><strong>Each group will only go ahead if all 20 places are filled.</strong> Pay $275 per child for eight sessions ($250 + $25 GST). Please pay separately for each child.</p>'+join(groups.map(({day,ages,url})=>`<div data-youth-day="${esc(day.toLowerCase())}" style="margin-top:20px"><strong>${esc(day)} · ${esc(ages)}</strong><div data-paid role="status" style="font-size:14px;margin:6px 0">Check availability at checkout</div><progress style="width:100%;height:10px;accent-color:#e9572b" aria-label="${esc(day)} paid places" max="20" hidden></progress><a class="button wide" href="${esc(url)}" rel="noopener noreferrer">${esc(day)} · ${esc(ages)} · Pay with Stripe ${ic('ExternalLink',16)}</a><div data-full hidden style="margin:8px 0;padding:12px;text-align:center;background:#33373b;color:white;font-weight:bold">Full</div></div>`)):'<p>We’ll share booking details here when places open.</p><button class="button wide" type="button" disabled>Registration opening soon</button>'}</section>`
+}
+function updateYouthPlaces(group, count) {
+ const paid=group.querySelector('[data-paid]'), bar=group.querySelector('progress'), link=group.querySelector('a'), full=group.querySelector('[data-full]');
+ if(!Number.isInteger(count)||count<0||count>20){
+   if(!link.hidden){paid.textContent='Check availability at checkout';bar.hidden=true}
+   return
+ }
+ paid.textContent=count+' / 20 paid · '+(count===20?'Full':(20-count)+(count===19?' place left':' places left'));
+ bar.hidden=false;bar.value=count;
+ link.hidden=count===20;full.hidden=count!==20;
+}
+function watchYouthPlaces() {
+ const cards=Array.from(document.querySelectorAll('[data-youth-day]'));
+ if(!cards.length||typeof fetch!=='function')return;
+ async function refresh(){
+  if(!cards[0].isConnected)return;
+  if(!document.hidden){
+   let totals;
+   try{
+    const request=await fetch('https://microhub.com.au/wp-json/mh-fitstop/v1/places',{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(9000)});
+    if(request.ok)totals=await request.json();
+   }catch{}
+   for(const card of cards) updateYouthPlaces(card,totals?.connected===true?totals[card.dataset.youthDay]:null)
+  }
+  if(cards[0].isConnected)setTimeout(refresh,30000)
+ }
+ refresh()
 }
 function publicOutline(id){
- if(id==='youth')return `<h2>What they’ll learn</h2><div class="track-list">${join(JUNIOR_TOPICS.map(([name,desc],i)=>trackWeek(i,name,juniorDates(i),'<p>'+desc+'</p>',i===0)))}</div>${juniorSignup(YOUTH_CHECKOUT)}${trackLock('Full session plans locked')}`;
+ if(id==='youth')return `${juniorSignup(YOUTH_CHECKOUT)}<h2>What they’ll learn</h2><div class="track-list">${join(JUNIOR_TOPICS.map(([name,desc],i)=>trackWeek(i,name,juniorDates(i),'<p>'+desc+'</p>',i===0)))}</div>${trackLock('Full session plans locked')}`;
  if(id==='run-plan')return `<h2>Choose your distance</h2><div class="track-list">${join([['5 km','Walk and jog','Start with short jogs and walking breaks. Walking the whole course is an option.'],['10 km','Build endurance','For runners already comfortable covering about 4 km. Build distance with easier weeks along the way.'],['21 km','Experienced runners','For regular runners already comfortable over 7 km. You’ll need an established midweek running routine as well as Sundays. Speak to a coach about your weekly training.']].map(([km,title,desc])=>`<details class="track-week"><summary><span>${km}</span><strong>${title}</strong></summary><div class="track-body"><p>${desc}</p></div></details>`))}</div>${trackLock('Weekly runs locked until release')}`;
  return `<h2>Inside the club</h2><p>Compare a floor start with a hang start, practise a safe rack setup and learn how to choose a version you can repeat with control. Each week you’ll leave with one cue for class.</p>${trackLock('Weekly workshops locked until release')}`
 }
@@ -5728,6 +5757,7 @@ function showTrack(id){
  ${local&&id!=='run-plan'?'':`<div class="track-facts">${join(t.facts.map(f=>'<span>'+f+'</span>'))}</div>
  <p>${t.intro}</p>`}${local?coachTrack(id):publicOutline(id)}
  <a class="track-back" href="#routines">‹ Back to Home</a></div>`
+ if(id==="youth"&&!local)watchYouthPlaces()
 }
 </script>
 
