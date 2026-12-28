@@ -1351,19 +1351,19 @@ html:not([data-studio]) dialog.panel .pad{padding-bottom:20px}
 .class-date[aria-current]{border-color:#d74919}
 .class-date[aria-pressed=true]{background:#1c2230;border-color:#1c2230;color:#fff;box-shadow:inset 0 -4px #ed5926}
 .class-board .hub-heading{margin:0;min-height:39px}
-.class-board h2 span{color:#747970}
-.class-hint{color:#52574f;font-size:.9rem;line-height:1.4;margin:0 0 11px}
+.class-board h2 span{color:var(--muted)}
+.class-hint{color:var(--muted);font-size:.9rem;line-height:1.4;margin:0 0 11px}
 .class-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
 .motion{padding:12px;min-height:53px;justify-content:flex-start;gap:9px;font-size:.94rem;text-align:left;font-weight:700;line-height:1.22;overflow-wrap:anywhere}
-.motion svg{color:#c34215;flex:none}
+.motion svg,.week-step svg{color:#b9380c;flex:none}
 .motion:hover,.week-step:enabled:hover,.class-date[aria-pressed=false]:hover{border-color:#bb4014;background:#fff6ee}
 .class-board button:focus-visible,.motion:focus-visible{outline:3px solid #c94a1d;outline-offset:2px}
 .class-board+.hub{border-top:1px solid #dcdcd8;padding-top:13px;margin-top:19px}
 .guide-copy{display:grid;gap:9px;margin:15px 0}
 .guide-copy>div,.class-guide .variant{background:#f1f1ee;padding:13px 16px;border-radius:9px;color:#1c2230}
 .guide-copy>div:first-child{background:#fff0e8;border-left:4px solid #e45925}
-.guide-copy p{margin:4px 0 0;font-size:1rem;line-height:1.4}
-.class-guide .variant{font-size:.93rem}
+.class-guide .guide-copy p{color:#242936;margin:4px 0 0;font-size:1rem;line-height:1.4}
+.class-guide .pad p.variant{font-size:.93rem;color:#242936}
 @media(max-width:700px){
  .class-dates,.class-grid{gap:6px}
  .class-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
