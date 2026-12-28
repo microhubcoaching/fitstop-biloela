@@ -1449,6 +1449,34 @@ body:has(#main[data-program-view=yes]) #header nav a[aria-current]:after{backgro
  .track-back,.p-actions,.p-tools{display:none}
 }
 .track-box .p-jump{min-height:44px;text-align:left;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+
+/* Youth enrolment page */
+#fy27{background:#f6f5f1;color:#212532;font:16px/1.5 Arial,Helvetica,sans-serif;padding:0}
+#fy27 *{box-sizing:border-box}#fy27 [hidden]{display:none!important}#fy27 .fy-in{max-width:1020px;margin:auto}
+#fy27 .fy-top,#fy27 .fy-contacts,#fy27 .fy-pay,#fy27 .fy-intro{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+#fy27 .fy-top{padding:26px 0;border-bottom:1px solid #dddcd4}#fy27 .fy-top img{height:32px;width:136px;object-fit:cover;object-position:center 56%}
+#fy27 .fy-top,#fy27 .fy-day,#fy27 .fy-term{font-size:12px;letter-spacing:1.45px;text-transform:uppercase;font-weight:800}
+#fy27 .fy-intro{padding:32px 0 23px}#fy27 h1,#fy27 h2,#fy27 p{margin:0;color:inherit;font-family:inherit;letter-spacing:normal;line-height:1.45;text-transform:none}
+#fy27 h1,#fy27 h2{font-weight:800;letter-spacing:-.04em;line-height:1.08}#fy27 h1{font-size:clamp(36px,5.5vw,62px);margin-bottom:8px}#fy27 h2{font-size:clamp(28px,4vw,38px);margin:6px 0 10px}
+#fy27 .fy-price strong{display:block;font-size:26px;letter-spacing:-.04em}#fy27 .fy-rule{padding:14px 18px;background:#ffe8dc;border-left:4px solid #eb5624;border-radius:0 10px 10px 0}
+#fy27 .fy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:22px 0 16px}#fy27 article{display:flex;flex-direction:column;background:white;border:1px solid #e1e0d8;border-radius:20px;padding:clamp(22px,3vw,34px);margin:0;box-shadow:0 8px 20px #21253205}
+#fy27 .fy-day{color:#a6370e}#fy27 .fy-dates{font-size:16px;font-weight:700}#fy27 article p{margin:14px 0 22px;color:#50555c}#fy27 .fy-bottom{margin-top:auto;border-top:1px solid #eeeae4;padding-top:18px;font-weight:700}
+#fy27 progress{display:block;border:0;border-radius:20px;overflow:hidden;background:#eeede8;accent-color:#ef5926;height:9px;width:100%;margin:10px 0 0}#fy27 progress::-webkit-progress-bar{background:#eeede8}#fy27 progress::-webkit-progress-value{background:#ef5926}
+#fy27 .fy-pay,#fy27 .fy-full{margin-top:18px;background:#212532;color:white;text-decoration:none;padding:14px 20px;border-radius:10px;font-size:17px;text-align:center}#fy27 .fy-pay:hover,#fy27 .fy-pay:focus{background:#a33710}#fy27 .fy-full{background:#e1ebda;color:#20482d}
+#fy27 .fy-note,#fy27 .fy-contacts{color:#545960;font-size:15px}#fy27 .fy-weeks{margin:28px 0;border-block:1px solid #dad9d2;padding:18px 0}#fy27 .fy-weeks>summary{cursor:pointer;font-size:19px;font-weight:700}
+@media(max-width:710px){#fy27 .fy-grid{grid-template-columns:1fr}#fy27 .fy-top{padding:16px 0;font-size:10px}#fy27 .fy-intro{padding:22px 0 16px}#fy27 .fy-price strong{font-size:22px}#fy27 .fy-top img{width:110px;height:28px}#fy27 .fy-grid{gap:14px}}
+
+#fy27 .fy-top{padding:0;min-height:48px}
+#fy27 .fy-top a{font-size:14px;text-transform:none;letter-spacing:0;padding:12px 0}
+#fy27 .fy-note{max-width:none}
+#fy27 .fy-weeks .track-list{margin-top:18px}
+#fy27 .fy-contacts a{text-decoration:underline;text-underline-offset:3px}
+#fy27 article h2,#fy27 .fy-intro h1{font-family:Arial,Helvetica,sans-serif;font-weight:900}
+#fy27 .fy-pay span{font-size:20px;line-height:1}
+#fy27 .fy-grid article{min-width:0}
+.wrap.track-shell.youth-enrolment{width:min(1020px,90%);padding-bottom:30px}
+@media(min-width:711px) and (max-width:830px){#fy27 .fy-grid{gap:16px}#fy27 .fy-dates{font-size:15px}#fy27 .fy-intro{padding-top:22px}#fy27 .fy-price strong{font-size:24px}#fy27 .fy-intro p{font-size:15px}}
+@media(max-width:440px){#fy27 .fy-top{font-size:10px;letter-spacing:.6px}#fy27 .fy-price{display:flex;align-items:baseline;gap:3px 12px;flex-wrap:wrap;font-size:14px}#fy27 .fy-dates{font-size:15px}#fy27 .fy-weeks>summary{font-size:17px}}
 </style>
 <!-- ISC License
 
@@ -5662,8 +5690,8 @@ function findAll(){
 <script>'use strict';
 // Only teasers belong in the member bundle. No timetable unlock or client-side passcode.
 const YOUTH_CHECKOUT = [
- {day:'Tuesday',ages:'Ages 7–11',url:'https://buy.stripe.com/7sY00jbjn5s16OQ1rp1440o'},
- {day:'Thursday',ages:'Ages 12–15',url:'https://buy.stripe.com/6oUfZh1IN7A9ddeeeb1440n'}
+ {day:'Tuesday',dates:'2 Feb – 23 Mar · 3.15–4.15 pm',copy:'Children practise balance, coordination and teamwork through games, short challenges and partner activities.',ages:'Ages 7–11',url:'https://buy.stripe.com/7sY00jbjn5s16OQ1rp1440o'},
+ {day:'Thursday',dates:'4 Feb – 25 Mar · 3.15–4.15 pm',copy:'Teens learn how to squat, hinge, push and pull with control. Coaches adapt each movement to their experience.',ages:'Ages 12–15',url:'https://buy.stripe.com/6oUfZh1IN7A9ddeeeb1440n'}
 ];
 const TRACKS = {
  'barbell-plan':{name:'Barbell Fundamentals',label:'Skills Club',icon:'Dumbbell',tags:'barbells olympic lift lifting wednesday foundations',colour:'#CDCCBD',detail:'Wednesdays · 6.30 pm',dates:'13 Jan – 17 Mar',first:'2027-01-13',
@@ -5715,7 +5743,27 @@ function trackWeek(i,title,dates,body,open=false){
 function juniorDates(i){const tue=addDays(TRACKS.youth.first,i*7);return 'Tue '+niceDay(tue)+' or Thu '+niceDay(addDays(tue,2))}
 function juniorSignup(groups){
  const ready=groups.length===2&&groups[0].url!==groups[1].url&&groups.every(({url,ages})=>ages&&/^https:\/\/buy\.stripe\.com\/[A-Za-z0-9_-]+$/.test(url)&&!url.includes('/test_'));
- return `<section class="track-sign"><h2>Enrol your child</h2>${ready?'<p><strong>Each group will only go ahead if all 20 places are filled.</strong> Pay $275 per child for eight sessions ($250 + $25 GST). Please pay separately for each child.</p>'+join(groups.map(({day,ages,url})=>`<div data-youth-day="${esc(day.toLowerCase())}" style="margin-top:20px"><strong>${esc(day)} · ${esc(ages)}</strong><div data-paid role="status" style="font-size:14px;margin:6px 0">Check availability at checkout</div><progress style="width:100%;height:10px;accent-color:#e9572b" aria-label="${esc(day)} paid places" max="20" hidden></progress><a class="button wide" href="${esc(url)}" rel="noopener noreferrer">${esc(day)} · ${esc(ages)} · Pay with Stripe ${ic('ExternalLink',16)}</a><div data-full hidden style="margin:8px 0;padding:12px;text-align:center;background:#33373b;color:white;font-weight:bold">Full</div></div>`)):'<p>We’ll share booking details here when places open.</p><button class="button wide" type="button" disabled>Registration opening soon</button>'}</section>`
+ if(!ready)return '<button disabled>Enrolment unavailable</button>'
+ return `<div id="fy27"><div class="fy-in">
+<div class="fy-top">${local?'':'<a href="#programs">‹ All programs</a>'}<span>Biloela · Term 1 2027</span></div>
+<div class="fy-intro"><div>${local?'<h2>Youth Program</h2>':'<h1>Youth Program</h1>'}<p>Eight weeks at Fitstop Biloela. One hour each week.</p></div><div class="fy-price"><strong>$275 per child</strong>$250 + $25 GST for the term</div></div>
+<div class="fy-rule"><strong>Each group needs 20 paid enrolments to go ahead.</strong> If your child’s group doesn’t fill, that group won’t run.</div>
+<div class="fy-grid">${join(groups.map(({day,ages,url,dates,copy})=>`
+ <article data-youth-day="${esc(day.toLowerCase())}">
+  <div class="fy-day">${esc(day)}s</div><h2>${esc(ages)}</h2>
+  <div class="fy-dates">${esc(dates||'')}</div><p>${esc(copy||'')}</p>
+  <div class="fy-bottom">
+   <div data-paid role="status">Check availability at checkout</div>
+   <progress aria-label="${esc(day)} paid places" max="20" hidden></progress>
+   <a class="fy-pay" href="${esc(url)}" aria-label="Pay for ${esc(day)} · ${esc(ages)} with Stripe" rel="noopener noreferrer">Pay for ${esc(day)} <span aria-hidden="true">↗</span></a>
+   <div class="fy-full" data-full hidden>Full</div>
+  </div>
+ </article>`))}</div>
+<p class="fy-note">Choose your child’s age group and pay securely through Stripe. Use a parent or carer’s name and email. Complete a separate payment for each child.</p>
+<details class="fy-weeks"><summary>What will my child learn each week?</summary>
+ <div class="track-list">${join(JUNIOR_TOPICS.map(([name,desc],i)=>trackWeek(i,name,juniorDates(i),'<p>'+desc+'</p>',i===0)))}</div></details>
+<div class="fy-contacts"><span>Fitstop Biloela · 33 Callide Street, Biloela QLD</span><span><a href="mailto:biloela@fitstop.com">biloela@fitstop.com</a> · <a href="tel:0468003580">0468 003 580</a></span></div>
+</div></div>`
 }
 function updateYouthPlaces(group, count) {
  const paid=group.querySelector('[data-paid]'), bar=group.querySelector('progress'), link=group.querySelector('a'), full=group.querySelector('[data-full]');
@@ -5745,19 +5793,24 @@ function watchYouthPlaces() {
  refresh()
 }
 function publicOutline(id){
- if(id==='youth')return `${juniorSignup(YOUTH_CHECKOUT)}<h2>What they’ll learn</h2><div class="track-list">${join(JUNIOR_TOPICS.map(([name,desc],i)=>trackWeek(i,name,juniorDates(i),'<p>'+desc+'</p>',i===0)))}</div>${trackLock('Full session plans locked')}`;
+ if(id==='youth')return juniorSignup(YOUTH_CHECKOUT)+trackLock('Full session plans locked');
  if(id==='run-plan')return `<h2>Choose your distance</h2><div class="track-list">${join([['5 km','Walk and jog','Start with short jogs and walking breaks. Walking the whole course is an option.'],['10 km','Build endurance','For runners already comfortable covering about 4 km. Build distance with easier weeks along the way.'],['21 km','Experienced runners','For regular runners already comfortable over 7 km. You’ll need an established midweek running routine as well as Sundays. Speak to a coach about your weekly training.']].map(([km,title,desc])=>`<details class="track-week"><summary><span>${km}</span><strong>${title}</strong></summary><div class="track-body"><p>${desc}</p></div></details>`))}</div>${trackLock('Weekly runs locked until release')}`;
  return `<h2>Inside the club</h2><p>Compare a floor start with a hang start, practise a safe rack setup and learn how to choose a version you can repeat with control. Each week you’ll leave with one cue for class.</p>${trackLock('Weekly workshops locked until release')}`
 }
 function showTrack(id){
  const t=TRACKS[id];
  document.title=t.name+' | Fitstop Biloela';
+ if(id==='youth'&&!local){
+  el.innerHTML='<div class="wrap track-shell youth-enrolment">'+publicOutline(id)+'<a class="track-back" href="#routines">‹ Back to Home</a></div>'
+  watchYouthPlaces()
+  return
+ }
  el.innerHTML=`<div class="wrap track-shell" style="--tile:${t.colour}"><a class="track-back" href="#programs">‹ All programs</a>
  <div class="track-hero">${trackArt(id)}<div class="track-kicker">${t.label} / ${t.dates} 2027</div><h1>${t.name}</h1></div>
  ${local&&id!=='run-plan'?'':`<div class="track-facts">${join(t.facts.map(f=>'<span>'+f+'</span>'))}</div>
  <p>${t.intro}</p>`}${local?coachTrack(id):publicOutline(id)}
  <a class="track-back" href="#routines">‹ Back to Home</a></div>`
- if(id==="youth"&&!local)watchYouthPlaces()
+
 }
 </script>
 
