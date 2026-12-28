@@ -4310,7 +4310,7 @@ function routineOptions(k,n){
   return '';
 }
 function runClub(){
-  panel(sheet,'article','Sunday Run Club',`${setRow('go:run-plan','Run for Mental Health','Register for 1, 5, 10 or 21 km · 20 June',ic('Footprints'))}<p>Find a clear spot near a wall. Choose your routine before you head out or after your walk back.</p>${eventById('mentalrun')?setRow('event:mentalrun',esc(eventById('mentalrun').name),esc(dateLabel(eventById('mentalrun'))),ic('CalendarDays')):action('filtercal:run','See upcoming runs','link')}
+  panel(sheet,'article','Sunday Run Club',`<p>Sunday training starts 17 January 2027. Optional solo runs start Wednesday 20 January. Race day is Sunday 20 June.</p>${setRow('go:run-plan','Run for Mental Health','Register for 1, 5, 10 or 21 km · 20 June',ic('Footprints'))}<p>Find a clear spot near a wall. Choose your routine before you head out or after your walk back.</p>${eventById('mentalrun')?setRow('event:mentalrun',esc(eventById('mentalrun').name),esc(dateLabel(eventById('mentalrun'))),ic('CalendarDays')):action('filtercal:run','See upcoming runs','link')}
   <div class="sequence">${setRow('routine:prerun-'+duration,'Before the run','Feet, ankles and stride preparation',ic('Footprints'))}
   ${setRow('routine:postrun-'+duration,'Back from the run','Gentle stretches once breathing settles',ic('Wind'))}
   ${setRow('routine:yoga4-5','June mobility sequence','Explore gentle hip and ankle movements',ic('CalendarDays'))}</div>`,'','Fitstop Biloela')
@@ -5150,6 +5150,19 @@ function clubDates(){
 const scheduledClub=e=>e?.group==='skills'&&/^wed\d{8}$/.test(e.id);
 const clubAtStandardTime=e=>scheduledClub(e)&&e.time===CLUB_TIME;
 const regularClub=e=>scheduledClub(e)&&e.id===clubDateId(e.date)&&e.time===CLUB_TIME&&e.name===CLUB_NAME&&e.status==='planned'&&e.place==='Fitstop Biloela'&&e.detail===CLUB_ABOUT;
+// The club starts on the Sunday at the end of Block A's first week.
+const RUN_FIRST=addDays(PLAN[0].start,6),RUN_EVENT='2027-06-20';
+const RUN_DAYS=[];
+for(let sun=RUN_FIRST;sun<RUN_EVENT;sun=addDays(sun,7))RUN_DAYS.push(sun);
+const optionalRun=sun=>addDays(sun,3);
+function sundayDates(){
+ return RUN_DAYS.map((day,i)=>({
+   id:'runclub'+day.replaceAll('-',''),group:'run',date:day,name:'Sunday Run Club',
+   detail:'Week '+(i+1)+' of '+RUN_DAYS.length+' · Train for 5, 10 or 21 km. Start together and turn back with your group. Optional solo run on Wednesday '+niceDay(optionalRun(day),true)+'. '+
+    (day==='2027-03-28'||day==='2027-04-25'?'Holiday session subject to coach availability. ':'')+'Meeting point and start time to be confirmed.',
+   key:'run',status:'planned',time:'',end:'',place:'',revision:0
+ }))
+}
 function standardEvents(){
  const date=(id,group,day,name,detail,key='',status='planned',end='')=>({id,group,date:day?'2027-'+day:'',name,detail,key,status,time:'',end:end?'2027-'+end:'',place:'',revision:0});
  return [
@@ -5160,7 +5173,8 @@ function standardEvents(){
  date('valentine','community','02-13','Valentine’s SWEAT','Partner session · Ten stations. Check the Biloela timetable.','aday:4.5'),
  ...YOGADAYS.map((d,i)=>date('yoga'+i,'yoga',d,'Yoga & Mobility',YOGA[i].title,'yogaguide:'+i)),
  ...SOCIALDAYS.map((d,i)=>date('social'+i,'social',d,'Reps & Rumps',i===2?'Moved forward for Easter. Social workout and dinner.':i===11?'New Year’s Eve date under review.':'Social workout and dinner. Ask the team about dinner arrangements.','social',i===11?'review':'planned')),
- date('mentalrun','run','06-20','Run for Mental Health','Biloela · 1 km Family Fun Run $11 per person. 5, 10 and 21 km $22 per person. Includes GST. Route and start times to come.','run'),
+ ...sundayDates(),
+ date('mentalrun','run',RUN_EVENT.slice(5),'Run for Mental Health','Biloela · 1 km Family Fun Run $11 per person. 5, 10 and 21 km $22 per person. Includes GST. Route and start times to come.','run'),
  date('lockedin','community','02-02','Locked In 40','Microhub nutrition challenge.','', 'planned','03-13'),
  date('causea','community','','Sweat for a Cause · Block C','Public workout. Local date and cause to be confirmed.','cause','review'),
  date('causeb','community','','Sweat for a Cause · October','Proposed Pink Ribbon public workout.','cause','review'),
@@ -5337,7 +5351,7 @@ function eventView(id){
  panel(sheet,'article',esc(e.name),`<div class="needs">${ic(CAL_TYPE[e.group],21)} ${esc(dateLabel(e))}</div>
  <p>${esc(e.detail)}</p>${e.place?'<p>'+esc(e.place)+'</p>':''}
  ${status}
- ${e.id==='mentalrun'&&ready?setRow('go:run-plan','Register for the run','Choose your distance',ic('Footprints')):e.key?setRow(e.key,e.key==='go:skills'?'Browse practice guides':'Explore the guide',CAL_GROUPS[e.group],ic('BookOpen')):''}
+ ${e.id.startsWith('runclub')?setRow('go:run-plan','Sunday Run Club','See the training groups',ic('Footprints')):e.id==='mentalrun'&&ready?setRow('go:run-plan','Register for the run','Choose your distance',ic('Footprints')):e.key?setRow(e.key,e.key==='go:skills'?'Browse practice guides':'Explore the guide',CAL_GROUPS[e.group],ic('BookOpen')):''}
  ${ready&&regularClub(e)?action('weekly:'+id,ic('Repeat2',18)+'Add every Wednesday from this date','button soft wide'):''}
  ${page==='club'?action('close','Back to calendar','link wide'):action('go:club','View calendar','link wide')}
  ${local?action('editevent:'+e.id,ic('SlidersHorizontal',17)+'Edit event','link wide'):''}${contact()}`,
@@ -5706,10 +5720,12 @@ function home(){
  const row=(key,icon,label,note)=>action(key,ic(icon,21)+'<span><b>'+label+'</b><small>'+note+'</small></span>'+arrow,'dsRow');
  const cap=(name,key,text)=>'<div class="dsCap"><h2>'+name+'</h2>'+action(key,text+arrow,'dsLink')+'</div>';
  const button=(mode,icon,label)=>action('dashmode:'+mode,ic(icon,18)+label,'dsMode','aria-pressed="'+(mode===dashboardMode)+'"');
+ const sunday=window.EVENTS.find(e=>e.id.startsWith('runclub')&&e.date===dashboardDay&&e.status!=='review');
  const initial=beforeBlockA(dashboardDay);
  const training=x?
  '<div class="dsTitle"><div><span class="dsLabel">'+label+' · Block '+PLAN[x.i].block+' · Week '+PLAN[x.i].index+'</span><h2>'+A_SESSIONS[x.d]+'</h2></div>'+action('aday:'+x.key,'View session'+arrow,'dsCta')+'</div>'+
  '<div class="dsBottom">'+action(workoutKey(x,'pre'),ic('Zap',17)+'Warm up')+action(workoutKey(x,'post'),ic('Wind',18)+'Cool down')+'</div>'
+ :sunday?'<div class="dsTitle"><div><span class="dsLabel">'+label+' · '+(sunday.status==='confirmed'?'Confirmed':'Planned')+'</span><h2>Sunday Run Club</h2></div>'+action('run','View details'+arrow,'dsCta')+'</div><div class="dsBottom">'+action('routine:prerun-5',ic('Zap',17)+'Warm up')+action('routine:postrun-5',ic('Wind',18)+'Cool down')+'</div>'
  :'<div class="dsTitle"><div><span class="dsLabel">'+label+(initial?' · Block A starts '+niceDay(PLAN[0].start):' · No class guide')+'</span><h2>General routines</h2></div>'+action('choose:pre','Pick session'+arrow,'dsCta','data-minutes="5"')+'</div><div class="dsBottom">'+action('routine:pre-5',ic('Zap',17)+'Warm up')+action('choose:post',ic('Wind',18)+'Cool down','', 'data-minutes="5"')+'</div>';
  const session=active?training:
  '<div class="dsTitle"><div><span class="dsLabel">Rest day · Follow along</span><h2>Stretch &amp; mobility</h2></div>'+ic('Wind',32)+'</div><div class="dsBottom">'+[15,20,30].map(n=>action('followvideo:'+flows['rest-'+n],ic('CirclePlay',17)+n+' min')).join('')+'</div>';
@@ -6274,7 +6290,7 @@ const TRACKS = {
  'barbell-plan':{name:'Barbell Fundamentals',label:'Skills Club',icon:'Dumbbell',tags:'barbells olympic lift lifting wednesday foundations',colour:'#CDCCBD',detail:'Wednesdays · 6.30–7.30 pm',dates:'13 Jan – 17 Mar',first:'2027-01-13',
  intro:'A ten-week series inside Wednesday’s Barbell & Skill Foundations Club. Learn where to start, how to reset and which variation to ask for in class. We start with the power clean.',
  facts:['Wednesday · 6.30–7.30 pm','10 coached workshops','Beginners welcome · No minimum lift']},
- 'run-plan':{name:'Run for Mental Health',label:'Biloela',icon:'Footprints',tags:'sunday run club race family fun run half marathon 1k 5k 10k 21k register entry payment',colour:'#F6E0D5',detail:'1, 5, 10 or 21 km · From $11',dates:'Sunday 20 June',first:'2027-01-03',
+ 'run-plan':{name:'Run for Mental Health',label:'Biloela',icon:'Footprints',tags:'sunday run club race family fun run half marathon 1k 5k 10k 21k register entry payment',colour:'#F6E0D5',detail:'Sunday Run Club from 17 Jan · 1, 5, 10 or 21 km on race day',dates:'Sunday 20 June',first:RUN_FIRST,
  intro:'Bring someone you’ve been meaning to check in on. Walk or run side by side, then stay for a chat at the finish. We’re bringing Biloela together to make it easier to talk about men’s mental health.',
  facts:['Sunday 20 June 2027','Biloela, QLD','Start times and routes to come']},
  youth:{name:'Youth Program',label:'Term 1',icon:'Hand',tags:'kids children junior family parent after school enrolment teens',colour:'#F7F5F1',detail:'Ages 7–11 Tue · 12–15 Thu',dates:'2 Feb – 25 Mar',first:'2027-02-02',
@@ -6323,7 +6339,7 @@ function juniorSignup(groups){
  if(!ready)return '<button disabled>Enrolment unavailable</button>'
  return `<div id="fy27"><div class="fy-in">
 <div class="fy-top">${local?'':'<a href="#programs">‹ All programs</a>'}<span>Biloela · Term 1 2027</span></div>
-<div class="fy-intro"><div>${local?'<h2>Youth Program</h2>':'<h1>Youth Program</h1>'}<p>Eight weeks at Fitstop Biloela. One hour each week.</p></div><div class="fy-price"><strong>$275 per child</strong>$250 + $25 GST for the term</div></div>
+<div class="fy-intro"><div>${local?'<h2>Youth Program</h2>':'<h1>Youth Program</h1>'}<p>Eight weeks at Fitstop Biloela. One hour each week.</p><p>We start with balance and landing, practise lifting, pushing and pulling, then put the skills together in team games. Children finish by showing a skill they’ve learnt.</p></div><div class="fy-price"><strong>$275 per child</strong>$250 + $25 GST for the term</div></div>
 <div class="fy-rule"><strong>Each group needs 20 paid enrolments to go ahead.</strong> If your child’s group doesn’t fill, that group won’t run.</div>
 <section class="fy-ready" aria-label="Before you pay"><h2>Is this group right for my child?</h2><p>Children should be comfortable joining active games and movement drills for an hour with breaks. They need to stay with the group, follow instructions or demonstrations, stop promptly on cue and wait for a coach before using equipment.</p><p><strong>Call <a href="tel:0468003580">0468 003 580</a> before paying</strong> if your child has exercise restrictions, a medical action plan, symptoms during activity, needs close supervision or you’re unsure. We’ll discuss adjustments and whether medical advice is needed. Participation can only start once we agree on a safe plan.</p></section>
 <div class="fy-grid">${join(groups.map(({day,ages,url,dates,copy})=>`
@@ -6406,12 +6422,39 @@ function raceEntry(){
  <a href="${RACE_FORM}" class="button wide" target="_blank" rel="noopener noreferrer">Register for the run ${ic('ExternalLink',17)}</a></div>
  <div class="race-pay"><h2>2. Pay for your distance</h2><p>Use the same participant name and email in Stripe. Your place is confirmed once you’ve registered and paid.</p>
  <div class="race-grid">${join(rows)}</div><p class="race-note">Prices are per person in Australian dollars, including GST. Questions? <a href="mailto:biloela@fitstop.com">Contact the team</a>.</p></div></section>
- <h2>Train with Sunday Run Club</h2><p>Join us from 3 January for 25 Sundays including event day. Meet for a shared start, then follow your group’s turnaround. Add an optional solo run on Wednesdays from 6 January.</p>`
+ ${runOverview()}`
+}
+const SKILL_PREVIEWS=[
+ ['Power clean','Learn the starting position and practise receiving the bar at your shoulders.'],
+ ['Hang power clean','Start above the knee and practise timing the jump and catch.'],
+ ['Front rack & front squat','Find a comfortable rack position and keep your balance as you squat.'],
+ ['Bench press','Set up the bench with a partner and practise a consistent touch point.'],
+ ['Deadlift','Set the bar over your feet and practise lifting and resetting each rep.'],
+ ['Back squat','Adjust the rack, practise the walkout and find a depth you can control.'],
+ ['Shoulder to overhead','Compare a strict press with a push press and practise using your legs.'],
+ ['Hang clean','Practise moving under the bar and receiving it in a controlled squat.'],
+ ['Bench & squat setups','Take turns setting up stations and checking them with a partner.'],
+ ['Revisit the power clean','Revisit your first lift and choose one cue to take into class.']
+];
+function skillPreview(){
+ return '<h2>What you’ll learn each Wednesday</h2><p>We start with the power clean, work through the main class lifts and finish by revisiting your clean. Each workshop gives you one cue to practise in class.</p><div class="track-list">'+
+ join(SKILL_PREVIEWS.map(([name,description],i)=>trackWeek(i,name,'Wed '+niceDay(addDays(TRACKS['barbell-plan'].first,7*i))+' · 6.30–7.30 pm','<p>'+description+'</p>')))+
+ '</div>'+trackLock('Weekly workshops locked until release')
+}
+function runOverview(){
+ const lanes=[
+  ['5 km','Walk and jog','Start with short jogs and walking breaks, or walk the whole route.','Practise a steady walk–jog rhythm and build towards longer stretches on your feet.','Try the full distance at an easy effort, then shorten the last two outings.'],
+  ['10 km','Build endurance','Start here if you can already cover about 4 km comfortably.','Gradually extend your Sunday loop, practise even pacing and use easier weeks to recover.','Rehearse 10 km at a comfortable pace and practise your event routine before easing back.'],
+  ['21 km','Experienced runners','For regular runners already comfortable over 7 km, with an established midweek running routine.','Build your long run in stages. Practise pacing, water stops and your usual event nutrition.','Rehearse up to 18 km, then reduce distance for two weeks. Talk to your coach about your other runs.']
+ ];
+ return `<h2>Train with Sunday Run Club</h2><p>We start on <strong>Sunday ${niceDay(RUN_FIRST,true)} 2027</strong>, the weekend after Block A begins. Join us for ${RUN_DAYS.length} coached Sundays before race day on ${niceDay(RUN_EVENT,true)}. We start together and turn back with our distance groups.</p>
+ <p>Optional solo runs start <strong>Wednesday ${niceDay(optionalRun(RUN_FIRST),true)}</strong>. We’ll confirm the Sunday meeting point and time. <a href="#club">View the calendar</a></p>
+ <h2>Choose your training plan</h2><div class="track-list">${join(lanes.map(([km,title,start,build,finish])=>`<details class="track-week"><summary><span>${km}</span><strong>${title}</strong></summary><div class="track-body"><h3>January &amp; February</h3><p>${start}</p><h3>March &amp; April</h3><p>${build}</p><h3>May &amp; June</h3><p>${finish}</p></div></details>`))}</div>${trackLock('Weekly runs locked until release')}`
 }
 function publicOutline(id){
  if(id==='youth')return juniorSignup(YOUTH_CHECKOUT)+trackLock('Full session plans locked');
- if(id==='run-plan')return raceEntry()+`<h2>Choose your training plan</h2><div class="track-list">${join([['5 km','Walk and jog','Start with short jogs and walking breaks. Walking the whole course is an option.'],['10 km','Build endurance','For runners already comfortable covering about 4 km. Build distance with easier weeks along the way.'],['21 km','Experienced runners','For regular runners already comfortable over 7 km. You’ll need an established midweek running routine as well as Sundays. Speak to a coach about your weekly training.']].map(([km,title,desc])=>`<details class="track-week"><summary><span>${km}</span><strong>${title}</strong></summary><div class="track-body"><p>${desc}</p></div></details>`))}</div>${trackLock('Weekly runs locked until release')}`;
- return `<h2>Inside the club</h2><p>Compare a floor start with a hang start, practise a safe rack setup and learn how to choose a version you can repeat with control. Each week you’ll leave with one cue for class.</p>${trackLock('Weekly workshops locked until release')}`
+ if(id==='run-plan')return raceEntry();
+ return skillPreview()
 }
 function showTrack(id){
  const t=TRACKS[id];
