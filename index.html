@@ -3655,7 +3655,7 @@ function route(){
     else routine(day[timed[1]==='warmup'?'pre':'post']+'-5');
   }
   if(link==='block-a')pickDay();
-  if(link==='start')beforeBlock();
+  if(link==='start')getStarted();
   if(link==='home-mobility')routine('full-10');
   if(link==='home-stretch')routine('rest-15');
   if(link==='pre'||link==='post')routine((workoutOn(qldToday())?.[link]||link)+'-5');
@@ -4936,22 +4936,18 @@ function longerFlows(today=workoutOn(qldToday())){
   return action(video?'followvideo:'+id:'routine:'+key,ic(video?'CirclePlay':'Clock3',22)+`<span><strong>${name} · ${time}</strong><small>${esc(where)} · ${video?(DEMOS[id]?'Watch video':'Video for review'):'Guided timer'}</small></span>`+ic('ChevronRight',16),'flow-row')
  }))}</div>`
 }
-function beforeBlock(){
- if(!beforeBlockA()){pickDay();return}
- const next=previewWeek(),club=upcoming().find(scheduledClub);
- panel(sheet,'article','Before Block A',`<p>Block A starts Monday 11 January. Choose what fits today. There’s no catch-up work.</p>
- <div class="workout-note"><strong>${next?'4–10 January · Get familiar with Week 1':'Through 3 January · Ease back in'}</strong>
- ${next?'Monday opens with swings, deadlifts and bench press. Look at the setup, then ask your coach to check it in class.':'Coming to class? Pick the session on the board. At home? Try one easy flow or take the day off.'}</div>
- <div class="paired">${setRow('choose:pre','I’m training today','Choose your session for a warm-up',ic('Zap'))}
- ${setRow('routine:reset-5','I’d prefer to stay standing','5 min · Full-body reset',ic('PersonStanding'))}</div>
- <h3>At home or after class</h3>${longerFlows()}
- <h3>Preview the first week</h3>
- <p>Watch the setup at home and save the lifts for your coach. Ask them to show you how the start changes between Thursday’s power clean and Saturday’s hang clean.</p>
- ${labRow('deadlift','Monday 11 Jan · Check your starting position')}
- ${labRow('powerclean','Thursday 14 Jan · From the floor')}
- ${labRow('hangclean','Saturday 16 Jan · From the hang')}
- ${club?setRow('event:'+club.id,'Barbell &amp; Skill Foundations Club',esc(dateLabel(club))+' · Set a reminder',ic('CalendarDays')):''}`,
- action('pickday:0','Preview Week 1 '+ic('ChevronRight',17),'button soft wide'),'Fitstop Biloela / Start here')
+function getStarted(){
+ panel(sheet,'choose','Training or resting?',`<div class="sequence">
+ ${setRow('trainingday','I’m training today','Warm up or cool down for your session',ic('Zap'))}
+ ${setRow('routine:rest-5','It’s my rest day','Optional stretch · 5, 10 or 15 min',ic('Leaf'))}
+ </div>`,'','Fitstop Biloela / Get started')
+}
+function trainingDay(){
+ const today=workoutOn(qldToday());
+ panel(sheet,'choose','Before or after training?',`<div class="sequence">
+ ${setRow(today?workoutKey(today,'pre'):'choose:pre','Warm up','I’m about to train',ic('Zap'))}
+ ${setRow(today?workoutKey(today,'post'):'choose:post','Cool down','I’ve finished training',ic('Wind'))}
+ </div>`,'','Fitstop Biloela / Training day')
 }
 // Only the next date of a repeating event belongs on Home. All dates stay in Calendar.
 function dashboardEvents(day){
@@ -5126,7 +5122,8 @@ function infoAction(key,p,node){
  case 'reviewlist':if(local)reviewList();break;
  case 'reviewgroup':if(local)reviewGroup(p);break;
  case 'savegroup':if(local)saveGroup(p);break;
- case 'beforeblock':beforeBlock();break;
+ case 'beforeblock':getStarted();break;
+ case 'trainingday':trainingDay();break;
  case 'labclips':if(local)labClips(p);break;
  case 'uselab':if(local)useLabClip(p);break;
  case 'hqbrief':if(local)hqBrief();break;
@@ -5383,7 +5380,7 @@ function guideIndex(){
   if(videosAvailable().length)add('go:videos','Videos','Browse clips and follow-alongs','Video','watch youtube demo');
   if(today)add('aday:'+today.key,"Today's workout",today.title,'CalendarDays',today.date+' '+niceDay(today.date,true)+' '+A_SESSIONS[today.d]+' '+A_DAYS[today.d]+' session');
   add('routine:rest-5','Stretch & mobility','5, 10 or 15 minutes','PersonStanding','rest day recovery flexibility full body');
-  if(beforeBlockA())add('beforeblock','Before Block A','Ease back in and preview Week 1','CalendarDays','holidays january start here');
+  add('beforeblock','Get started','Training or resting?','Zap','warm up cool down rest day start here');
   add(today?workoutKey(today,'post',10):'routine:post-10','Longer cool-down','10 minutes after training','Wind','warm down warmdown cooldown stretch video youtube');
   add('routine:full-10','At-home mobility','10 minutes · Full body','PersonStanding','recovery stretch longer flows video youtube');
   add('routine:rest-15','At-home recovery stretch','15 minutes · Take it slowly','PersonStanding','mobility recovery longer flows video youtube');
