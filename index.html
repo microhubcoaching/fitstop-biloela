@@ -5660,8 +5660,8 @@ function findAll(){
 <script>'use strict';
 // Only teasers belong in the member bundle. No timetable unlock or client-side passcode.
 const YOUTH_CHECKOUT = [
- {day:'Tuesday',ages:'Ages 7–11',url:''},
- {day:'Thursday',ages:'Ages 12–15',url:''}
+ {day:'Tuesday',ages:'Ages 7–11',url:'https://buy.stripe.com/7sY00jbjn5s16OQ1rp1440o'},
+ {day:'Thursday',ages:'Ages 12–15',url:'https://buy.stripe.com/6oUfZh1IN7A9ddeeeb1440n'}
 ];
 const TRACKS = {
  'barbell-plan':{name:'Barbell Fundamentals',label:'Skills Club',icon:'Dumbbell',tags:'barbells olympic lift lifting wednesday foundations',colour:'#CDCCBD',detail:'Wednesdays · 6.30 pm',dates:'13 Jan – 17 Mar',first:'2027-01-13',
@@ -5672,7 +5672,7 @@ const TRACKS = {
  facts:['25 Sundays including race day','Optional Wednesday from 6 Jan','Meeting time and route coming soon']},
  youth:{name:'Youth Program',label:'Term 1',icon:'Hand',tags:'kids children junior family parent after school enrolment teens',colour:'#F7F5F1',detail:'Ages 7–11 Tue · 12–15 Thu',dates:'2 Feb – 25 Mar',first:'2027-02-02',
  intro:'Your child trains once a week from 3.15 to 4.15 pm. Coaches adapt each week’s skill to the group, with games for younger children and technique practice for teens.',
- facts:['Tuesday · Ages 7–11 · 2 Feb – 23 Mar','Thursday · Ages 12–15 · 4 Feb – 25 Mar','8 sessions per child · 20 places per age group','$250 per child for the term · $31.25 per session']}
+ facts:['Tuesday · Ages 7–11 · 2 Feb – 23 Mar','Thursday · Ages 12–15 · 4 Feb – 25 Mar','8 sessions per child · 20 places per age group','$250 + $25 GST · $275 total per child']}
 };
 const JUNIOR_TOPICS=[
  ['Find your space','Learn the stop signal, find space and practise balance. Younger children play traffic lights while teens mirror a partner’s movements.'],
@@ -5713,7 +5713,7 @@ function trackWeek(i,title,dates,body,open=false){
 function juniorDates(i){const tue=addDays(TRACKS.youth.first,i*7);return 'Tue '+niceDay(tue)+' or Thu '+niceDay(addDays(tue,2))}
 function juniorSignup(groups){
  const ready=groups.length===2&&groups[0].url!==groups[1].url&&groups.every(({url,ages})=>ages&&/^https:\/\/buy\.stripe\.com\/[A-Za-z0-9_-]+$/.test(url)&&!url.includes('/test_'));
- return `<section class="track-sign"><h2>Enrol your child</h2>${ready?'<p>Select your child’s age group. Each payment covers one child for eight sessions.</p>'+join(groups.map(({day,ages,url})=>`<a class="button wide" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(day)} · ${esc(ages)} · Pay with Stripe ${ic('ExternalLink',16)}</a>`)):'<p>We’ll share prices and booking details here when places open.</p><button class="button wide" type="button" disabled>Registration opening soon</button>'}</section>`
+ return `<section class="track-sign"><h2>Enrol your child</h2>${ready?'<p>Choose your child’s age group. Pay $275 once for all eight sessions ($250 + $25 GST). Please use a separate checkout for each child.</p>'+join(groups.map(({day,ages,url})=>`<a class="button wide" href="${esc(url)}" rel="noopener noreferrer">${esc(day)} · ${esc(ages)} · Pay with Stripe ${ic('ExternalLink',16)}</a>`)):'<p>We’ll share booking details here when places open.</p><button class="button wide" type="button" disabled>Registration opening soon</button>'}</section>`
 }
 function publicOutline(id){
  if(id==='youth')return `<h2>What they’ll learn</h2><div class="track-list">${join(JUNIOR_TOPICS.map(([name,desc],i)=>trackWeek(i,name,juniorDates(i),'<p>'+desc+'</p>',i===0)))}</div>${juniorSignup(YOUTH_CHECKOUT)}${trackLock('Full session plans locked')}`;
