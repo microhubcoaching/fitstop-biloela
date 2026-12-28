@@ -3922,7 +3922,10 @@ function refreshDay(){
  if(document.hidden||sheet.open||overlay.open)return;
  const day=qldToday();
  if(page==='home'&&(el.dataset.day!==day||el.dataset.nextEvent!==(dashboardDates(day)[0]?.id||'')))home();
- if(page==='run-plan'&&!local&&el.dataset.day!==day){el.dataset.day=day;runIndex=activeRunWeek(day);redrawRun()}
+ if(!local&&el.dataset.day!==day){
+  if(page==='programs')programIndex()
+  else if(Object.hasOwn(TRACKS,page))showTrack(page)
+ }
  if(page==='workouts'&&el.dataset.day!==day)workoutHome();
  if(page==='move'&&el.dataset.day!==day)movementHome();
  if(page==='club'&&(el.dataset.day!==day||el.dataset.nextEvent!==(upcoming(day)[0]?.id||''))){
@@ -5359,7 +5362,7 @@ function eventView(id){
  panel(sheet,'article',esc(e.name),`<div class="needs">${ic(CAL_TYPE[e.group],21)} ${esc(dateLabel(e))}</div>
  <p>${esc(e.detail)}</p>${e.place?'<p>'+esc(e.place)+'</p>':''}
  ${status}
- ${e.id.startsWith('runclub')?setRow('go:run-plan','Sunday Run Club','View your weekly plan',ic('Footprints')):e.id==='mentalrun'&&ready?setRow('go:run-plan','Register for the run','Choose your distance',ic('Footprints')):e.key?setRow(e.key,e.key==='go:skills'?'Browse practice guides':'Explore the guide',CAL_GROUPS[e.group],ic('BookOpen')):''}
+ ${e.id.startsWith('runclub')?setRow('go:run-plan','Sunday Run Club',planOpen('run-plan')?'View your weekly plan':'Training opens 10 January',ic('Footprints')):e.id==='mentalrun'&&ready?setRow('go:run-plan','Register for the run','Choose your distance',ic('Footprints')):e.key?setRow(e.key,e.key==='go:skills'?'Browse practice guides':'Explore the guide',CAL_GROUPS[e.group],ic('BookOpen')):''}
  ${ready&&regularClub(e)?action('weekly:'+id,ic('Repeat2',18)+'Add every Wednesday from this date','button soft wide'):''}
  ${page==='club'?action('close','Back to calendar','link wide'):action('go:club','View calendar','link wide')}
  ${local?action('editevent:'+e.id,ic('SlidersHorizontal',17)+'Edit event','link wide'):''}${contact()}`,
@@ -6303,7 +6306,7 @@ function findAll(){
 }
 </script>
 <script>'use strict';
-// Only teasers belong in the member bundle. No timetable unlock or client-side passcode.
+// The display schedule covers member guides only. Coach plans stay in the private bundle.
 const YOUTH_REGISTRATION = [
  {day:'Tuesday',dates:'2 Feb – 23 Mar · 3.15–4.15 pm',copy:'Children practise balance, coordination and teamwork through games, short challenges and partner activities.',ages:'Ages 7–11',url:'https://docs.google.com/forms/d/e/1FAIpQLSd8n9ec996r0JgSEu1T_vSX2RyPhCEh-_Opp9T5xNTTBxXX6Q/viewform?entry.333071847=Tuesday%20%C2%B7%20Ages%207%E2%80%9311%20%C2%B7%202%20February%20%E2%80%93%2023%20March%202027'},
  {day:'Thursday',dates:'4 Feb – 25 Mar · 3.15–4.15 pm',copy:'Teens learn how to squat, hinge, push and pull with control. Coaches adapt each movement to their experience.',ages:'Ages 12–15',url:'https://docs.google.com/forms/d/e/1FAIpQLSd8n9ec996r0JgSEu1T_vSX2RyPhCEh-_Opp9T5xNTTBxXX6Q/viewform?entry.333071847=Thursday%20%C2%B7%20Ages%2012%E2%80%9315%20%C2%B7%204%20February%20%E2%80%93%2025%20March%202027'}
@@ -6329,13 +6332,33 @@ function trackArt(id){
  '<circle cx="65" cy="29" r="9"/><path d="M27 25 42 44 62 50 81 40 93 23M62 50 51 69 29 64 17 75M51 69 71 76 86 96"/><path d="M14 97h35m-21-9h19m42-27h14m-7-7v14" stroke="#f15a22"/>';
  return '<svg class="track-art" viewBox="0 0 120 120" fill="none" stroke="#212532" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">'+mark+'</svg>'
 }
+const youthTitles=["Treasure delivery", "Carry crew", "Island landings", "Balance lab", "Squat detectives", "Tempo challenge", "Parcel pickup", "Deadlift workshop", "Push\u2013pull pairs", "Row and press", "Traffic crew", "Pace partners", "Build your circuit", "Design a session", "Gym skills quest", "Fitstop team finish"]
+function planDate(id,group=0){
+ return addDays(TRACKS[id].first,-7+(id==='youth'&&group===1?2:0))
+}
+function planOpen(id,group=0,today=qldToday()){
+ return local||today>=planDate(id,group)
+}
+function planLabel(id){
+ if(id==='youth'&&!planOpen(id,1))return planOpen(id)?'Tuesday plan open · Thursday opens 28 Jan':'Plans locked · Open 26 & 28 Jan'
+ if(!planOpen(id))return 'Plan locked · Opens '+niceDay(planDate(id))
+ return id==='run-plan'?'Train or register':'View weekly plan'
+}
+function juniorWeeks(now){
+ const day=isoDay(now+36000000)
+ return join(['Tuesday · Ages 7–11','Thursday · Ages 12–15'].map((label,k)=>{
+   if(!planOpen('youth',k,day))return trackLock('Locked · '+label+' · Weekly plan opens '+niceDay(planDate('youth',k),true))
+   return '<details class="fy-weeks"><summary>'+label+' · Weekly plan</summary><div class="track-list">'+join(JUNIOR_TOPICS.map(([name,desc],i)=>trackWeek(i,name,niceDay(addDays(TRACKS.youth.first,i*7+2*k),true),'<p><strong>'+esc(youthTitles[2*i+k])+'</strong> · '+esc(desc)+'</p>',i===0)))+'</div></details>'
+ }))
+}
 function trackLane(){
  return `<section class="track-lane" aria-labelledby="track-title"><div class="hub-heading">${local?'<h2 id="track-title">Programs</h2>':'<h1><span id="track-title">Programs</span></h1>'}<span class="track-status">${local?'Private drafts':'Fitstop Biloela'}</span></div>
  <div class="track-grid">${join(Object.entries(TRACKS).map(([id,t])=>`<a href="#${id}" class="track-card" style="--tile:${t.colour}"><span class="track-tile">${trackArt(id)}</span>
  <span class="track-kicker">${t.label} &nbsp; / &nbsp; ${t.dates}</span><strong>${t.name}</strong><span class="track-detail">${t.detail}</span>
- <span class="track-open">${local?id==='run-plan'?'Review draft':'Manage sessions':id==='youth'?'Parent preview':id==='run-plan'?'Train or register':'Preview'} <span aria-hidden="true">→</span></span></a>`))}</div></section>`
+ <span class="track-open">${local?id==='run-plan'?'Review draft':'Manage sessions':planLabel(id)} <span aria-hidden="true">→</span></span></a>`))}</div></section>`
 }
 function programIndex(){
+ el.dataset.day=qldToday()
  document.title=(local?'Coaches portal':'Programs')+' | Fitstop Biloela';
  el.innerHTML=`<div class="wrap track-shell track-index"><a href="#home" class="track-back">‹ Home</a>${local?'<h1>Coaches portal</h1>':''}${trackLane()}${local?portalHome():''}</div>`
 }
@@ -6346,7 +6369,7 @@ function trackLock(text){
 function trackWeek(i,title,dates,body,open=false){
  return `<details class="track-week"${open?' open':''}><summary><span>${String(i+1).padStart(2,'0')}</span><span><strong>${esc(title)}</strong><small>${esc(dates)}</small></span></summary><div class="track-body">${body}</div></details>`
 }
-function juniorDates(i){const tue=addDays(TRACKS.youth.first,i*7);return 'Tue '+niceDay(tue)+' or Thu '+niceDay(addDays(tue,2))}
+
 const YOUTH_PAYMENT=Object.freeze({"Tuesday":"https://buy.stripe.com/7sY00jbjn5s16OQ1rp1440o","Thursday":"https://buy.stripe.com/6oUfZh1IN7A9ddeeeb1440n"});
 const YOUTH_FORM_CLOSE=Date.parse('2027-02-01T17:00:00+10:00');
 const YOUTH_CLOSE=Date.parse('2027-01-25T17:00:00+10:00');
@@ -6373,8 +6396,7 @@ function juniorSignup(groups,now=Date.now()){
  </article>`))}</div>
 ${now>=YOUTH_FORM_CLOSE?'<p class="fy-note">For help with a registration or refund, call 0468 003 580.</p>':`<p class="fy-note"><strong>Already paid?</strong> Use the links below to finish registration without paying again. Please submit by 5 pm on 1 February 2027. We check consent and payment before attendance.</p>
 <div style="display:flex;flex-wrap:wrap;gap:4px 20px">${join(groups.map(({day,ages,url})=>`<a style="padding:10px 0;font-weight:700;text-decoration:underline;color:inherit" href="${esc(url)}" rel="noopener noreferrer">${esc(day)} form · ${esc(ages)}</a>`))}</div>`}
-<details class="fy-weeks"><summary>What will my child learn each week?</summary>
- <div class="track-list">${join(JUNIOR_TOPICS.map(([name,desc],i)=>trackWeek(i,name,juniorDates(i),'<p>'+desc+'</p>',i===0)))}</div></details>
+${juniorWeeks(now)}
 <div class="fy-contacts"><span>Fitstop Biloela · 33 Callide Street, Biloela QLD</span><span><a href="mailto:biloela@fitstop.com">biloela@fitstop.com</a> · <a href="tel:0468003580">0468 003 580</a></span></div>
 </div></div>`
 }
@@ -6465,9 +6487,10 @@ const SKILL_PREVIEWS=[
  ['Revisit the power clean','Revisit your first lift and choose one cue to take into class.']
 ];
 function skillPreview(){
+ if(!planOpen('barbell-plan'))return trackLock('Workshop plan locked · Opens '+niceDay(planDate('barbell-plan'),true))
  return '<h2>What you’ll learn each Wednesday</h2><p>We start with the power clean, work through the main class lifts and finish by revisiting your clean. Each workshop gives you one cue to practise in class.</p><div class="track-list">'+
  join(SKILL_PREVIEWS.map(([name,description],i)=>trackWeek(i,name,'Wed '+niceDay(addDays(TRACKS['barbell-plan'].first,7*i))+' · 6.30–7.30 pm','<p>'+description+'</p>')))+
- '</div>'+trackLock('Weekly workshops locked until release')
+ '</div>'
 }
 const BILO_RUN_WEEKS=[[6,180,120,[18,20,30],[24,30,50],"Find a comfortable pace"],[7,180,120,[20,22,30],[28,34,54],"Repeat the first effort"],[6,240,150,[20,26,32],[30,38,58],"Keep shoulders relaxed"],[5,180,120,[16,20,26],[24,30,46],"Recovery week"],[6,210,150,[22,26,32],[30,38,58],"Use an even stride"],[6,240,180,[22,26,36],[32,40,62],"Finish with control"],[7,240,180,[24,28,36],[36,44,66],"Match each repetition"],[6,180,120,[18,20,28],[28,34,52],"Recovery week"],[5,300,210,[26,28,36],[36,44,66],"Start gently"],[6,300,210,[26,30,38],[38,48,72],"Practise a drink stop"],[6,240,120,[20,26,30],[30,38,56],"Easter • keep it easy"],[5,180,120,[18,22,28],[32,40,60],"After Games Day • easy"],[6,300,210,[26,30,38],[40,50,76],"Settle into rhythm"],[5,360,240,[28,32,40],[42,54,82],"Check pace halfway"],[5,240,150,[20,24,30],[32,44,66],"ANZAC Day • easy"],[5,360,240,[28,32,40],[44,58,88],"Rehearse your breaks"],[6,330,240,[30,36,42],[46,62,96],"Hold an even effort"],[4,360,180,[22,26,32],[36,50,76],"Recovery week"],[5,360,240,[26,30,36],[50,70,110],"Practise even pacing"],[4,360,240,[24,28,36],[40,54,84],"Start easing back"],[5,240,120,[20,22,28],[28,36,54],"Finish feeling fresh"],[4,180,60,[16,18,20],[12,16,16],"Race week • relaxed"]];
 const runKmOptions=[5,10,21],runChoiceKey='btf:biloela:2027:distance'
@@ -6482,6 +6505,7 @@ function activeRunWeek(day=qldToday()){
  return Math.min(22,Math.max(0,Math.floor((Date.parse(day+'T00:00Z')-Date.parse(RUN_FIRST+'T00:00Z'))/604800000)))
 }
 function showRunWeek(){
+ if(!planOpen('run-plan'))return ''
  const i=runIndex,k=runKmOptions.indexOf(runKm),sun=addDays(RUN_FIRST,7*i),day=qldToday()
  const phase=day<RUN_FIRST?'Starts 17 Jan':day>RUN_EVENT?'Completed':i===activeRunWeek()?'This week':'Viewing'
  const options=Array.from({length:23},(_,j)=>'<option value="'+j+'" '+(j===i?'selected':'')+'>'+(j===22?'Race day · 20 Jun':'Week '+(j+1)+' · '+niceDay(addDays(RUN_FIRST,7*j)))+'</option>').join('')
@@ -6503,6 +6527,7 @@ function showRunWeek(){
  ${k<0?'<div class="rp-day">Choose your distance above for your Tuesday and Thursday times.</div>':solo(2,'Easy',tue[k])+solo(4,i===21?'Shake-out':'Long easy',thu[k])+`<div class="rp-note">Turn at halfway. Keep a talking pace. The first and last 5 easy minutes and any walk breaks count towards your time. Turn earlier for hills or heat.</div>`}`
 }
 function runOverview(){
+ if(!planOpen('run-plan'))return '<h2>Sunday Run Club</h2><p>Meet at Fitstop Biloela every Sunday at 6.30 am from 17 January 2027. We share one interval session. Choose 5, 10 or 21 km when the plan opens for your Tuesday and Thursday runs.</p>'+trackLock('Weekly training locked · Opens '+niceDay(planDate('run-plan'),true))
  loadRunChoice()
  runIndex=activeRunWeek()
  el.dataset.day=qldToday()
@@ -6527,7 +6552,7 @@ function redrawRun(focus){
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest?.('[data-rkm],[data-rstep]')
- if(!b||page!=='run-plan')return
+ if(!b||page!=='run-plan'||!planOpen('run-plan'))return
  const km=Number(b.dataset.rkm)
  if(runKmOptions.includes(km)){
   runKm=km;runSaved=false
@@ -6542,15 +6567,16 @@ document.addEventListener('click',e=>{
  }
 })
 document.addEventListener('change',e=>{
- if(e.target.id==='rp-week'&&page==='run-plan'&&/^([0-9]|1[0-9]|2[0-2])$/.test(e.target.value)){runIndex=Number(e.target.value);redrawRun('#rp-week')}
+ if(e.target.id==='rp-week'&&page==='run-plan'&&planOpen('run-plan')&&/^([0-9]|1[0-9]|2[0-2])$/.test(e.target.value)){runIndex=Number(e.target.value);redrawRun('#rp-week')}
 })
 
 function publicOutline(id){
- if(id==='youth')return juniorSignup(YOUTH_REGISTRATION)+trackLock('Full session plans locked');
+ if(id==='youth')return juniorSignup(YOUTH_REGISTRATION);
  if(id==='run-plan')return runOverview()+raceEntry();
  return skillPreview()
 }
 function showTrack(id){
+ el.dataset.day=qldToday()
  const t=TRACKS[id];
  document.title=t.name+' | Fitstop Biloela';
  if(id==='youth'&&!local){
