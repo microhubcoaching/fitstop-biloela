@@ -1226,6 +1226,78 @@ dialog .button.red,main .button.red{background:#bc3b19;color:white}
 #guide-hits .seqrow{gap:11px}
 #guide-hits .seqrow .lead{color:var(--accent)}
 #more-hits[hidden]{display:none}
+/* Keep the three main actions and next date together, above secondary content. */
+.hub>.hub-paths{grid-column:1/-1;margin-top:0}
+.daily-banner .daily-copy{padding-block:clamp(18px,2vw,27px)}
+.daily-banner .daily-copy h1{margin:7px 0;font-size:clamp(2rem,6vw,4.3rem)}
+.daily-banner .day-tools{margin-top:10px}
+.hub .club-lane,.training-lane{display:flex;flex-direction:column}
+.hub .hub-dates{border:0;flex:1;display:flex}
+.hub .hub-dates .event-tile{padding:14px 16px;border-radius:12px;color:#212532;background:#f7f5f1;border:none;gap:14px}
+.hub .hub-dates .date-box{background:#212532;color:#fff;min-height:65px;width:54px}
+.hub .hub-dates .date-box b{color:#ff8257;font-size:1.8rem}
+.hub .hub-dates .rowtext{min-width:0}
+.hub .hub-dates .rowtext strong{font-size:1.05rem;line-height:1.25}
+.hub .hub-dates .rowtext :is(span,small){color:#4d5160;line-height:1.45}
+.hub .hub-dates .event-tile:hover{box-shadow:inset 0 0 0 2px #ff6941}
+.hub .club-lane .link{gap:6px;color:#ff916d}
+.hub .day-options{flex:1}
+@media(max-width:520px){
+ .hub .hub-dates .event-tile{gap:11px;padding:12px}
+ .hub .hub-heading .link{font-size:.85rem}
+ .hub .hub-heading{margin-bottom:5px}
+ .daily-banner .daily-copy{padding-block:15px}
+ .hub{margin-top:9px;row-gap:14px}
+}
+/* Non-modal member views sit below the navigation in the same page. */
+html:not([data-studio]) body:has(dialog[open]){overflow:visible;background:var(--sheet)}
+html:not([data-studio]) body:has(dialog[open]) :is(#main,#footer),
+html:not([data-studio]) body:has(#overlay[open]) #sheet,
+html:not([data-studio]) body:has(#sheet.player[open]) #header,
+html:not([data-studio]) body:has(#overlay[open]) .search-trigger{display:none}
+html:not([data-studio]) dialog.panel[open]{
+ position:static;inset:auto;margin:0 auto;padding:0;box-shadow:none;border:0;border-radius:0;
+ width:100%;max-width:780px;max-height:none;height:auto;overflow:visible;animation:none
+}
+html:not([data-studio]) dialog.panel.player[open]{max-width:540px}
+html:not([data-studio]) dialog.panel .panel-top{position:static;gap:16px;justify-content:space-between}
+html:not([data-studio]) .panel-top .eyebrow{margin-right:0;font-size:.71rem}
+.panel-top .page-back{gap:3px;flex-shrink:0;margin-left:-4px;color:var(--orange);font-weight:700}
+html:not([data-studio]) dialog.panel .pad{padding-bottom:20px}
+@media(max-width:780px){
+ html:not([data-studio]) dialog.panel .panel-foot{bottom:calc(70px + env(safe-area-inset-bottom));padding-block:9px}
+ html:not([data-studio]) body:has(#sheet.player[open]) .panel-foot{bottom:0}
+}
+/* Calendar month and agenda share the same event filter. */
+.calendar-page .calendar-bar{grid-template-columns:repeat(2,minmax(0,1fr));padding-bottom:14px}
+.calendar-layout{display:grid;grid-template-columns:minmax(306px, .88fr) minmax(0,1.4fr);gap:24px;align-items:start;margin-top:16px}
+.calendar-layout #month-view:empty{display:none}
+.calendar-layout #month-view:empty+.calendar-agenda{grid-column:1/-1}
+.calendar-layout .summary{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.calendar-layout #cal-save{margin-left:auto;gap:6px}
+.calendar-layout .twos{grid-template-columns:1fr;gap:7px}
+.month-card{background:#f7f5f1;border-radius:14px;color:#212532;padding:12px 14px}
+.month-controls{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.month-controls h2{font-size:1.5rem;line-height:1.15}
+.month-controls .iconbtn{color:#212532}
+.month-controls .iconbtn:disabled{opacity:.27}
+.month-controls .iconbtn:enabled:hover{background:#e4e2db}
+.month-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;gap:3px}
+.month-days>*{display:grid;place-items:center;min-height:40px;font-size:.93rem;font-variant-numeric:tabular-nums;border-radius:8px}
+.month-days b{color:#616659;font-size:.77rem;min-height:28px}
+.month-days .has-events{background:#212532;color:#fff;position:relative;padding-bottom:4px;font-weight:700}
+.month-days .has-events:after{content:"";background:#ff7948;position:absolute;bottom:4px;border-radius:50%;width:5px;height:5px}
+.month-days [aria-current]{box-shadow:inset 0 0 0 2px #db4c18}
+.month-card p{font-size:.82rem;color:#494e44;text-align:center;margin:9px 0 1px}
+.month-card button:focus-visible,#calendar-list .event-tile:focus{outline:3px solid #ff7948;outline-offset:2px}
+@media(max-width:780px){
+ .calendar-layout{grid-template-columns:minmax(0,1fr);gap:12px}
+ .month-card{padding:7px 10px 12px}
+ .calendar-page .calendar-bar{gap:8px}
+ .calendar-bar .picker select{font-size:.93rem}
+ .month-days>*{min-height:37px}
+ .calendar-layout .summary{font-size:.85rem}
+}
 #guide-hits,#lab-results,#clips{overflow-wrap:anywhere}
 #guide-hits .rowtext>span,#lab-results .rowtext>span{line-height:1.4}
 .lab-search,.video-search{margin-top:0}
@@ -1340,7 +1412,6 @@ body:has(#main[data-program-view=yes]) #header nav a[aria-current]:after{backgro
 :is(.track-shell,.track-lane,.p-editor) :focus-visible{outline:3px solid #212532;outline-offset:3px;box-shadow:0 0 0 3px #fff}
 @media(min-width:916px){
  .hub>.club-lane{grid-column:2;grid-row:1}
- .hub>.track-lane{grid-row:2}
 }
 @media(max-width:1060px){
  .track-grid{grid-template-columns:1fr;gap:12px}
@@ -3610,19 +3681,22 @@ function header(){
 function refreshDay(){
  if(document.hidden||sheet.open||overlay.open)return;
  const day=qldToday();
- if(page==='routines'&&el.dataset.day!==day)home();
+ if(page==='routines'&&(el.dataset.day!==day||el.dataset.nextEvent!==(upcoming(day)[0]?.id||'')))home();
  if(page==='move'&&el.dataset.day!==day)movementHome();
- if(page==='club'&&el.dataset.day!==day){el.dataset.day=day;showCalendarDates()}
+ if(page==='club'&&(el.dataset.day!==day||el.dataset.nextEvent!==(upcoming(day)[0]?.id||''))){
+   el.dataset.day=day;el.dataset.nextEvent=upcoming(day)[0]?.id||'';showCalendarDates()
+ }
  if(page==='lab'&&el.dataset.day!==day&&!$('#lab-search')?.value){el.dataset.day=day;lab()}
 }
 function skipToContent(event){
  event.preventDefault();
- el.focus({preventScroll:true});el.scrollIntoView({block:'start'})
+ const target=overlay.open?overlay:sheet.open?sheet:el;
+ (target.querySelector('h2[tabindex]')||target).focus({preventScroll:true});target.scrollIntoView({block:'start'})
 }
 function route(){
   if(local&&sheet.open&&typeof leaveTerm==='function'&&!leaveTerm()){history.replaceState(null,'','#'+page);return}
   if(typeof sessionState!=='undefined'&&sessionState) endPlayer();
-  overlay.close();sheet.close();
+  overlay.close();sheet.close();returnPositions.clear();
   const raw=location.hash.slice(1)||(document.documentElement.hasAttribute('data-programs')?'programs':'');
   const dest=raw==='passport'?'lab':raw==='calendar'?'club':raw==='movement'?'move':raw;
   page=Object.hasOwn(subnav,dest)||pages.some(([k])=>k===dest)?dest:'routines';
@@ -3636,7 +3710,7 @@ function route(){
   if(page==='journey')journey();
   if(page==='skills')workshops();
   if(page==='videos')videoHub();
-  if(page==='club'){el.dataset.day=qldToday();clubHome()}
+  if(page==='club'){el.dataset.day=qldToday();el.dataset.nextEvent=upcoming()[0]?.id||'';clubHome()}
   if(page==='learn'||page==='ask')learnHome();
   if(page==='lab'||subnav[page]==='lab'){el.dataset.day=qldToday();lab()}
   if(page==='pathways')pathways();
@@ -3655,7 +3729,7 @@ function route(){
     else routine(day[timed[1]==='warmup'?'pre':'post']+'-5');
   }
   if(link==='block-a')pickDay();
-  if(link==='start')getStarted();
+  // Legacy #start links land on the same dashboard as #routines.
   if(link==='home-mobility')routine('full-10');
   if(link==='home-stretch')routine('rest-15');
   if(link==='pre'||link==='post')routine((workoutOn(qldToday())?.[link]||link)+'-5');
@@ -3717,8 +3791,20 @@ function recovery(){
 function alertBox(s){return `<div class="alert">${ic('CircleAlert',21)}<span>${s}</span></div>`}
 function sources(ids){return `<details><summary>Evidence &amp; sources ${ic('ChevronDown',18)}</summary>${join(ids.map(n=>`<a class="source" href="${SOURCES[n][1]}" target="_blank" rel="noopener noreferrer">${SOURCES[n][0]} ${ic('ExternalLink',16)}</a>`))}</details>`}
 // Retain the actual search controls so going back preserves filters and keyboard focus.
-// This small stack lives only while a member is inside the current sheet.
+// Member details occupy the page in normal document flow. Only Coach Studio uses modal editing.
 const panelTrail=[];
+const returnPositions=new Map();
+function presentPage(d){
+ if(local){if(!d.open)d.showModal()}
+ else {
+   if(!d.open){
+     returnPositions.set(d,{y:window.scrollY||0,focus:document.activeElement});
+     d.show()
+   }
+   window.scrollTo(0,0)
+ }
+ d.scrollTop=0
+}
 function rememberPanel(d,mode,title){
  if(d!==sheet||local||!d.childNodes)return '';
  const prev=d.dataset.mode;
@@ -3729,7 +3815,7 @@ function rememberPanel(d,mode,title){
    const old=panelTrail.findLastIndex(entry=>entry.mode===mode&&entry.title===title);
    if(old!==-1)panelTrail.length=old;
    else {
-    panelTrail.push({mode:prev,title:d.dataset.heading,nodes:Array.from(d.childNodes),scroll:d.scrollTop,
+    panelTrail.push({mode:prev,title:d.dataset.heading,nodes:Array.from(d.childNodes),scroll:d.scrollTop,y:window.scrollY||0,
       focus:document.activeElement,routine:currentRoutine});
     if(panelTrail.length>6)panelTrail.shift()
    }
@@ -3746,6 +3832,7 @@ function backPanel(){
  sheet.replaceChildren(...entry.nodes);
  if(!panelTrail.length)sheet.querySelector('.dialog-back')?.remove();
  sheet.scrollTop=entry.scroll;
+ if(!local)window.scrollTo(0,entry.y);
  const focus=sheet.contains(entry.focus)?entry.focus:sheet.querySelector('h2');
  focus?.focus({preventScroll:true})
 }
@@ -3773,9 +3860,10 @@ function panel(d,mode,title,body,foot='',tag='Fitstop Biloela',saveBtn=''){
   const back=rememberPanel(d,mode,title);
   if(d===sheet&&d.dataset.mode===RESET_MODE&&mode!==RESET_MODE)stopReset();
   d.className='panel '+mode; d.dataset.mode=mode;
-  d.innerHTML=`<div class="panel-top">${back}<span class="eyebrow">${slashes}${tag}</span>${saveBtn}${ib('close','Close','X')}</div>
+  const previous=local?back:action(back?'back-panel':'close',ic('ChevronLeft',18)+'Back','link page-back');
+  d.innerHTML=`<div class="panel-top">${previous}<span class="eyebrow">${slashes}${tag}</span>${saveBtn}${local?ib('close','Close','X'):''}</div>
   <div class="pad"><h2 id="${d.id}-title" tabindex="-1">${title}</h2>${body}</div>${foot?'<div class="panel-foot">'+foot+'</div>':''}<div class="feedback" role="status"></div>`;
-  if(!d.open)d.showModal();d.scrollTop=0;
+  presentPage(d);
   d.querySelector('h2').focus({preventScroll:true})
 }
 function guide(k){
@@ -3835,7 +3923,13 @@ for(const d of [sheet,overlay]){
     if(d===sheet&&d.dataset.mode===RESET_MODE)stopReset();
     if(d===sheet)panelTrail.length=0;
     d.innerHTML='';
-    if(d===sheet&&el.dataset.day!==qldToday())refreshDay();
+    const origin=returnPositions.get(d);
+    returnPositions.delete(d);
+    if(d===sheet)refreshDay();
+    if(origin&&!(d===overlay&&!sheet.open)){
+      window.scrollTo(0,origin.y);
+      origin.focus?.focus?.({preventScroll:true})
+    }
 
     if(d===overlay&&sheet.dataset.mode==='player'&&sheet.open&&sessionState&&!sessionState.running)$('#pause-control button')?.focus({preventScroll:true});
   });
@@ -3851,6 +3945,7 @@ document.addEventListener('error',e=>{
 document.addEventListener('click',e=>{
   if(e.target.matches?.('a.skip'))return skipToContent(e);
   const nav=e.target.closest('#header a');
+  if(nav?.hash==='#club'&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){calGroup='all';calMonth='upcoming'}
   if(nav?.hash&&nav.hash===location.hash&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){e.preventDefault();route();return}
   const node=e.target.closest('[data-act]');if(!node)return;
   const [key,p]=node.dataset.act.split(':');
@@ -3886,7 +3981,8 @@ addEventListener('hashchange',route);
 addEventListener('DOMContentLoaded',route);
 // A reception phone may stay open overnight with the screen on.
 function scheduleDayChange(){
-  const next=Date.parse(addDays(qldToday(),1)+'T00:00:00+10:00');
+  const tomorrow=Date.parse(addDays(qldToday(),1)+'T00:00:00+10:00');
+  const next=Math.min(tomorrow,...upcoming().filter(e=>e.time).map(calendarStart));
   setTimeout(()=>{refreshDay();scheduleDayChange()},Math.max(1000,next-Date.now()+150))
 }
 addEventListener('DOMContentLoaded',scheduleDayChange);
@@ -4104,7 +4200,7 @@ function begin(key){
     <div class="controls">${action('previous',ic('SkipBack',20)+'Previous','step-control','id="prev-move" aria-label="Previous movement"')}<span id="pause-control"></span>${action('next','','step-control','id="next-move"')}</div>
     <div class="nextup"><span id="nextup"></span>${action('restart','Restart','link')}</div>
     <div class="feedback" role="status"></div>`;
-  if(!sheet.open)sheet.showModal();sheet.scrollTop=0;
+  presentPage(sheet);
   renderSound();renderControls();paintStep();tick();$('#sheet-title').focus({preventScroll:true});
   interval=setInterval(tick,120);chime(500);keepAwake()
 }
@@ -4616,16 +4712,18 @@ function clubHome(){
  if(!['upcoming','all',...months].includes(calMonth))calMonth='upcoming';
  const groups={...CAL_GROUPS,skills:'Barbell club'};
  const when={upcoming:'Upcoming',all:'All dates',...Object.fromEntries(months.map(d=>[d,monthYear(d,'short')]))};
- el.innerHTML=`${intro('Biloela calendar','Pick an event for details and reminders. All times are local to Biloela.')}
- <section class="wrap">
+ el.innerHTML=`${intro('Calendar','Fitstop Biloela · All times are local.')}
+ <section class="wrap calendar-page">
  <div class="calendar-bar">
   <div>${pref('cal-group','Event type',groups,calGroup)}</div>
   <div>${pref('cal-month','When',when,calMonth)}</div>
-  ${action('caldownload','','button soft','id="cal-save"')}
   ${local?action('editevent:new',ic('Plus',18)+'Add event','button soft'):''}
  </div>
- <div class="summary"><span id="cal-count" role="status"></span><span id="cal-reset"></span></div>
- <div id="calendar-list"></div>
+ <div class="calendar-layout">
+ <div id="month-view"></div>
+ <div class="calendar-agenda">
+ <div class="summary"><span id="cal-count" role="status"></span><span id="cal-reset"></span>${action('caldownload','','link','id="cal-save"')}</div>
+ <div id="calendar-list"></div></div></div>
  <p class="muted support-text">Reminders don’t book a spot or update if dates change. Check with the team before making plans.</p>
  <div class="programme twos">${shortcut('go:skills','Layers','Barbell & Skill Foundations Club','Browse ten practice guides')}${shortcut('plan','CalendarDays','2027 training plan','Four blocks · 48 weeks')}</div>
  ${action('ablock',ic('Layers',18)+'Explore Block A','link calendar-programme')}
@@ -4641,7 +4739,47 @@ function showCalendarDates(){
  save.innerHTML=ready?ic('Download',18)+'Save '+calendarCount(ready,'date'):'No dates to save';
  $('#cal-count').textContent=calendarCount(rows.length,'event')+' in view';
  $('#cal-reset').innerHTML=calGroup!=='all'||calMonth!=='upcoming'?action('filtercal:all','Clear filters','link'):'';
- $('#calendar-list').innerHTML=eventGrid(rows)
+ $('#calendar-list').innerHTML=eventGrid(rows);
+ $('#month-view').innerHTML=monthView(rows)
+}
+function visibleMonth(rows){
+ if(calMonth!=='upcoming'&&calMonth!=='all')return calMonth;
+ return (rows.find(e=>ahead(e))||rows.find(e=>e.date))?.date.slice(0,7)
+}
+function monthView(rows){
+ const month=visibleMonth(rows);
+ if(!month)return '';
+ const months=calendarMonths(),index=months.indexOf(month);
+ const start=month+'-01',offset=(new Date(start+'T00:00Z').getUTCDay()+6)%7;
+ const dates=[],today=qldToday();
+ for(let d=start;d.startsWith(month);d=addDays(d,1)){
+   const num=Number(d.slice(-2)),events=rows.filter(e=>e.date===d);
+   const current=d===today?' aria-current="date"':'';
+   const label=calendarDay(d)+', '+calendarCount(events.length,'event');
+   dates.push(events.length?action('calday:'+d,num,'has-events','aria-label="'+esc(label)+'"'+current):'<span'+current+'>'+num+'</span>')
+ }
+ return `<section class="month-card" aria-label="Event dates">
+ <div class="month-controls">${action('calstep:-1',ic('ChevronLeft'),'iconbtn','aria-label="Previous month"'+(index<=0?' disabled':''))}
+ <h2 aria-live="polite">${monthYear(month)}</h2>
+ ${action('calstep:1',ic('ChevronRight'),'iconbtn','aria-label="Next month"'+(index>=months.length-1?' disabled':''))}</div>
+ <div class="month-days">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(s=>'<b>'+s+'</b>').join('')}${'<i></i>'.repeat(offset)}${dates.join('')}</div>
+ <p>Highlighted dates show when events start.</p></section>`
+}
+function stepMonth(delta){
+ const months=calendarMonths(),i=months.indexOf(visibleMonth(eventList()));
+ if(i<0||!months[i+delta])return;
+ calMonth=months[i+delta];$('#cal-month').value=calMonth;
+ showCalendarDates();
+ const controls=$('#month-view');
+ (controls.querySelector('button[data-act="calstep:'+delta+'"]:enabled')||controls.querySelector('.month-controls button:enabled'))?.focus({preventScroll:true})
+}
+function jumpToDate(day){
+ const event=eventList().find(e=>e.date===day);
+ if(!event)return;
+ const tile=Array.from(all('#calendar-list .event-tile')).find(n=>n.dataset.act==='event:'+event.id);
+ if(!tile)return;
+ const group=tile.closest('details');if(group)group.open=true;
+ tile.focus({preventScroll:true});tile.scrollIntoView({block:'center'})
 }
 function eventGrid(rows=eventList()){
  if(!rows.length)return `<div class="empty">No events match these filters. ${action('filtercal:all','See upcoming events','button soft')}</div>`;
@@ -4936,30 +5074,6 @@ function longerFlows(today=workoutOn(qldToday())){
   return action(video?'followvideo:'+id:'routine:'+key,ic(video?'CirclePlay':'Clock3',22)+`<span><strong>${name} · ${time}</strong><small>${esc(where)} · ${video?(DEMOS[id]?'Watch video':'Video for review'):'Guided timer'}</small></span>`+ic('ChevronRight',16),'flow-row')
  }))}</div>`
 }
-function getStarted(){
- panel(sheet,'choose','Training or resting?',`<div class="sequence">
- ${setRow('trainingday','I’m training today','Warm up or cool down for your session',ic('Zap'))}
- ${setRow('routine:rest-5','It’s my rest day','Optional stretch · 5, 10 or 15 min',ic('Leaf'))}
- </div>`,'','Fitstop Biloela / Get started')
-}
-function trainingDay(){
- const today=workoutOn(qldToday());
- panel(sheet,'choose','Before or after training?',`<div class="sequence">
- ${setRow(today?workoutKey(today,'pre'):'choose:pre','Warm up','I’m about to train',ic('Zap'))}
- ${setRow(today?workoutKey(today,'post'):'choose:post','Cool down','I’ve finished training',ic('Wind'))}
- </div>`,'','Fitstop Biloela / Training day')
-}
-// Only the next date of a repeating event belongs on Home. All dates stay in Calendar.
-function dashboardEvents(day){
- const groups=new Set(),dates=[];
- for(const event of upcoming(day)){
-  const key=scheduledClub(event)?'weekly-club':event.name;
-  if(groups.has(key))continue;
-  groups.add(key);dates.push(event);
-  if(dates.length===3)break
- }
- return dates
-}
 function daySummary(day,today,early){
  const date=new Intl.DateTimeFormat('en-AU',{weekday:'long',month:'short',day:'numeric',timeZone:'UTC'}).format(Date.parse(day+'T00:00Z'));
  const current=selectedWeek(weekAt(day));
@@ -4968,12 +5082,12 @@ function daySummary(day,today,early){
  const text=today?esc(today.title):early?(previewWeek(day)?'Get ready for Block A on 11 January.':'Ease back in before Block A starts on 11 January.'):
    active&&current.block==='A'&&current.phase===3?'Peak phase · General routines until daily guides arrive.':
    'Choose a general routine for training or a rest day.';
- const primary=today?['aday:'+today.key,'View workout']:early?['beforeblock','Get started']:['plan','Training plan'];
+ const primary=today?['aday:'+today.key,'View workout']:early?null:['plan','Training plan'];
  const week=today?` · Block ${current.block} · ${PHASES[current.phase]}`:'';
  return `<section class="daily-banner"><div class="wrap"><div class="daily-copy">
  <div class="eyebrow">${slashes}${date}${week}</div>
  <h1>${title}<span>.</span></h1><p>${text}</p>
- <div class="day-tools">${action(primary[0],primary[1]+ic('ChevronRight',16),'day-primary')}${action('pickday',ic('CalendarDays',17)+(early?'Preview workouts':today?'Other workouts':'Block A workouts'),'day-change')}</div>
+ ${primary?'<div class="day-tools">'+action(primary[0],primary[1]+ic('ChevronRight',16),'day-primary')+action('pickday',today?'Other workouts':'Block A workouts','day-change')+'</div>':''}
  </div></div></section>`
 }
 function routineButton(key,name,icon,detail){
@@ -4983,27 +5097,28 @@ function hubCard(key,name,photo,note){
  return action(key,`<span class="photo ${photo}"></span><span class="hub-title"><strong>${name}</strong><small>${note}</small></span>${ic('ChevronRight',19)}`,'hub-card')
 }
 function home(){
- const day=qldToday(),today=workoutOn(day),early=beforeBlockA(day),soon=dashboardEvents(day);
+ const day=qldToday(),today=workoutOn(day),early=beforeBlockA(day),next=upcoming(day)[0];
  el.dataset.day=day;
+ el.dataset.nextEvent=next?.id||'';
  el.innerHTML=`${daySummary(day,today,early)}
  <div class="wrap hub">
  <section class="training-lane" aria-labelledby="start-heading">
- <div class="hub-heading"><h2 id="start-heading">What do you need today?</h2></div>
+ <div class="hub-heading"><h2 id="start-heading">Today’s routines</h2>${early?action('pickday','Preview workouts'+ic('ChevronRight',16),'link'):''}</div>
  <div class="day-options">
  ${routineButton(today?workoutKey(today,'pre'):'routine:pre-5','Warm up','Zap','Before class')}
  ${routineButton(today?workoutKey(today,'post'):'routine:post-5','Cool down','Wind','After class')}
- ${routineButton('routine:rest-5','Mobility','PersonStanding','Stretch & reset')}
+ ${routineButton('routine:rest-5','Rest day','Leaf','Gentle stretch')}
  </div>
+ </section>
+ <section class="club-lane" aria-labelledby="whats-on">
+ <div class="hub-heading"><h2 id="whats-on">Next event</h2>${action('filtercal:all',ic('CalendarDays',18)+'Full calendar'+ic('ChevronRight',16),'link')}</div>
+ <div class="hub-dates">${next?eventTile(next,true):'<p class="muted">No upcoming dates yet.</p>'}</div>
+ </section>
  <div class="hub-paths">
  ${hubCard('go:lab','Movement Lab','skillpic','Technique & demos')}
  ${hubCard('go:recovery','Recovery room','roompic','Sauna & cold plunge')}
  </div>
- </section>
  ${trackLane()}
- <section class="club-lane" aria-labelledby="whats-on">
- <div class="hub-heading"><h2 id="whats-on">What’s on</h2>${action('filtercal:all','Full calendar'+ic('ChevronRight',17),'link')}</div>
- <div class="hub-dates">${soon.length?join(soon.map(e=>eventTile(e,true))):'<p class="muted">No upcoming dates. Check with our team for the next event.</p>'}</div>
- </section>
  <section class="flow-lane" aria-labelledby="flows-heading">
  <div class="hub-heading"><h2 id="flows-heading">Longer flows</h2>${action('go:move','All routines'+ic('ChevronRight',17),'link')}</div>
  ${longerFlows(today)}
@@ -5122,8 +5237,8 @@ function infoAction(key,p,node){
  case 'reviewlist':if(local)reviewList();break;
  case 'reviewgroup':if(local)reviewGroup(p);break;
  case 'savegroup':if(local)saveGroup(p);break;
- case 'beforeblock':getStarted();break;
- case 'trainingday':trainingDay();break;
+ case 'calday':jumpToDate(p);break;
+ case 'calstep':stepMonth(+p);break;
  case 'labclips':if(local)labClips(p);break;
  case 'uselab':if(local)useLabClip(p);break;
  case 'hqbrief':if(local)hqBrief();break;
@@ -5380,7 +5495,7 @@ function guideIndex(){
   if(videosAvailable().length)add('go:videos','Videos','Browse clips and follow-alongs','Video','watch youtube demo');
   if(today)add('aday:'+today.key,"Today's workout",today.title,'CalendarDays',today.date+' '+niceDay(today.date,true)+' '+A_SESSIONS[today.d]+' '+A_DAYS[today.d]+' session');
   add('routine:rest-5','Stretch & mobility','5, 10 or 15 minutes','PersonStanding','rest day recovery flexibility full body');
-  add('beforeblock','Get started','Training or resting?','Zap','warm up cool down rest day start here');
+  add('go:routines','Today’s routines','Warm up, cool down or stretch','Zap','get started training rest day start here');
   add(today?workoutKey(today,'post',10):'routine:post-10','Longer cool-down','10 minutes after training','Wind','warm down warmdown cooldown stretch video youtube');
   add('routine:full-10','At-home mobility','10 minutes · Full body','PersonStanding','recovery stretch longer flows video youtube');
   add('routine:rest-15','At-home recovery stretch','15 minutes · Take it slowly','PersonStanding','mobility recovery longer flows video youtube');
@@ -5544,7 +5659,10 @@ function findAll(){
 </script>
 <script>'use strict';
 // Only teasers belong in the member bundle. No timetable unlock or client-side passcode.
-const YOUTH_CHECKOUT = '';
+const YOUTH_CHECKOUT = [
+ {day:'Tuesday',ages:'Ages 7–11',url:''},
+ {day:'Thursday',ages:'Ages 12–15',url:''}
+];
 const TRACKS = {
  'barbell-plan':{name:'Barbell Fundamentals',label:'Skills Club',icon:'Dumbbell',tags:'barbells olympic lift lifting wednesday foundations',colour:'#CDCCBD',detail:'Wednesdays · 6.30 pm',dates:'13 Jan – 17 Mar',first:'2027-01-13',
  intro:'A ten-week series inside Wednesday’s Barbell & Skill Foundations Club. Learn where to start, how to reset and which variation to ask for in class. We start with the power clean.',
@@ -5552,14 +5670,14 @@ const TRACKS = {
  'run-plan':{name:'Sunday Run Club',label:'Road to June',icon:'Footprints',tags:'run club race half marathon 5k 10k 21k',colour:'#F0EFED',detail:'5 km, 10 km or 21 km',dates:'3 Jan – 20 Jun',first:'2027-01-03',
  intro:'Choose your distance for Biloela’s Run for Mental Health on Sunday 20 June. Meet on Sundays for a shared start, then follow your group’s own turnaround. Wednesday is an optional run on your own.',
  facts:['25 Sundays including race day','Optional Wednesday from 6 Jan','Meeting time and route coming soon']},
- youth:{name:'Youth Program',label:'Term 1',icon:'Hand',tags:'kids children junior family parent after school enrolment',colour:'#F7F5F1',detail:'Ages 7–11 · Tue & Thu',dates:'2 Feb – 25 Mar',first:'2027-02-02',
- intro:'Eight weeks of after-school games at Fitstop Biloela. On Tuesday we introduce a skill. On Thursday we try it in a new game. Both sessions start with a demonstration so children can join either day.',
- facts:['Tuesdays & Thursdays · 3.15–4.15 pm','8 weeks · 16 sessions available','Ages 7–11 · Up to 20 per session']}
+ youth:{name:'Youth Program',label:'Term 1',icon:'Hand',tags:'kids children junior family parent after school enrolment teens',colour:'#F7F5F1',detail:'Ages 7–11 Tue · 12–15 Thu',dates:'2 Feb – 25 Mar',first:'2027-02-02',
+ intro:'Your child trains once a week from 3.15 to 4.15 pm. Coaches adapt each week’s skill to the group, with games for younger children and technique practice for teens.',
+ facts:['Tuesday · Ages 7–11 · 2 Feb – 23 Mar','Thursday · Ages 12–15 · 4 Feb – 25 Mar','8 sessions per child · 20 places per age group','$25 per session · $200 for the term']}
 };
 const JUNIOR_TOPICS=[
- ['Find your space','Learn the stop signal, move around others and freeze in balance. We’ll play traffic lights and mirror a partner.'],
+ ['Find your space','Learn the stop signal, find space and practise balance. Younger children play traffic lights while teens mirror a partner’s movements.'],
  ['Land and balance','Step or jump across floor lines, hold a quiet landing and find a steady shape on one leg.'],
- ['Squat and stand','Try a comfortable squat to a target. In teams, collect imaginary treasure and stand tall to deliver it.'],
+ ['Squat and stand','Practise a controlled squat to a target. Younger children play a team collection game while teens work on balance and control.'],
  ['Hinge and carry','Send the hips back to pick up a light object, then walk it to a partner’s station and set it down gently.'],
  ['Push and pull','Explore wall pushes and rowing shapes. Take turns giving a partner one helpful cue.'],
  ['Run, slow and turn','Practise slowing down before a line, then change direction on a teammate’s signal. Walking works too.'],
@@ -5592,10 +5710,10 @@ function trackLock(text){
 function trackWeek(i,title,dates,body,open=false){
  return `<details class="track-week"${open?' open':''}><summary><span>${String(i+1).padStart(2,'0')}</span><span><strong>${esc(title)}</strong><small>${esc(dates)}</small></span></summary><div class="track-body">${body}</div></details>`
 }
-function juniorDates(i){const tue=addDays(TRACKS.youth.first,i*7);return 'Tue '+niceDay(tue)+' & Thu '+niceDay(addDays(tue,2))}
-function juniorSignup(url){
- const ready=/^https:\/\/buy\.stripe\.com\/[A-Za-z0-9_-]+$/.test(url)&&!url.includes('/test_');
- return `<section class="track-sign"><h2>Enrol your child</h2>${ready?`<p>Parents and carers can continue to Stripe to check the offer and price before paying.</p><a class="button wide" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Continue to Stripe ${ic('ExternalLink',16)}</a>`:'<p>We’ll share prices and booking details here when places open.</p><button class="button wide" type="button" disabled>Registration opening soon</button>'}</section>`
+function juniorDates(i){const tue=addDays(TRACKS.youth.first,i*7);return 'Tue '+niceDay(tue)+' or Thu '+niceDay(addDays(tue,2))}
+function juniorSignup(groups){
+ const ready=groups.length===2&&groups[0].url!==groups[1].url&&groups.every(({url,ages})=>ages&&/^https:\/\/buy\.stripe\.com\/[A-Za-z0-9_-]+$/.test(url)&&!url.includes('/test_'));
+ return `<section class="track-sign"><h2>Enrol your child</h2>${ready?'<p>Select your child’s age group. Each payment covers one child for eight sessions.</p>'+join(groups.map(({day,ages,url})=>`<a class="button wide" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(day)} · ${esc(ages)} · Pay with Stripe ${ic('ExternalLink',16)}</a>`)):'<p>We’ll share prices and booking details here when places open.</p><button class="button wide" type="button" disabled>Registration opening soon</button>'}</section>`
 }
 function publicOutline(id){
  if(id==='youth')return `<h2>What they’ll learn</h2><div class="track-list">${join(JUNIOR_TOPICS.map(([name,desc],i)=>trackWeek(i,name,juniorDates(i),'<p>'+desc+'</p>',i===0)))}</div>${juniorSignup(YOUTH_CHECKOUT)}${trackLock('Full session plans locked')}`;
