@@ -112,6 +112,11 @@ h2{font-size:clamp(1.875rem,2.7vw,2.5rem)}
 .sauna-booking .sauna-label{font:700 .77rem/1.45 Arial,sans-serif;letter-spacing:.085em;text-transform:uppercase;color:#9f371a}
 .sauna-booking h2{margin:6px 0 10px;font-size:clamp(1.7rem,3.2vw,2.25rem);color:#212532}
 .sauna-booking p{margin:0;color:#373d49;max-width:68ch;font-size:1rem;line-height:1.48}
+.waiver-check{max-width:360px;display:grid;gap:12px}
+.waiver-check label{display:flex;gap:10px;align-items:center;font-weight:700;line-height:1.4;cursor:pointer;min-height:44px}
+.waiver-check input{flex:none;width:23px;height:23px;margin:0;accent-color:#b64220}
+.waiver-check small{font-size:.91rem;line-height:1.45}
+.waiver-check:not(:has(input:checked)) .sauna-launch,.waiver-check:has(input:checked) small{display:none}
 .sauna-launch{display:grid;gap:8px;text-align:center}
 .sauna-launch span{font-size:.84rem;color:#505560}
 .button.sauna-calendar{background:#212532;color:#fff;min-height:54px;display:flex;gap:10px;text-decoration:none}
@@ -4033,7 +4038,7 @@ function recoveryCalendars(){
     ['Sauna','https://book.squareup.com/appointments/pslii9pm24z8oh/location/L810PRJ4FRGM6/services/QJJTGEXP2SGDAJBFRZPCFCQD'],
     ['Cold plunge','https://book.squareup.com/appointments/zwrv2j1n8mgk1t/location/L810PRJ4FRGM6/services/U5LSBG3GO7KXQPLXGW3LX5MA']
   ];
-  return '<div class="sauna-launch">'+join(choices.map(([label,url])=>`<a class="button sauna-calendar" href="${url}" target="_blank" rel="noopener noreferrer">${ic('CalendarDays',21)}${label} times ${ic('ExternalLink',16)}</a>`))+'<span>Opens Square · Brisbane time</span></div>'
+  return '<div class="waiver-check"><label><input type="checkbox" autocomplete="off">I’ve completed the Recovery Room waiver.</label><div class="sauna-launch">'+join(choices.map(([label,url])=>`<a class="button sauna-calendar" href="${url}" target="_blank" rel="noopener noreferrer">${ic('CalendarDays',21)}${label} times ${ic('ExternalLink',16)}</a>`))+'<span>Opens Square · Brisbane time</span></div><small>Confirm your waiver to see booking links. Staff check first visits.</small></div>'
 }
 function saunaMeditation(){
   return youtubeLink('lNpuUk55kuI',
@@ -5649,15 +5654,29 @@ function classMove(id){
 }
 function classGuide(id){
  const m=classMove(id);if(!m)return;
- const clip=CLASS_LIBRARY[id]||clipFor('skill'+id);
- const note=m.related?'<p class="variant"><strong>Related demo</strong> · '+esc(m.related)+'. Ask your coach to show the class version.</p>':'';
+ const baseClip=CLASS_LIBRARY[id]||clipFor('skill'+id);
+ const clip=id==='pushup'?{youtube:'_l3ySVKYVJ8',creator:'CrossFit',title:'The Push-Up'}:baseClip;
+ const detail={
+  hangclean:'This clip shows a hang power clean. Ask your coach which catch to use today.',
+  stoh:'This clip compares press variations. Check the prescribed option on the board.',
+  kboh:'The demo shows a push press. Confirm the overhead option with your coach.',
+  ballcarry:'The demo covers the carry. Your coach will show the shuttle turn.',
+  seatrow:'Check the close-grip handle with your coach before starting.'
+ }[id];
+ const other={
+  pushup:['yAbg3_pJKvw','Easier option · Incline push-up with PureGym'],
+  half:['zAk-Fph-Gb0','Plate option · Half burpee with Vie Athletics'],
+  handtap:['kfnMuP5JgIw','Hand release only · Watch the first part separately']
+ }[id];
+ const more=other?'<p>'+youtubeLink(other[0],other[1])+'</p>':'';
+ const note=detail?'<p class="variant">'+esc(detail)+'</p>':m.related?'<p class="variant"><strong>Related demo</strong> · '+esc(m.related)+'. Ask your coach to show the class version.</p>':'';
  panel(sheet,'article class-guide',esc(m.name),`
  <div class="guide-copy">
  <div><strong>Coaching cue</strong><p>${esc(m.cue)}</p></div>
  <div><strong>Regression · make it easier</strong><p>${esc(m.easier)}</p></div>
  <div><strong>Progression · with your coach</strong><p>${esc(m.harder)}</p></div>
  </div>
- ${note}${demo('class'+id,false,clip&&{...clip,title:clip.title||(m.related?'Related demonstration':m.name)})}
+ ${note}${demo('class'+id,false,clip&&{...clip,title:clip.title||(m.related?'Related demonstration':m.name)})}${more}
  ${TECH[id]?setRow('skill:'+id,'Full technique guide','Setup, practice and common mistakes',ic('BookOpen')):''}
  <p class="small">Agree on the version and load with your coach before you start. Stop if a movement hurts.</p>`,'','Class movements')
 }
@@ -6328,26 +6347,29 @@ function trackWeek(i,title,dates,body,open=false){
  return `<details class="track-week"${open?' open':''}><summary><span>${String(i+1).padStart(2,'0')}</span><span><strong>${esc(title)}</strong><small>${esc(dates)}</small></span></summary><div class="track-body">${body}</div></details>`
 }
 function juniorDates(i){const tue=addDays(TRACKS.youth.first,i*7);return 'Tue '+niceDay(tue)+' or Thu '+niceDay(addDays(tue,2))}
-function juniorSignup(groups){
+const YOUTH_CLOSE=Date.parse('2027-01-25T17:00:00+10:00');
+function juniorSignup(groups,now=Date.now()){
+ const closed=now>=YOUTH_CLOSE;
  const ready=groups.length===2&&groups[0].url!==groups[1].url&&groups.every(({url,ages,day})=>ages&&['Tuesday','Thursday'].includes(day)&&typeof url==='string'&&url.startsWith('https://docs.google.com/forms/d/e/1FAIpQLSd8n9ec996r0JgSEu1T_vSX2RyPhCEh-_Opp9T5xNTTBxXX6Q/viewform?entry.333071847='+day+'%20'));
  if(!ready)return '<button disabled>Enrolment unavailable</button>'
  return `<div id="fy27"><div class="fy-in">
 <div class="fy-top">${local?'':'<a href="#programs">‹ All programs</a>'}<span>Biloela · Term 1 2027</span></div>
 <div class="fy-intro"><div>${local?'<h2>Youth Program</h2>':'<h1>Youth Program</h1>'}<p>Eight weeks at Fitstop Biloela. One hour each week.</p><p>We start with balance and landing, practise lifting, pushing and pulling, then put the skills together in team games. Children finish by showing a skill they’ve learnt.</p></div><div class="fy-price"><strong>$275 per child</strong>$250 + $25 GST for the term</div></div>
-<div class="fy-rule"><strong>Each group needs 20 paid enrolments to go ahead.</strong> If your child’s group doesn’t fill, that group won’t run. Complete registration and consent first. Payment links appear after you submit the form.</div>
+<div class="fy-rule"><strong>${closed?'Registrations closed':'Registrations close'} at 5 pm on Monday 25 January 2027 (Queensland time).</strong><br>Each group needs 20 paid enrolments to go ahead. If your group doesn’t reach 20 by the deadline, it won’t run and you’ll receive a full refund of $275 per child.${closed?'':'<br>Complete registration and parental consent before paying. Payment links appear after you submit the form.'}</div>
 <section class="fy-ready" aria-label="Before you pay"><h2>Is this group right for my child?</h2><p>Children should be comfortable joining active games and movement drills for an hour with breaks. They need to stay with the group, follow instructions or demonstrations, stop promptly on cue and wait for a coach before using equipment.</p><p><strong>Call <a href="tel:0468003580">0468 003 580</a> before paying</strong> if your child has exercise restrictions, a medical action plan, symptoms during activity, needs close supervision or you’re unsure. We’ll discuss adjustments and whether medical advice is needed. Participation can only start once we agree on a safe plan.</p></section>
 <div class="fy-grid">${join(groups.map(({day,ages,url,dates,copy})=>`
  <article data-youth-day="${esc(day.toLowerCase())}">
   <div class="fy-day">${esc(day)}s</div><h2>${esc(ages)}</h2>
   <div class="fy-dates">${esc(dates||'')}</div><p>${esc(copy||'')}</p>
   <div class="fy-bottom">
+   ${closed?'<div class="fy-full">Registrations closed</div>':`
    <div data-paid role="status">Check availability at checkout</div>
    <progress aria-label="${esc(day)} paid places" max="20" hidden></progress>
    <a class="fy-pay" href="${esc(url)}" aria-label="Register for ${esc(day)} · ${esc(ages)} – registration and consent" rel="noopener noreferrer">Register for ${esc(day)} <span aria-hidden="true">↗</span></a>
-   <div class="fy-full" data-full hidden>Full</div>
+   <div class="fy-full" data-full hidden>Full</div>`}
   </div>
  </article>`))}</div>
-<p class="fy-note">Submit one registration and consent form per child. The confirmation screen gives you the payment links. Select the same group and use the same email. If you need a review, call us before paying. Already paid? Complete the form without paying again. We check consent and payment before attendance.</p>
+<p class="fy-note">${closed?'For questions about an existing registration or a refund, call 0468 003 580.':`Submit one registration and consent form per child. The confirmation screen gives you the payment links. Select the same group and use the same email. If you need a review, call us before paying. Already paid? Complete the form without paying again. We check consent and payment before attendance.`}</p>
 <details class="fy-weeks"><summary>What will my child learn each week?</summary>
  <div class="track-list">${join(JUNIOR_TOPICS.map(([name,desc],i)=>trackWeek(i,name,juniorDates(i),'<p>'+desc+'</p>',i===0)))}</div></details>
 <div class="fy-contacts"><span>Fitstop Biloela · 33 Callide Street, Biloela QLD</span><span><a href="mailto:biloela@fitstop.com">biloela@fitstop.com</a> · <a href="tel:0468003580">0468 003 580</a></span></div>
@@ -6365,9 +6387,18 @@ function updateYouthPlaces(group, count) {
 }
 function watchYouthPlaces() {
  const cards=Array.from(document.querySelectorAll('[data-youth-day]'));
- if(!cards.length||typeof fetch!=='function')return;
+ if(!cards.length||!cards[0].querySelector('a'))return;
+ function lockAtDeadline(){
+   if(!cards[0].isConnected)return;
+   const left=YOUTH_CLOSE-Date.now();
+   if(left>0){setTimeout(lockAtDeadline,Math.min(86400000,left));return}
+   const root=cards[0].closest('#fy27');
+   if(root)root.outerHTML=juniorSignup(YOUTH_REGISTRATION)
+ }
+ lockAtDeadline();
+ if(typeof fetch!=='function')return;
  async function refresh(){
-  if(!cards[0].isConnected)return;
+  if(!cards[0].isConnected||Date.now()>=YOUTH_CLOSE)return;
   if(!document.hidden){
    let totals;
    try{
