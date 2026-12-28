@@ -587,9 +587,9 @@ details[open] summary svg{transform:rotate(180deg)}
 .main-actions .button{font-size:1.03rem;min-height:50px}
 .main-actions .red{background:#cb391a}
 .nextblock{margin-top:32px}
-.section-head>.link,.pass-bottom .link,.course .link,.ask .link,.milestone .link,.note-preview .link,.skillview .link,.unwind .link{color:var(--accent)}
+.section-head>.link,.pass-bottom .link,.course .link,.ask .link,.milestone .link,.note-preview .link,.skillview .link{color:var(--accent)}
 .focusboard{display:grid;grid-template-columns:1.35fr 1fr;gap:20px}
-.mainfocus,.weekcard,.note-preview,.pass-summary,.big-cue,.lesson-tile,.milestone,.pass-skill,.quiet{background:var(--sheet);border:1px solid var(--line);border-radius:14px;min-width:0}
+.mainfocus,.weekcard,.note-preview,.pass-summary,.big-cue,.lesson-tile,.milestone,.pass-skill{background:var(--sheet);border:1px solid var(--line);border-radius:14px;min-width:0}
 .mainfocus{border-radius:15px;position:relative;isolation:isolate;overflow:hidden;background:#16181c;display:flex;flex-direction:column;justify-content:center;align-items:start;padding:clamp(20px,3vw,45px);gap:10px}
 .mainfocus h3,.weekcard h3,.big-cue h3,.milestone h3,.sign-heading{font:600 clamp(2.3rem,3.3vw,3.3rem)/1.15 var(--display);text-transform:uppercase;letter-spacing:-.02em}
 .mainfocus .eyebrow,.weekcard .eyebrow,.big-cue .eyebrow,.milestone .eyebrow{font-size:.76rem;letter-spacing:.13em}
@@ -618,7 +618,7 @@ details[open] summary svg{transform:rotate(180deg)}
 .phase-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:20px 0}
 .phase-strip div{color:var(--muted);border-top:4px solid var(--soft);font-weight:600;padding-top:7px;text-align:center;font-size:.89rem}
 .phase-strip .now{border-color:var(--accent);color:var(--paper)}
-.weekcard,.big-cue,.quiet{background:linear-gradient(133deg,#303747,#17191c);padding:23px}
+.weekcard,.big-cue{background:linear-gradient(133deg,#303747,#17191c);padding:23px}
 .weekcard h3,.big-cue h3{margin:10px 0;font-size:2.25rem}
 .weekcard>span,.big-cue span,.note-preview small{color:var(--accent);font-weight:600;font-size:.94rem}
 .weekcard p:last-child{margin-bottom:0;color:var(--paper)}
@@ -663,9 +663,6 @@ details[open] summary svg{transform:rotate(180deg)}
 .milestone .button{font-size:.92rem;padding:10px 15px;min-height:44px}
 .milestone .link{text-align:left}
 .ticked{border-color:#ff825f70}
-.quiet{text-align:center;margin:16px 0}
-.quiet strong{font:600 3.75rem/1.2 var(--display);font-variant-numeric:tabular-nums}
-.quiet p{min-height:3.1em;color:#fff}
 .ask [role=status]{color:var(--accent);margin-top:15px}
 .library-bridge{margin-bottom:16px}
 .library-bridge .club{width:100%;padding:15px 18px}
@@ -4035,6 +4032,10 @@ function recoveryCalendars(){
   ];
   return '<div class="sauna-launch">'+join(choices.map(([label,url])=>`<a class="button sauna-calendar" href="${url}" target="_blank" rel="noopener noreferrer">${ic('CalendarDays',21)}${label} times ${ic('ExternalLink',16)}</a>`))+'<span>Opens Square · Brisbane time</span></div>'
 }
+function saunaMeditation(){
+  return youtubeLink('lNpuUk55kuI',
+    '<span class="club-symbol">'+ic('Headphones',26)+'</span><span><strong>10-minute guided meditation</strong><span>After your sauna · Listen on YouTube with Declutter The Mind</span></span>','club')
+}
 function recovery(){
   el.innerHTML=`${intro('Recovery room','Check available times and book your visit.')}
   <section class="wrap sauna-booking" aria-labelledby="sauna-title">
@@ -4046,7 +4047,7 @@ function recovery(){
     ${recoveryCalendars()}
     <p class="sauna-help"><strong>Shower before entering the ice bath.</strong> Check in for screening and an induction before first use. The 30 minutes cover room access. Follow staff instructions and posted limits for time in the heat or water.</p>
   </section>
-  <section class="wrap"><div class="twos feature">${shortcut('arrival','ShieldCheck','First visit walkthrough','What to bring, screening & booking')}${shortcut('unwind','Headphones','Guided reset','One minute · In a dry area only')}</div><div class="twos">${join(Object.entries(GUIDES).map(([key,g])=>action('guide:'+key,`<span class="photo ${key}"></span><span class="caption">${ic(g.ic,29)}<strong>${g.name}</strong><span>${g.desc}</span></span>`,'guide')))}</div>
+  <section class="wrap"><div class="twos feature">${shortcut('arrival','ShieldCheck','First visit walkthrough','What to bring, screening & booking')}${saunaMeditation()}</div><div class="twos">${join(Object.entries(GUIDES).map(([key,g])=>action('guide:'+key,`<span class="photo ${key}"></span><span class="caption">${ic(g.ic,29)}<strong>${g.name}</strong><span>${g.desc}</span></span>`,'guide')))}</div>
   <div class="safetyinfo"><p class="small">Images are illustrative. Ask us for a walk-through before your first visit.</p><h2>Your first visit</h2><p>Bring a towel, a water bottle, suitable swimwear and dry clothes. Arrange your induction and check availability with the team at 33 Callide Street, Biloela.</p>${contact()}<h2>Before you go in</h2><p>${BEFORE}</p><p>${SCREEN}</p>${alertBox(URGENT)}<h3>Sharing the room</h3><p>Shower before entering the ice bath. Use a clean towel to sit on and keep the walkway clear. Leave your phone outside for everyone’s privacy. Dry off before you leave, take your gear and tell staff about spills.</p></div>
   <div class="twos">${club(1)}${action('routine:rest-15',ic('Clock3',28)+'<span><strong>Rest-day recovery</strong><span>15, 20 or 30 min · Video or timer</span></span>'+ic('ChevronRight'),'club')}</div></section>`
 }
@@ -4070,7 +4071,7 @@ function presentPage(d){
 function rememberPanel(d,mode,title){
  if(d!==sheet||local||!d.childNodes)return '';
  const prev=d.dataset.mode;
- const isolated=key=>!key||/^(player|finish|article unwind|routine-builder|share-panel|article signage)/.test(key);
+ const isolated=key=>!key||/^(player|finish|routine-builder|share-panel|article signage)/.test(key);
  if(!d.open||isolated(mode)||isolated(prev))panelTrail.length=0;
  else if(mode!==prev||title!==d.dataset.heading){
    stopMedia(d);
@@ -4120,7 +4121,6 @@ addEventListener('popstate',()=>{
 });
 function panel(d,mode,title,body,foot='',tag='Fitstop Biloela',saveBtn=''){
   const back=rememberPanel(d,mode,title);
-  if(d===sheet&&d.dataset.mode===RESET_MODE&&mode!==RESET_MODE)stopReset();
   d.className='panel '+mode; d.dataset.mode=mode;
   const previous=local?back:action(back?'back-panel':'close',ic('ChevronLeft',18)+'Back','link page-back');
   d.innerHTML=`<div class="panel-top">${previous}<span class="eyebrow">${slashes}${tag}</span>${saveBtn}${local?ib('close','Close','X'):''}</div>
@@ -4182,7 +4182,6 @@ for(const d of [sheet,overlay]){
   d.addEventListener('cancel',e=>{e.preventDefault();if(d===sheet&&panelTrail.length&&!sessionState)backPanel();else dismiss(d)});
   d.addEventListener('close',()=>{
     if(d.open)return;
-    if(d===sheet&&d.dataset.mode===RESET_MODE)stopReset();
     if(d===sheet)panelTrail.length=0;
     d.innerHTML='';
     const origin=returnPositions.get(d);
@@ -5850,9 +5849,6 @@ function infoAction(key,p,node){
  case 'pelvic':pelvicGuide();break;
  case 'ask':askCoach();break;
  case 'arrival':arrival();break;
- case 'unwind':unwind();break;
- case 'startreset':startReset();break;
- case 'stopreset':stopReset();unwind();break;
  case 'sign':signage();break;
  case 'printsign':printSign();break;
  case 'testzone':follow(zone==='home'?'home':zone);break;
@@ -5921,42 +5917,6 @@ function arrival(){
  <h3>04 &nbsp; On the way out</h3><p>Take your time, dry off and let staff know if you feel unwell. ${URGENT}</p>
  ${contact()}`,'','Recovery room')
 }
-const RELAX=['Find a comfortable seat in a quiet, dry space. Let your hands rest.','Let your shoulders soften. Keep breathing at your own pace.','Notice your feet on the ground. Let your breath flow easily.','No need to change your breathing. Rest your jaw and hands.','Listen for one sound around you. Keep your breathing comfortable.','Look around the room. Take your time before you move again.'];
-const RESET_MODE='article unwind';
-let unwindTick=null,spoken=null;
-function stopReset(){
- clearInterval(unwindTick);unwindTick=null;
- if(spoken&&window.speechSynthesis)window.speechSynthesis.cancel();
- spoken=null
-}
-function unwind(){
- stopReset();
- const canTalk=!!window.speechSynthesis&&!!window.SpeechSynthesisUtterance;
- panel(sheet,RESET_MODE,'A minute to settle',`<p>Use a quiet, dry area away from the steam sauna and plunge. Sit down first. Keep breathing normally. Avoid holding or forcing your breath. Stop if you feel unwell.</p>
- ${demo('relaxation')}
- <div class="quiet"><strong id="quietclock">01:00</strong><p id="quietcue" aria-live="polite">${RELAX[0]}</p></div>
- ${canTalk?'<label class="checklabel"><input id="talk" type="checkbox"> Read cues aloud with device voice</label>':'<p class="small">Follow the text prompts on this device.</p>'}
- ${relatedLinks([['NHS · Comfortable breathing','https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/breathing-exercises-for-stress/']])}`,'<div id="quietaction">'+action('startreset',ic('Play',17)+'Start guided minute','button red wide')+'</div>','Dry area only')
-}
-function startReset(){
- stopReset();
- const talk=$('#talk')?.checked&&window.speechSynthesis, start=performance.now();
- if($('#talk'))$('#talk').disabled=true;
- stopMedia(sheet);
- $('#quietaction').innerHTML=action('stopreset','Stop','button soft wide');
- let last=-1;
- function show(){
-   if(!sheet.open||sheet.dataset.mode!==RESET_MODE){stopReset();return}
-   const left=Math.max(0,60-Math.floor((performance.now()-start)/1000));
-   $('#quietclock').textContent=fmt(left);
-   if(left===0){stopReset();$('#quietcue').textContent='All done. Take a moment before standing.';$('#quietaction').innerHTML=action('close','Done','button red wide');return}
-   const index=Math.floor((60-left)/10);if(index===last)return;last=index;
-   $('#quietcue').textContent=RELAX[index];
-   if(talk)try{spoken=new SpeechSynthesisUtterance(RELAX[index]);spoken.lang='en-AU';spoken.rate=.9;talk.speak(spoken)}catch{}
- }
- unwindTick=setInterval(show,250);show()
-}
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&unwindTick)unwind()});
 const SIGN_TITLES={home:'Beyond the floor',welcome:'New to Fitstop?',pre:'Before you train',post:'Cool down with us',foundations:'Master the basics',barbell:'Set up your barbell',dumbbell:'Practise your row',rower:'Find your rhythm',ski:'Learn the SkiErg',recovery:'Before you go in',parent:'Five minutes for you',run:'Ready for Run Club?',week:'This week in Biloela',lab:'Movement Lab',club:'What’s coming up?',skills:'Skills Club',yoga:'Back on the mat',ask:'Ask a coach'};
 function signMarkup(){
  return `<div class="station-sign"><div class="wordmark"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjQ1Ni45NDUgLTMyNi4yOTIgMTk0Ljc2IDMyLjkyMiI+PGcgdHJhbnNmb3JtPSJzY2FsZSgxIC0xKSI+PHBhdGggZmlsbD0iI2ZmZiIgdHJhbnNmb3JtPSJtYXRyaXgoMSAwIDAgMSA0NTYuOTQ1MyAzMjYuMjkwNSkiIGQ9Ik0wIDBMMCAtMzIuOTE4TDYuOTMxIC0zMi45MThMNi45MzEgLTE4Ljc3TDE1Ljc4NCAtMTguNzdMMTUuNzg0IC0xMy41NzJMNi45MzEgLTEzLjU3Mkw2LjkzMSAtNS4xOThMMTcuMzI1IC01LjE5OEwxNy4zMjUgMFoiLz48cGF0aCBmaWxsPSIjZmZmIiBkPSJNNDg0LjY2NyAyOTMuMzcyaDYuOTMxdjMyLjkxN2gtNi45MzFaIi8+PHBhdGggZmlsbD0iI2ZmZiIgdHJhbnNmb3JtPSJtYXRyaXgoMSAwIDAgMSA1MDEuMjIzNSAzMjYuMjkwNSkiIGQ9Ik0wIDBMMCAtNS4xOThMNi4xNiAtNS4xOThMNi4xNiAtMzIuOTE4TDEzLjA5IC0zMi45MThMMTMuMDkgLTUuMTk4TDE5LjI0OSAtNS4xOThMMTkuMjQ5IDBaIi8+PHBhdGggZmlsbD0iI2ZmZiIgdHJhbnNmb3JtPSJtYXRyaXgoMSAwIDAgMSA1MzcuMDI3MSAzMDIuMDkyOCkiIGQ9Ik0wIDBMMCAtMy41MjJMNS44NTMgLTMuNTIyTDUuODUzIDUuNDg2TC0yLjMxMSA1LjQ4NkMtNS4wMDUgNS40ODYgLTYuOTMxIDcuMTYxIC02LjkzMSA4Ljg5M0wtNi45MzEgMjAuNzMzQy02LjkzMSAyMi43NTUgLTUuMDgyIDI0LjE5OCAtMi4zMTEgMjQuMTk4TDguMTY0IDI0LjE5OEMxMC43ODIgMjQuMTk4IDEyLjc4NCAyMi43NTUgMTIuNzg0IDIwLjc5TDEyLjc4NCAxNS43NjhMNS44NTMgMTUuNzY4TDUuODUzIDE4Ljk5OUwwIDE4Ljk5OUwwIDEwLjY4NEw4LjE2NCAxMC42ODRDMTAuNzgyIDEwLjY4NCAxMi43ODQgOS4wNjcgMTIuNzg0IDcuMjE4TDEyLjc4NCAtNS4zMTJDMTIuNzg0IC03LjE2MiAxMC43MDMgLTguNzIyIDguMTY0IC04LjcyMkwtMi4zMTEgLTguNzIyQy00Ljc3NCAtOC43MjIgLTYuOTMxIC03LjE2MiAtNi45MzEgLTUuMzEyTC02LjkzMSAwWiIvPjxwYXRoIGZpbGw9IiNmZmYiIHRyYW5zZm9ybT0ibWF0cml4KDEgMCAwIDEgNTY1LjU5NjQgMzIxLjA5MjgpIiBkPSJNMCAwTC02LjE2IDBMLTYuMTYgNS4xOTdMMTMuMDkgNS4xOTdMMTMuMDkgMEw2LjkzMSAwTDYuOTMxIC0yNy43MjFMMCAtMjcuNzIxWiIvPjxwYXRoIGZpbGw9IiNmZmYiIHRyYW5zZm9ybT0ibWF0cml4KDEgMCAwIDEgNTg4LjMxMTMgMzIyLjgyNjIpIiBkPSJNMCAwQzAgMS44NDcgMi4xNTYgMy40NjUgNC42MiAzLjQ2NUwxNS4wOTUgMy40NjVDMTcuNzEgMy40NjUgMTkuNzEyIDEuODQ3IDE5LjcxMiAwTDE5LjcxMiAtMjYuMDQ3QzE5LjcxMiAtMjcuODk2IDE3LjYzNCAtMjkuNDU1IDE1LjA5NSAtMjkuNDU1TDQuNjIgLTI5LjQ1NUMyLjE1NiAtMjkuNDU1IDAgLTI3Ljg5NiAwIC0yNi4wNDdaTTEyLjc4MyAtMS43MzRoLTUuODUzdi0yMi41MjRoNS44NTNaIi8+PHBhdGggZmlsbD0iI2ZmZiIgdHJhbnNmb3JtPSJtYXRyaXgoMSAwIDAgMSA2MTkuOTU5NyAzMjYuMjkxMSkiIGQ9Ik0wIDBMMTUuMDkyIDBDMTcuNzEgMCAxOS43MTIgLTEuNjE2IDE5LjcxMiAtMy40NjZMMTkuNzEyIC0xNi4zNDVDMTkuNzEyIC0xOC4xOTIgMTcuNjM0IC0xOS43NTIgMTUuMDkyIC0xOS43NTJMNi45MzEgLTE5Ljc1Mkw2LjkzMSAtMzIuOTE4TDAgLTMyLjkxOEwwIC0xOS43NTJaTTEyLjc4NCAtNS4xOTdoLTUuODUzdi05LjM1NWg1Ljg1M1oiLz48cGF0aCBmaWxsPSIjREU0OTI2IiBkPSJNNjUxLjcwNSAyOTMuMzczaC02LjkzMXY2LjkzMWg2LjkzMVoiLz48L2c+PC9zdmc+" alt="Fitstop"> BILOELA</div>
@@ -6005,7 +5965,7 @@ WEEKS.forEach((w,i)=>{for(const part of ['intro','recap'])videoSlot(part+i,'Skil
 YOGA.forEach((s,i)=>videoSlot('yoga'+i,'Yoga & Mobility',s.month+' · '+s.title));
 videoSlot('steam','Recovery','Steam sauna walkthrough');
 videoSlot('ice','Recovery','Cold plunge walkthrough');
-videoSlot('relaxation','Recovery','Dry-area guided reset');
+videoSlot('relaxation','Recovery','After-sauna meditation');
 videoSlot('coachanswer','Ask our coaches','Featured answer');
 FAQ.forEach(([q],i)=>videoSlot('faq'+i,'Ask our coaches',q));
 LESSONS.forEach(l=>videoSlot('lesson'+l.id,'Know your training',l.title));
@@ -6121,7 +6081,7 @@ function watch(id){
  else if(id.startsWith('yoga'))actionKey='yogaguide:'+id.slice(4);
  else if(id.startsWith('lesson'))actionKey='lesson:'+id.slice(6);
  else if(['steam','ice'].includes(id))actionKey='guide:'+id;
- else if(id==='relaxation')actionKey='unwind';
+ else if(id==='relaxation')actionKey='go:recovery';
  else if(id.startsWith('faq')||id==='coachanswer')actionKey='ask';
  panel(sheet,'article',esc(MEDIA[id].name),demo(id,true),action(actionKey,'Open related guide','button soft wide'),esc(MEDIA[id].group))
 }
@@ -6152,7 +6112,7 @@ function guideIndex(){
   add('go:journey','Getting started','Your first visit and first month','MapPin','new beginner welcome');
   add('go:skills','Barbell & Skill Foundations Club','Wednesdays · 6.30–7.30 pm','Layers','skills workshop');
   add('club:1','Yoga & Mobility','Sunday sessions and home routines','Wind','stretch flexibility');
-  add('go:recovery','Recovery room','Sauna & cold plunge times and bookings','Waves','book sauna booking calendar square steam induction cold plunge availability');
+  add('go:recovery','Recovery room','Sauna & cold plunge times and bookings','Waves','book sauna booking calendar square steam induction cold plunge availability guided meditation mindfulness after sauna relax youtube');
   add('guide:steam','Steam sauna','Recovery room guide','Waves','steam room');
   add('guide:ice','Cold plunge','Recovery room guide','Waves','ice bath');
   for(const [id,t] of Object.entries(TRACKS))add('go:'+id,t.name,t.detail,t.icon,'program programs '+t.tags);
