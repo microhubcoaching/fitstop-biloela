@@ -108,6 +108,16 @@ h2{font-size:clamp(1.875rem,2.7vw,2.5rem)}
 .intro h1{margin:14px 0 12px}
 .intro p{max-width:680px}
 .feature{margin-bottom:24px}
+.sauna-booking{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px 36px;padding:clamp(20px,3vw,34px);margin-bottom:24px;background:#f7f5f1;color:#212532;border-radius:15px}
+.sauna-booking .sauna-label{font:700 .77rem/1.45 Arial,sans-serif;letter-spacing:.085em;text-transform:uppercase;color:#9f371a}
+.sauna-booking h2{margin:6px 0 10px;font-size:clamp(1.7rem,3.2vw,2.25rem);color:#212532}
+.sauna-booking p{margin:0;color:#373d49;max-width:68ch;font-size:1rem;line-height:1.48}
+.sauna-launch{display:grid;gap:8px;text-align:center}
+.sauna-launch span{font-size:.84rem;color:#505560}
+.button.sauna-calendar{background:#212532;color:#fff;min-height:54px;display:flex;gap:10px;text-decoration:none}
+.button.sauna-calendar:hover,.button.sauna-calendar:focus-visible{background:#a33916;color:#fff}
+.sauna-booking .sauna-help{grid-column:1/-1;border-top:1px solid #d7d6ce;padding-top:14px;color:#535760;font-size:.9rem;max-width:none}
+@media(max-width:790px){.sauna-booking{grid-template-columns:1fr;gap:16px}.button.sauna-calendar{width:100%;padding:14px 12px}}
 .feature .club{width:100%;background:linear-gradient(110deg,var(--navy),#1c1f25)}
 .skills{gap:14px}
 .skill{display:flex;flex-flow:column;align-items:start;padding:25px;text-align:left;gap:12px}
@@ -1469,6 +1479,7 @@ body:has(#main[data-program-view=yes]) #header nav a[aria-current]:after{backgro
 #fy27 .fy-top{padding:0;min-height:48px}
 #fy27 .fy-top a{font-size:14px;text-transform:none;letter-spacing:0;padding:12px 0}
 #fy27 .fy-note{max-width:none}
+#fy27 .fy-ready{margin:22px 0 0}#fy27 .fy-ready h2{font:800 21px/1.25 Arial,Helvetica,sans-serif;letter-spacing:-.025em;margin:0 0 8px}#fy27 .fy-ready p{max-width:none;font-size:16px;line-height:1.48}#fy27 .fy-ready p+p{margin:9px 0 0}#fy27 .fy-ready a,#fy27 .fy-note a{font-weight:700;color:#933309;text-underline-offset:3px;text-decoration:underline}
 #fy27 .fy-weeks .track-list{margin-top:18px}
 #fy27 .fy-contacts a{text-decoration:underline;text-underline-offset:3px}
 #fy27 article h2,#fy27 .fy-intro h1{font-family:Arial,Helvetica,sans-serif;font-weight:900}
@@ -3812,8 +3823,18 @@ function foundations(){
   el.innerHTML=`${intro('Movement foundations','Practise these eight skills without added weight. Ask a coach to check your technique before you increase the load.')}
   <section class="wrap"><div class="feature twos localclubs">${club(0)}${club(1)}</div><div class="section-head"><h2>Eight movement patterns</h2></div><div class="twos skills">${join(FOUNDATIONS.map(([id,title,desc])=>action('move:'+id,`<strong>${title}</strong><span>${desc}</span><b>${ic('BookOpen',17)}${MOVES[id].name}</b>`,'skill')))}</div></section>`
 }
+function saunaCalendar(){
+  return `<a class="button sauna-calendar" href="https://app.squareup.com/appointments/buyer/widget/pslii9pm24z8oh/L810PRJ4FRGM6" target="_blank" rel="noopener noreferrer">${ic('CalendarDays',21)}Book a sauna time ${ic('ExternalLink',16)}</a>`
+}
 function recovery(){
-  el.innerHTML=`${intro('Recovery room','Explore the room before your first visit. Check with our team about access, bookings and screening.')}
+  el.innerHTML=`${intro('Recovery room','Book your sauna visit or explore the room before your first session.')}
+  <section class="wrap sauna-booking" aria-labelledby="sauna-title">
+    <div><div class="sauna-label">Fitstop Biloela · 30-minute booking</div>
+    <h2 id="sauna-title">Steam sauna</h2>
+    <p>In Square, select <strong>Fitstop Member - Sauna ($0)</strong>, choose a time and confirm with your membership contact details. The $20 option is for casual visits.</p></div>
+    <div class="sauna-launch">${saunaCalendar()}<span>Opens Square · Brisbane time</span></div>
+    <p class="sauna-help">First visit? Check in with the team for screening and an induction before use. Your booking covers room access. Follow the posted limits for time in the heat.</p>
+  </section>
   <section class="wrap"><div class="twos feature">${shortcut('arrival','ShieldCheck','First visit walkthrough','What to bring, screening & booking')}${shortcut('unwind','Headphones','Guided reset','One minute · In a dry area only')}</div><div class="twos">${join(Object.entries(GUIDES).map(([key,g])=>action('guide:'+key,`<span class="photo ${key}"></span><span class="caption">${ic(g.ic,29)}<strong>${g.name}</strong><span>${g.desc}</span></span>`,'guide')))}</div>
   <div class="safetyinfo"><p class="small">Images are illustrative. Ask us for a walk-through before your first visit.</p><h2>Your first visit</h2><p>Bring a towel, a water bottle, suitable swimwear and dry clothes. Arrange your induction and check availability with the team at 33 Callide Street, Biloela.</p>${contact()}<h2>Before you go in</h2><p>${BEFORE}</p><p>${SCREEN}</p>${alertBox(URGENT)}<h3>Sharing the room</h3><p>Shower first, use a clean towel to sit on and keep the walkway clear. Leave your phone outside for everyone’s privacy. Dry off before you leave, take your gear and tell staff about spills.</p></div>
   <div class="twos">${club(1)}${action('routine:rest-5',ic('Clock3',28)+'<span><strong>Rest-day recovery</strong><span>Start gently with 5 minutes on the mat</span></span>'+ic('ChevronRight'),'club')}</div></section>`
@@ -5298,7 +5319,7 @@ function askCoach(){
    <div class="course">${join(FAQ.map(([q,a,k,label],i)=>`<details><summary>${q}${ic('ChevronDown',18)}</summary>${demo('faq'+i)}<p>${a}</p>${action(k,label+ic('ChevronRight',16),'link')}</details>`))}</div>`,'','Biloela / FAQ')
 }
 function arrival(){
- panel(sheet,'article','Your first visit',`<p>Ask our team about recovery access, membership options, a casual visit and an induction. Calling or emailing makes an enquiry only.</p>
+ panel(sheet,'article','Your first visit',`<p>Choose Fitstop Member - Sauna in Square and confirm a time. Ask our team about your recovery access and induction. Calling or emailing makes an enquiry only.</p>${saunaCalendar()}
  <h3>01 &nbsp; Before you leave home</h3><p>Pack swimwear, a fresh towel, water and dry clothes. ${BEFORE} ${SCREEN}</p>
  <h3>02 &nbsp; On arrival</h3><p>Check in with a staff member. Ask them to walk you through the room, controls, supervision, posted limits and exits. Shower first.</p>
  <h3>03 &nbsp; Choose a guide</h3>
@@ -5536,7 +5557,7 @@ function guideIndex(){
   add('go:journey','Getting started','Your first visit and first month','MapPin','new beginner welcome');
   add('go:skills','Barbell & Skill Foundations Club','Wednesday sessions and guides','Layers','skills workshop');
   add('club:1','Yoga & Mobility','Sunday sessions and home routines','Wind','stretch flexibility');
-  add('go:recovery','Recovery room','First visit and safety','Waves','booking induction');
+  add('go:recovery','Recovery room','Book a sauna time, first visit and safety','Waves','book sauna booking calendar square steam induction');
   add('guide:steam','Steam sauna','Recovery room guide','Waves','steam room');
   add('guide:ice','Cold plunge','Recovery room guide','Waves','ice bath');
   for(const [id,t] of Object.entries(TRACKS))add('go:'+id,t.name,t.detail,t.icon,'program programs '+t.tags);
@@ -5748,6 +5769,7 @@ function juniorSignup(groups){
 <div class="fy-top">${local?'':'<a href="#programs">‹ All programs</a>'}<span>Biloela · Term 1 2027</span></div>
 <div class="fy-intro"><div>${local?'<h2>Youth Program</h2>':'<h1>Youth Program</h1>'}<p>Eight weeks at Fitstop Biloela. One hour each week.</p></div><div class="fy-price"><strong>$275 per child</strong>$250 + $25 GST for the term</div></div>
 <div class="fy-rule"><strong>Each group needs 20 paid enrolments to go ahead.</strong> If your child’s group doesn’t fill, that group won’t run.</div>
+<section class="fy-ready" aria-label="Before you pay"><h2>Is this group right for my child?</h2><p>Children should be comfortable joining active games and movement drills for an hour with breaks. They need to stay with the group, follow instructions or demonstrations, stop promptly on cue and wait for a coach before using equipment.</p><p><strong>Call <a href="tel:0468003580">0468 003 580</a> before paying</strong> if your child has exercise restrictions, a medical action plan, symptoms during activity, needs close supervision or you’re unsure. We’ll discuss adjustments and whether medical advice is needed. Participation can only start once we agree on a safe plan.</p></section>
 <div class="fy-grid">${join(groups.map(({day,ages,url,dates,copy})=>`
  <article data-youth-day="${esc(day.toLowerCase())}">
   <div class="fy-day">${esc(day)}s</div><h2>${esc(ages)}</h2>
@@ -5759,7 +5781,7 @@ function juniorSignup(groups){
    <div class="fy-full" data-full hidden>Full</div>
   </div>
  </article>`))}</div>
-<p class="fy-note">Choose your child’s age group and pay securely through Stripe. Use a parent or carer’s name and email. Complete a separate payment for each child.</p>
+<p class="fy-note">Pay separately for each child using a parent or guardian’s name and email. After payment, complete the <a href="https://docs.google.com/forms/d/e/1FAIpQLSd8n9ec996r0JgSEu1T_vSX2RyPhCEh-_Opp9T5xNTTBxXX6Q/viewform" rel="noopener noreferrer">registration and consent form</a> using the same email. Already paid? Use this form without paying again. We must match your payment and review the form before your child attends.</p>
 <details class="fy-weeks"><summary>What will my child learn each week?</summary>
  <div class="track-list">${join(JUNIOR_TOPICS.map(([name,desc],i)=>trackWeek(i,name,juniorDates(i),'<p>'+desc+'</p>',i===0)))}</div></details>
 <div class="fy-contacts"><span>Fitstop Biloela · 33 Callide Street, Biloela QLD</span><span><a href="mailto:biloela@fitstop.com">biloela@fitstop.com</a> · <a href="tel:0468003580">0468 003 580</a></span></div>
