@@ -1406,6 +1406,106 @@ html:not([data-studio]) dialog.panel .pad{padding-bottom:20px}
  .notices .event-tile{min-height:78px}
  .notice-banner .daily-copy h1{font-size:clamp(2rem,8vw,3.6rem)}
 }
+
+.ds{--hot:#ff683d;--ink:#181b20;--rust:#ad3510;--rule:#d9d9d4;--gutter:clamp(16px,5.6vw,76px);background:#f6f6f3;color:var(--ink);padding-bottom:36px;line-height:1.3;color-scheme:light}
+body:has(.ds){background:#f6f6f3}
+body:has(.ds) #footer{color:#34383e;--line:#d4d4d1;--accent:#af3a14}
+body:has(.ds) .foot{margin-top:0}
+.ds .wrap{max-width:1160px}
+.ds h1,.ds h2,.dsTile strong{font-family:Oswald,Impact,"Arial Narrow",sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:-.014em;line-height:1.13}
+.dsBanner{color:white;background:linear-gradient(90deg,#101113 17%,#101113ee 28%,#10111322 72%),var(--club-hero) right 32%/72% auto no-repeat,#101113}
+.dsBanner .wrap{padding-block:31px 33px}
+.dsLabel{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.115em;text-transform:uppercase;font-weight:bold}
+.dsLabel svg{width:24px;height:15px;color:var(--hot)}
+.ds h1{font-size:clamp(35px,4.5vw,64px);margin:12px 0 22px}
+.ds h1 span{color:var(--hot)}
+.dsModes,.dsMode,.dsLink,.dsTitle,.dsCta,.dsBottom,.dsBottom button,.dsCap,.dsStart,.dsRow,.dsEvent{display:flex;align-items:center}
+.dsModes{gap:8px}
+.dsMode,.dsCta{border-radius:8px;display:flex;gap:8px;justify-content:center;min-height:46px;padding:10px 22px;background:#181a1dbb;border:1px solid #ffffff85;font-weight:700;font-size:15px}
+.dsMode[aria-pressed=true]{color:#120e0a;background:var(--hot);border-color:var(--hot)}
+.dsCta{background:#181b20;color:white;border:0;padding:9px 15px;gap:6px;min-height:44px;font-size:14px}
+.dsCta svg{color:var(--hot)}
+.dsStart,.dsCap,.dsTitle{justify-content:space-between;gap:6px}
+.dsStart{border-bottom:1px solid var(--rule);padding-block:6px;color:#555959;font-size:14px;font-weight:600}
+.dsLink{font-size:14px;font-weight:700;gap:4px;color:var(--rust);min-height:44px}
+.dsStart .dsLink b{color:var(--ink);margin-inline:3px 0}
+.dsGrid{display:grid;grid-template-columns:1fr 1fr;gap:24px clamp(25px,4vw,62px);padding-top:16px}
+.dsGrid section{min-width:0}
+.dsCap{margin-bottom:8px}
+.ds h2{font-size:clamp(25px,2.2vw,34px)}
+.dsPanel,.dsList,.dsEvent{border:1px solid #deded9;border-radius:14px;background:white;overflow:hidden}
+.dsPanel{box-shadow:0 3px 10px #161a2005}
+.dsTitle{padding:18px 22px;min-height:105px}
+.dsTitle .dsLabel{color:var(--rust);font-size:11px;letter-spacing:.075em}
+.dsTitle h2{font-size:clamp(32px,3vw,44px);margin-top:4px}
+.dsTitle>.icon{color:var(--rust);margin-right:4px}
+.dsBottom{border-top:1px solid #e6e6e2;padding:8px 0}
+.dsBottom button{flex:1;justify-content:center;gap:7px;min-height:44px;font-size:15px;font-weight:bold}
+.dsBottom button+button{border-left:1px solid #e4e4df}
+.dsBottom .icon,.dsRow>.icon:first-child{color:var(--rust)}
+.dsDates{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.dsDate{height:67px;border-radius:10px;font-weight:600;color:#565a60;font-size:12px;text-transform:uppercase;background:#e9eae6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;position:relative}
+.dsDate b{font-size:20px;color:var(--ink)}
+.dsDate[aria-pressed=true]{background:var(--ink);color:white}
+.dsDate[aria-pressed=true] b{color:white}
+.dsDate.isToday:after{content:"";position:absolute;height:3px;width:17px;border-radius:3px;background:#ff5e2d;bottom:5px}
+.dsEvent,.dsRow{width:100%;text-align:left;gap:14px;padding:14px 17px}
+.dsEvent{margin-top:12px;min-height:89px}
+.dsStamp{flex:none;display:grid;place-content:center;text-align:center;width:52px;height:56px;border-radius:9px;background:#ffede4;font:bold 23px/1 Arial;color:#922d0c}
+.dsStamp small{letter-spacing:.08em;font-size:10px;margin-top:4px}
+.dsEvent b,.dsEvent span+span small,.dsRow b,.dsRow small{display:block}
+.dsEvent b{font-size:17px}
+.dsEvent span+span small{font-weight:700;color:var(--rust);margin-bottom:4px;font-size:13px}
+.dsEvent>.icon,.dsRow>.icon:last-child{margin-left:auto;color:#666963}
+.dsTiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.dsTile{position:relative;overflow:hidden;text-align:left;isolation:isolate;display:flex;flex-direction:column;justify-content:end;color:white;border-radius:12px;background:#101113;padding:15px;min-height:144px}
+.dsTile .photo,.dsTile:after{position:absolute;inset:0;z-index:-1}
+.dsTile:after{content:"";background:linear-gradient(#10111408 4%,#10111445 34%,#0e1014eb 94%)}
+.dsTile .photo.steam{background-size:cover;background-position:0 40%;width:200%}
+.dsTile .photo.skillpic{background-position:center 26%}
+.dsTile strong{font-size:clamp(20px,2vw,29px)}
+.dsTile small{font-size:13px;margin-top:4px}
+.dsRow{min-height:70px}
+.dsRow+.dsRow{border-top:1px solid #e6e6e2}
+.dsRow b{font-size:16px}
+.dsRow small{font-size:14px;color:#585b60;margin-top:3px}
+.dsArt{width:64px;height:64px;border-radius:10px;display:grid;place-items:center;flex:none}
+.dsArt svg{width:86%;height:86%}
+.dsPrograms>.dsRow{margin-top:8px}
+.ds button:focus-visible{outline:3px solid #ea5c28;outline-offset:-3px}
+@media(hover:hover){.dsRow:hover,.dsEvent:hover,.dsBottom button:hover,.dsDate:not([aria-pressed=true]):hover{background:#fff1e8}.dsTile:hover .photo{transform:scale(1.05)}.dsLink:hover{text-decoration:underline}.dsCta:hover{background:#383b40}}
+@media(max-width:900px){.ds{--gutter:22px}.dsGrid{column-gap:20px}.dsTitle{padding:14px}.dsTile{padding:12px}.dsEvent{padding:10px;gap:9px}.dsEvent b{font-size:15px}}
+@media(max-width:780px){
+.dsGrid{grid-template-columns:1fr;gap:14px;padding-top:8px}
+.ds{--gutter:clamp(14px,4.6vw,24px)}
+.dsBanner{background:linear-gradient(90deg,#101113fa 0%,#101113bb 40%,#10111310 86%),var(--club-hero) 68% 32%/cover no-repeat,#101113}
+.dsBanner .wrap{padding-block:20px}
+.ds h1{font-size:clamp(31px,8.8vw,48px);max-width:72%;text-wrap:balance;margin:8px 0 14px}
+.dsLabel{font-size:10px;gap:6px}
+.dsMode{min-height:44px;font-size:14px;padding:9px 15px}
+.dsStart{font-size:12px;padding:2px 0}
+.dsLink{font-size:13px;gap:2px}
+.dsCap{margin-bottom:3px}
+.ds h2{font-size:24px}
+.dsTitle{min-height:82px;padding:14px 15px}
+.dsTitle .dsLabel{font-size:10px}
+.dsTitle h2{font-size:31px}
+.dsCta{font-size:13px;padding:8px 10px;gap:4px}
+.dsBottom{padding:3px 0}.dsBottom button{font-size:14px}
+.dsDates{gap:4px}.dsDate{height:59px;font-size:10px}.dsDate b{font-size:18px}
+.dsEvent{margin-top:9px;min-height:76px;padding:10px 12px}
+.dsEvent span+span small{font-size:12px}
+.dsStamp{width:43px;height:49px;font-size:20px}
+.dsTiles{gap:9px}.dsTile{min-height:127px}.dsTile small{font-size:12px}
+.dsRow{padding:12px 14px;gap:12px}.dsRow small{font-size:13px}.dsArt{width:50px;height:50px}
+}
+@media(max-width:365px){.dsTitle .dsLabel{font-size:9px;letter-spacing:0}.dsTitle{padding:12px 10px}.dsTitle h2{font-size:26px}.dsStart{font-size:11px}.dsStart .dsLink{font-size:12px}.dsStart .dsLink>.icon:first-child{display:none}.dsEvent span+span small{font-size:11px}.dsEvent b{font-size:14px}.dsMode{padding-inline:11px}.dsCta{padding:8px;font-size:12px}.dsTile strong{font-size:18px}}
+
+.ds h1,.ds h2,.dsTile strong{font-weight:600;letter-spacing:.006em;font-synthesis:none}.dsCta{flex:none;white-space:nowrap}.dsStart .dsLink b{margin-right:2px}.dsTitle .dsLabel{font-weight:bold}.dsTitle h2{letter-spacing:.01em}.dsDate{cursor:pointer}.dsStart .dsLink b{font-weight:bold}.dsBanner .dsLabel{text-shadow:0 1px 4px #000}.ds .dsLink{white-space:nowrap}
+@media(max-width:780px){.dsTitle .dsLabel{letter-spacing:.04em}.dsPrograms>.dsRow{margin-top:0;min-height:60px}.dsRow{min-height:62px;padding-block:9px}.dsTile{min-height:119px}.dsArt{width:46px;height:46px}.dsGrid{gap:12px}.dsCap{margin-bottom:2px}.dsExplore .dsRow{min-height:61px}.dsTile strong{letter-spacing:.012em}.dsStamp{font-weight:700}}
+@media(max-width:365px){.dsTitle .dsLabel{font-size:9px;letter-spacing:.01em}.dsStart .dsLink b{margin-inline:0 2px}.dsStart{font-size:10px}.dsEvent{padding-inline:8px}.dsTile{padding:9px}}
+
+.dsTitle>div{min-width:0}.dsTitle h2{overflow-wrap:anywhere}.dsTitle .dsLabel{flex-wrap:wrap}.dsEvent span+span{min-width:0;overflow-wrap:anywhere}.ds a:focus-visible{outline-color:#a93618}.dsStart .dsLink b{font-weight:700}@media(max-width:390px){.dsTitle h2{font-size:27px}}
 </style>
 <style>/* Fitstop Brand Vision 2026 pp.15–17. Program pages keep their own light theme. */
 .track-lane,.track-shell,.panel.p-editor{
@@ -5566,7 +5666,7 @@ function classBoard(x,day,selected){
  ${classGrid(x)}
  </section>`
 }
-// Home is a short event noticeboard. Training milestones and class links stay in the full calendar.
+// Keep scheduled events distinct from the session summary on Home.
 function dashboardDates(day=qldToday()){
  const seen=new Set(),dates=[];
  for(const e of upcoming(day)){
@@ -5578,25 +5678,72 @@ function dashboardDates(day=qldToday()){
  }
  return dates
 }
-function home(){
- const day=qldToday(),[next,...later]=dashboardDates(day);
- const date=new Intl.DateTimeFormat('en-AU',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}).format(Date.parse(day+'T00:00Z'));
- el.dataset.day=day;
- el.dataset.nextEvent=next?.id||'';
- el.innerHTML=`<section class="daily-banner notice-banner"><div class="wrap"><div class="daily-copy">
- <div class="eyebrow">${slashes}${date}</div>
- <h1>Beyond the Floor<span>.</span></h1>
- <div class="day-tools">${action('filtercal:all',ic('CalendarDays',19)+'View calendar'+ic('ChevronRight',16),'day-primary')}</div>
- </div></div></section>
- <div class="wrap notices">
- <section aria-labelledby="whats-on"><div class="hub-heading"><h2 id="whats-on">Next event</h2></div>
- ${next?action('event:'+next.id,`<span class="notice-meta">${ic('CalendarDays',19)}${esc(dateLabel(next))}</span>
- <strong>${esc(next.name)}</strong>
- <span class="notice-bottom"><span>${next.place?esc(next.place)+' · ':''}${next.status==='confirmed'?'Confirmed':'Planned'}</span>${ic('ChevronRight',22)}</span>`,'next-notice'):'<p class="muted">No upcoming events are listed yet.</p>'}
- </section>
- ${later.length?'<section aria-labelledby="later"><div class="hub-heading"><h2 id="later">Coming up</h2></div><div class="hub-dates">'+join(later.map(e=>eventTile(e,true)))+'</div></section>':''}
- </div>`
+let dashboardMode='train',dashboardDay='',dashboardToday='';
+function dashboardEvent(event){
+ if(!event)return action('filtercal:all','Next event · Check the calendar for new dates'+ic('ChevronRight',17),'dsEvent');
+ const [num,month]=niceDay(event.date).split(' ');
+ const title=scheduledClub(event)&&event.name===CLUB_NAME?'Barbell &amp; Skill Foundations Club':esc(event.name);
+ const time=dateLabel(event).split(' · ')[1]?.replace(' AEST','');
+ const status=event.status==='confirmed'?'Confirmed':'Planned';
+ return action('event:'+event.id,'<span class="dsStamp">'+num+'<small>'+esc(month.toUpperCase())+'</small></span><span><small>Next event · '+(time?esc(time)+' · ':'')+status+'</small><b>'+title+'</b></span>'+ic('ChevronRight',17),'dsEvent')
 }
+function dashboardSelect(key,value){
+ if(key==='dashday'){dashboardDay=value;dashboardMode='train'}
+ else{dashboardMode=value;dashboardDay=qldToday()}
+ home();
+ const target=document.querySelector('[data-act="'+key+':'+value+'"]');
+ target?.focus({preventScroll:true})
+}
+function home(){
+ const day=qldToday();
+ if(day!==dashboardToday){dashboardToday=dashboardDay=day;dashboardMode='train'}
+ const x=workoutOn(dashboardDay),active=dashboardMode==='train',now=day===dashboardDay;
+ const monday=addDays(day,-((new Date(day+'T00:00Z').getUTCDay()+6)%7));
+ const weekday=d=>calendarFmt.weekday(Date.parse(d+'T00:00Z'));
+ const label=now?'Today':weekday(dashboardDay)+' '+niceDay(dashboardDay);
+ const currentDate=weekday(day)+' '+niceDay(day)+' '+day.slice(0,4);
+ const event=dashboardDates(day)[0],arrow=ic('ChevronRight',17);
+ el.dataset.day=day;el.dataset.nextEvent=event?.id||'';
+ const row=(key,icon,label,note)=>action(key,ic(icon,21)+'<span><b>'+label+'</b><small>'+note+'</small></span>'+arrow,'dsRow');
+ const cap=(name,key,text)=>'<div class="dsCap"><h2>'+name+'</h2>'+action(key,text+arrow,'dsLink')+'</div>';
+ const button=(mode,icon,label)=>action('dashmode:'+mode,ic(icon,18)+label,'dsMode','aria-pressed="'+(mode===dashboardMode)+'"');
+ const initial=beforeBlockA(dashboardDay);
+ const training=x?
+ '<div class="dsTitle"><div><span class="dsLabel">'+label+' · Block '+PLAN[x.i].block+' · Week '+PLAN[x.i].index+'</span><h2>'+A_SESSIONS[x.d]+'</h2></div>'+action('aday:'+x.key,'View session'+arrow,'dsCta')+'</div>'+
+ '<div class="dsBottom">'+action(workoutKey(x,'pre'),ic('Zap',17)+'Warm up')+action(workoutKey(x,'post'),ic('Wind',18)+'Cool down')+'</div>'
+ :'<div class="dsTitle"><div><span class="dsLabel">'+label+(initial?' · Block A starts '+niceDay(PLAN[0].start):' · No class guide')+'</span><h2>General routines</h2></div>'+action('choose:pre','Pick session'+arrow,'dsCta','data-minutes="5"')+'</div><div class="dsBottom">'+action('routine:pre-5',ic('Zap',17)+'Warm up')+action('choose:post',ic('Wind',18)+'Cool down','', 'data-minutes="5"')+'</div>';
+ const session=active?training:
+ '<div class="dsTitle"><div><span class="dsLabel">Rest day · Follow along</span><h2>Stretch &amp; mobility</h2></div>'+ic('Wind',32)+'</div><div class="dsBottom">'+[15,20,30].map(n=>action('followvideo:'+flows['rest-'+n],ic('CirclePlay',17)+n+' min')).join('')+'</div>';
+ const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((n,i)=>{
+  const d=addDays(monday,i),sel=d===dashboardDay,guide=workoutOn(d);
+  return action('dashday:'+d,n+'<b>'+Number(d.slice(-2))+'</b>','dsDate'+(d===day?' isToday':''),'aria-label="'+n+' '+niceDay(d,true)+' · '+(guide?A_SESSIONS[guide.d]:'General routines')+'" aria-pressed="'+sel+'"'+(d===day?' aria-current="date"':''))
+ }).join('');
+ const tile=(key,pic,name,note)=>action('go:'+key,'<span class="photo '+pic+'"></span><strong>'+name+'</strong><small>'+note+'</small>','dsTile');
+ const progs=Object.entries(TRACKS).map(([k,t])=>action('go:'+k,'<span class="dsArt" style="background:'+t.colour+'">'+trackArt(k)+'</span><span><b>'+t.name+'</b><small>'+t.dates+'</small></span>'+arrow,'dsRow')).join('');
+ el.innerHTML=`<div class="ds">
+ <div class="dsBanner"><div class="wrap">
+ <div class="dsLabel">${slashes} Beyond the Floor</div>
+ <h1>What’s the plan today<span>?</span></h1>
+ <div class="dsModes" role="group" aria-label="Your day">${button('train','Dumbbell','Training')}${button('rest','Wind','Rest day')}</div>
+ </div></div>
+ <div class="wrap dsInside">
+ <div class="dsStart">${action('welcome',ic('MapPin',17)+'<b>New to Fitstop?</b> Start here '+arrow,'dsLink')}<span>${currentDate}</span></div>
+ <div class="dsGrid">
+ <section class="dsSession">${cap(active?'Your training':'Your recovery',active?'go:workouts':'go:move',active?'All workouts':'All routines')}
+ <div class="dsPanel" aria-live="polite">${session}</div></section>
+ <section class="dsWeek">${cap('This week','filtercal:all','Full calendar')}
+ <div class="dsDates">${days}</div>
+ ${dashboardEvent(event)}
+ </section>
+ <section class="dsExplore">${cap('Explore','go:menu','Menu')}
+ <div class="dsTiles">${tile('recovery','steam','Recovery room','Sauna &amp; cold plunge')}${tile('lab','skillpic','Movement Lab','Videos &amp; technique')}</div>
+ <div class="dsList">${row('go:move','Activity','Routines','Warm-ups, cool-downs &amp; mobility')}${row('go:learn','BookOpen','Guides','Training tips &amp; movement basics')}${row('ask','CircleHelp','Ask a coach','Common questions')}</div>
+ </section>
+ <section class="dsPrograms">${cap('Programs','go:programs','View all')}<div class="dsList">${progs}</div>${row('club:1','Wind','Yoga &amp; Mobility','Monthly sessions &amp; home practice')}</section>
+ </div></div></div>`;
+}
+
+
 function workoutHome(key=''){
  const day=qldToday(),today=workoutOn(day),early=beforeBlockA(day);
  const chosen=key&&A_DAILY.flat().find(x=>x.key===key);
@@ -5686,6 +5833,7 @@ function pelvicGuide(){
 function infoAction(key,p,node){
  if(key.startsWith('build'))return buildAction(key,p,node);
  switch(key){
+ case 'dashmode':case 'dashday':dashboardSelect(key,p);break;
  case 'go':follow(p);break;
  case 'welcome':welcome();break;
  case 'choose':choose(p,+node?.dataset?.minutes||duration);break;
