@@ -6285,9 +6285,9 @@ function findAll(){
 </script>
 <script>'use strict';
 // Only teasers belong in the member bundle. No timetable unlock or client-side passcode.
-const YOUTH_CHECKOUT = [
- {day:'Tuesday',dates:'2 Feb – 23 Mar · 3.15–4.15 pm',copy:'Children practise balance, coordination and teamwork through games, short challenges and partner activities.',ages:'Ages 7–11',url:'https://buy.stripe.com/7sY00jbjn5s16OQ1rp1440o'},
- {day:'Thursday',dates:'4 Feb – 25 Mar · 3.15–4.15 pm',copy:'Teens learn how to squat, hinge, push and pull with control. Coaches adapt each movement to their experience.',ages:'Ages 12–15',url:'https://buy.stripe.com/6oUfZh1IN7A9ddeeeb1440n'}
+const YOUTH_REGISTRATION = [
+ {day:'Tuesday',dates:'2 Feb – 23 Mar · 3.15–4.15 pm',copy:'Children practise balance, coordination and teamwork through games, short challenges and partner activities.',ages:'Ages 7–11',url:'https://docs.google.com/forms/d/e/1FAIpQLSd8n9ec996r0JgSEu1T_vSX2RyPhCEh-_Opp9T5xNTTBxXX6Q/viewform?entry.333071847=Tuesday%20%C2%B7%20Ages%207%E2%80%9311%20%C2%B7%202%20February%20%E2%80%93%2023%20March%202027'},
+ {day:'Thursday',dates:'4 Feb – 25 Mar · 3.15–4.15 pm',copy:'Teens learn how to squat, hinge, push and pull with control. Coaches adapt each movement to their experience.',ages:'Ages 12–15',url:'https://docs.google.com/forms/d/e/1FAIpQLSd8n9ec996r0JgSEu1T_vSX2RyPhCEh-_Opp9T5xNTTBxXX6Q/viewform?entry.333071847=Thursday%20%C2%B7%20Ages%2012%E2%80%9315%20%C2%B7%204%20February%20%E2%80%93%2025%20March%202027'}
 ];
 const TRACKS = {
  'barbell-plan':{name:'Barbell Fundamentals',label:'Skills Club',icon:'Dumbbell',tags:'barbells olympic lift lifting wednesday foundations',colour:'#CDCCBD',detail:'Wednesdays · 6.30–7.30 pm',dates:'13 Jan – 17 Mar',first:'2027-01-13',
@@ -6329,12 +6329,12 @@ function trackWeek(i,title,dates,body,open=false){
 }
 function juniorDates(i){const tue=addDays(TRACKS.youth.first,i*7);return 'Tue '+niceDay(tue)+' or Thu '+niceDay(addDays(tue,2))}
 function juniorSignup(groups){
- const ready=groups.length===2&&groups[0].url!==groups[1].url&&groups.every(({url,ages})=>ages&&/^https:\/\/buy\.stripe\.com\/[A-Za-z0-9_-]+$/.test(url)&&!url.includes('/test_'));
+ const ready=groups.length===2&&groups[0].url!==groups[1].url&&groups.every(({url,ages,day})=>ages&&['Tuesday','Thursday'].includes(day)&&typeof url==='string'&&url.startsWith('https://docs.google.com/forms/d/e/1FAIpQLSd8n9ec996r0JgSEu1T_vSX2RyPhCEh-_Opp9T5xNTTBxXX6Q/viewform?entry.333071847='+day+'%20'));
  if(!ready)return '<button disabled>Enrolment unavailable</button>'
  return `<div id="fy27"><div class="fy-in">
 <div class="fy-top">${local?'':'<a href="#programs">‹ All programs</a>'}<span>Biloela · Term 1 2027</span></div>
 <div class="fy-intro"><div>${local?'<h2>Youth Program</h2>':'<h1>Youth Program</h1>'}<p>Eight weeks at Fitstop Biloela. One hour each week.</p><p>We start with balance and landing, practise lifting, pushing and pulling, then put the skills together in team games. Children finish by showing a skill they’ve learnt.</p></div><div class="fy-price"><strong>$275 per child</strong>$250 + $25 GST for the term</div></div>
-<div class="fy-rule"><strong>Each group needs 20 paid enrolments to go ahead.</strong> If your child’s group doesn’t fill, that group won’t run.</div>
+<div class="fy-rule"><strong>Each group needs 20 paid enrolments to go ahead.</strong> If your child’s group doesn’t fill, that group won’t run. Complete registration and consent first. Payment links appear after you submit the form.</div>
 <section class="fy-ready" aria-label="Before you pay"><h2>Is this group right for my child?</h2><p>Children should be comfortable joining active games and movement drills for an hour with breaks. They need to stay with the group, follow instructions or demonstrations, stop promptly on cue and wait for a coach before using equipment.</p><p><strong>Call <a href="tel:0468003580">0468 003 580</a> before paying</strong> if your child has exercise restrictions, a medical action plan, symptoms during activity, needs close supervision or you’re unsure. We’ll discuss adjustments and whether medical advice is needed. Participation can only start once we agree on a safe plan.</p></section>
 <div class="fy-grid">${join(groups.map(({day,ages,url,dates,copy})=>`
  <article data-youth-day="${esc(day.toLowerCase())}">
@@ -6343,11 +6343,11 @@ function juniorSignup(groups){
   <div class="fy-bottom">
    <div data-paid role="status">Check availability at checkout</div>
    <progress aria-label="${esc(day)} paid places" max="20" hidden></progress>
-   <a class="fy-pay" href="${esc(url)}" aria-label="Pay for ${esc(day)} · ${esc(ages)} with Stripe" rel="noopener noreferrer">Pay for ${esc(day)} <span aria-hidden="true">↗</span></a>
+   <a class="fy-pay" href="${esc(url)}" aria-label="Register for ${esc(day)} · ${esc(ages)} – registration and consent" rel="noopener noreferrer">Register for ${esc(day)} <span aria-hidden="true">↗</span></a>
    <div class="fy-full" data-full hidden>Full</div>
   </div>
  </article>`))}</div>
-<p class="fy-note">Pay separately for each child using a parent or guardian’s name and email. After payment, complete the <a href="https://docs.google.com/forms/d/e/1FAIpQLSd8n9ec996r0JgSEu1T_vSX2RyPhCEh-_Opp9T5xNTTBxXX6Q/viewform" rel="noopener noreferrer">registration and consent form</a> using the same email. Already paid? Use this form without paying again. We must match your payment and review the form before your child attends.</p>
+<p class="fy-note">Submit one registration and consent form per child. The confirmation screen gives you the payment links. Select the same group and use the same email. If you need a review, call us before paying. Already paid? Complete the form without paying again. We check consent and payment before attendance.</p>
 <details class="fy-weeks"><summary>What will my child learn each week?</summary>
  <div class="track-list">${join(JUNIOR_TOPICS.map(([name,desc],i)=>trackWeek(i,name,juniorDates(i),'<p>'+desc+'</p>',i===0)))}</div></details>
 <div class="fy-contacts"><span>Fitstop Biloela · 33 Callide Street, Biloela QLD</span><span><a href="mailto:biloela@fitstop.com">biloela@fitstop.com</a> · <a href="tel:0468003580">0468 003 580</a></span></div>
@@ -6511,7 +6511,7 @@ document.addEventListener('change',e=>{
 })
 
 function publicOutline(id){
- if(id==='youth')return juniorSignup(YOUTH_CHECKOUT)+trackLock('Full session plans locked');
+ if(id==='youth')return juniorSignup(YOUTH_REGISTRATION)+trackLock('Full session plans locked');
  if(id==='run-plan')return runOverview()+raceEntry();
  return skillPreview()
 }
